@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Administración & Auditoría | Barbería Elites</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-900 border-b border-slate-800 h-16 flex items-center">
+        <div class="max-w-7xl mx-auto px-4 w-full flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <span class="text-xl gold-gradient-text font-heading font-black">BARBERÍA ELITES</span>
+                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 text-xs font-bold">ADMIN</span>
+            </a>
+            <div class="flex items-center gap-4 text-xs">
+                <span class="text-gray-400">Admin: <strong id="nav-user-name" class="text-white">...</strong></span>
+                <a href="http://localhost:8080/swagger-ui.html" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-yellow-400 font-mono rounded-lg transition">
+                    Swagger API Docs ↗
+                </a>
+                <button onclick="handleLogout()" class="text-gray-400 hover:text-red-400 font-semibold transition">
+                    Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8 w-full flex-1 space-y-8">
+        
+        <!-- Métricas Principales -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="glass-card p-5 rounded-2xl border border-yellow-500/20">
+                <p class="text-xs text-gray-400 font-semibold uppercase">Total Usuarios</p>
+                <h3 id="metric-usuarios" class="text-3xl font-black text-white mt-1">0</h3>
+            </div>
+            <div class="glass-card p-5 rounded-2xl border border-yellow-500/20">
+                <p class="text-xs text-gray-400 font-semibold uppercase">Total Citas Agendadas</p>
+                <h3 id="metric-citas" class="text-3xl font-black text-yellow-400 mt-1">0</h3>
+            </div>
+            <div class="glass-card p-5 rounded-2xl border border-yellow-500/20">
+                <p class="text-xs text-gray-400 font-semibold uppercase">Eventos de Seguridad Auditados</p>
+                <h3 id="metric-auditorias" class="text-3xl font-black text-purple-400 mt-1">0</h3>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE AUDITORÍA DE SEGURIDAD (CRÍTICO) -->
+        <div class="glass-card rounded-2xl p-6 border border-purple-500/30">
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+                <div>
+                    <h2 class="text-lg font-bold font-heading text-white flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        REGISTRO DE AUDITORÍA DE SEGURIDAD (EN VIVO)
+                    </h2>
+                    <p class="text-xs text-gray-400 mt-0.5">Captura de intentos de login fallidos, cambios de rol de usuarios y cancelaciones de citas.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="audit-filter-type" onchange="filterAuditLogs(this.value)" class="bg-slate-900 border border-slate-700 text-xs text-white rounded-lg px-3 py-1.5">
+                        <option value="">Todos los eventos</option>
+                        <option value="LOGIN_FAILED">LOGIN_FAILED (Fuerza Bruta / Fallos)</option>
+                        <option value="ROLE_CHANGED">ROLE_CHANGED (Cambios de Rol)</option>
+                        <option value="APPOINTMENT_CANCELLED">APPOINTMENT_CANCELLED (Cancelaciones)</option>
+                        <option value="UNAUTHORIZED_ACCESS">UNAUTHORIZED_ACCESS (Accesos denegados)</option>
+                    </select>
+                    <button onclick="loadAdminDashboard()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs rounded-lg">↺ Refrescar</button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-gray-400">
+                            <th class="p-3">Fecha / Hora</th>
+                            <th class="p-3">Tipo Evento</th>
+                            <th class="p-3">Usuario / Email</th>
+                            <th class="p-3">Recurso</th>
+                            <th class="p-3">Detalles</th>
+                            <th class="p-3">IP Origen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-audit-table-body">
+                        <tr><td colspan="6" class="p-4 text-center text-gray-500 text-xs">Cargando registros de auditoría...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- GESTIÓN DE SERVICIOS Y USUARIOS -->
+        <div class="grid lg:grid-cols-2 gap-8">
+            
+            <!-- Catálogo de Servicios (CRUD) -->
+            <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-base font-bold font-heading text-white">SERVICIOS DE LA BARBERÍA</h2>
+                    <button onclick="document.getElementById('nuevo-servicio-modal').classList.remove('hidden')" class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-black font-bold text-xs rounded-lg">
+                        + Nuevo Servicio
+                    </button>
+                </div>
+                <div id="admin-servicios-list" class="space-y-2">
+                    <p class="text-xs text-gray-500">Cargando servicios...</p>
+                </div>
+            </div>
+
+            <!-- Gestión de Usuarios y Roles -->
+            <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                <h2 class="text-base font-bold font-heading text-white mb-4">CONTROL DE ACCESO Y ROLES (RBAC)</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-gray-400">
+                                <th class="p-3">Nombre</th>
+                                <th class="p-3">Email</th>
+                                <th class="p-3">Rol Actual</th>
+                                <th class="p-3">Asignar Rol</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-usuarios-table-body">
+                            <tr><td colspan="4" class="p-4 text-center text-gray-500 text-xs">Cargando usuarios...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL NUEVO SERVICIO CON SUBIDA DE IMAGEN -->
+    <div id="nuevo-servicio-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-yellow-500/30">
+            <h3 class="text-lg font-bold text-white font-heading">Crear Nuevo Servicio</h3>
+            <form onsubmit="submitCrearServicio(event)" class="mt-4 space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-300 font-semibold mb-1">Nombre del Servicio</label>
+                    <input type="text" id="serv-nombre" required class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-300 font-semibold mb-1">Descripción</label>
+                    <textarea id="serv-desc" rows="2" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-white"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-300 font-semibold mb-1">Precio ($)</label>
+                        <input type="number" id="serv-precio" required min="1" step="500" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-300 font-semibold mb-1">Duración (min)</label>
+                        <input type="number" id="serv-duracion" required min="5" step="5" value="30" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-300 font-semibold mb-1">Imagen (Validación Magic Bytes)</label>
+                    <input type="file" id="serv-imagen-file" accept="image/png, image/jpeg, image/webp" class="w-full text-xs text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-yellow-500 file:text-black hover:file:bg-yellow-600">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="document.getElementById('nuevo-servicio-modal').classList.add('hidden')" class="px-4 py-2 bg-slate-800 text-gray-300 text-xs rounded-lg">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 gold-gradient-bg text-black font-bold text-xs rounded-lg">Crear Servicio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (checkAuthGuard(['ADMIN'])) {
+                loadAdminDashboard();
+            }
+        });
+
+        async function filterAuditLogs(eventType) {
+            try {
+                const url = eventType ? `/admin/auditoria?eventType=${eventType}` : '/admin/auditoria?size=15';
+                const res = await apiRequest(url);
+                const auditTable = document.getElementById('admin-audit-table-body');
+                if (auditTable && res.data) {
+                    const logs = res.data.content || res.data;
+                    auditTable.innerHTML = logs.length > 0 ? logs.map(a => `
+                        <tr class="border-b border-slate-800 hover:bg-slate-800/40 text-xs">
+                            <td class="p-3 font-mono text-gray-400">${new Date(a.timestamp).toLocaleString()}</td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded ${getAuditBadgeClass(a.eventType)}">${a.eventType}</span></td>
+                            <td class="p-3 text-slate-300 font-semibold">${a.principalEmail}</td>
+                            <td class="p-3 text-gray-400">${a.targetResource}</td>
+                            <td class="p-3 text-slate-300">${a.details}</td>
+                            <td class="p-3 font-mono text-gray-500">${a.ipAddress}</td>
+                        </tr>
+                    `).join('') : '<tr><td colspan="6" class="p-4 text-center text-gray-500 text-xs">No hay eventos para este filtro.</td></tr>';
+                }
+            } catch (e) {}
+        }
+
+        async function submitCrearServicio(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('serv-nombre').value;
+            const desc = document.getElementById('serv-desc').value;
+            const precio = document.getElementById('serv-precio').value;
+            const duracion = document.getElementById('serv-duracion').value;
+            const fileInput = document.getElementById('serv-imagen-file');
+
+            let imagenUrl = 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80';
+
+            if (fileInput.files.length > 0) {
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+                try {
+                    const uploadRes = await apiRequest('/upload/imagen', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    if (uploadRes.data && uploadRes.data.url) {
+                        imagenUrl = uploadRes.data.url;
+                    }
+                } catch (err) {
+                    return; // Si falla la validación de la imagen, no continuar
+                }
+            }
+
+            try {
+                await apiRequest('/servicios', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        nombre: nombre,
+                        descripcion: desc,
+                        precio: Number(precio),
+                        duracionMin: Number(duracion),
+                        imagenUrl: imagenUrl
+                    })
+                });
+                showToast('Servicio creado exitosamente', 'success');
+                document.getElementById('nuevo-servicio-modal').classList.add('hidden');
+                loadAdminDashboard();
+            } catch (e) {}
+        }
+    </script>
+</body>
+</html>

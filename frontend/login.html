@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Personal (Staff) | Barbería Elites</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-center items-center p-4">
+
+    <!-- Header Logo -->
+    <a href="index.html" class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-full gold-gradient-bg flex items-center justify-center font-heading font-black text-black text-xl shadow-lg">
+            ✂
+        </div>
+        <span class="font-heading font-bold text-2xl tracking-wider gold-gradient-text">BARBERÍA ELITES</span>
+    </a>
+
+    <!-- Auth Card -->
+    <div class="glass-card rounded-2xl max-w-md w-full p-8 shadow-2xl border border-yellow-500/20">
+        
+        <div class="text-center mb-6">
+            <span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 rounded-full">
+                Panel Interno de Gestión
+            </span>
+            <h1 class="text-2xl font-heading font-bold text-white mt-3">ACCESO DE PERSONAL</h1>
+            <p class="text-xs text-gray-400 mt-1">Exclusivo para Barberos y Administradores.</p>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="form-login" onsubmit="submitLoginForm(event)" class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold uppercase text-gray-300 mb-1.5">Correo Corporativo</label>
+                <input type="email" id="login-email" required class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-500" placeholder="usuario@barberia.com">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold uppercase text-gray-300 mb-1.5">Contraseña</label>
+                <input type="password" id="login-password" required class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-500" placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl gold-gradient-bg text-black font-bold text-sm shadow-lg hover:opacity-95 transition">
+                Ingresar al Panel
+            </button>
+
+            <!-- Acceso Rápido Demo -->
+            <div class="pt-4 border-t border-slate-800/80 text-center">
+                <p class="text-[11px] text-gray-400 mb-2 font-semibold">Credenciales de Prueba (Demo):</p>
+                <div class="flex justify-center gap-3">
+                    <button type="button" onclick="fillDemo('admin@barberia.com', 'Admin123!')" class="px-3 py-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-yellow-400 font-mono">
+                        👨‍💼 Admin
+                    </button>
+                    <button type="button" onclick="fillDemo('carlos.barbero@barberia.com', 'Admin123!')" class="px-3 py-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-blue-400 font-mono">
+                        ✂️ Barbero Carlos
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="mt-6 text-center space-y-2">
+        <p class="text-xs text-gray-400">¿Eres cliente? <a href="index.html#reserva" class="text-yellow-400 hover:underline">Reserva directamente sin cuenta</a></p>
+        <div>
+            <a href="index.html" class="text-xs text-gray-500 hover:text-white transition">← Volver al Inicio</a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function fillDemo(email, pass) {
+            document.getElementById('login-email').value = email;
+            document.getElementById('login-password').value = pass;
+        }
+
+        async function submitLoginForm(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-password').value;
+            await handleLogin(email, pass);
+        }
+    </script>
+</body>
+</html>

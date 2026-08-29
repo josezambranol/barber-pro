@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Elites | Estilo Clásico, Cuidado Supremo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full gold-gradient-bg flex items-center justify-center font-heading font-black text-black text-xl shadow-lg">
+                    ✂
+                </div>
+                <span class="font-heading font-bold text-2xl tracking-wider gold-gradient-text">BARBERÍA ELITES</span>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#servicios" class="hover:text-yellow-400 transition">Servicios</a>
+                <a href="#barberos" class="hover:text-yellow-400 transition">Barberos</a>
+                <a href="#galeria" class="hover:text-yellow-400 transition">Testimonios</a>
+                <a href="#reserva" class="hover:text-yellow-400 transition">Reservar Cita</a>
+            </div>
+
+            <div id="nav-auth-buttons" class="flex items-center gap-4">
+                <a href="login.html" class="px-4 py-2 rounded-lg border border-yellow-500/40 text-yellow-400 hover:bg-yellow-500/10 text-xs font-semibold transition">
+                    Acceso Personal (Staff)
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="px-3 py-1 text-xs uppercase tracking-widest font-bold bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 rounded-full">
+                    Sin Registro ni Contraseñas • Reserva Directa
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-heading font-black tracking-tight mt-6 leading-tight">
+                    CORTES QUE DEFINEN TU <span class="gold-gradient-text">PRESENCIA</span>
+                </h1>
+                <p class="mt-6 text-lg text-slate-400 max-w-lg leading-relaxed">
+                    Reserva tu turno en segundos solo con tu nombre y teléfono. Confirmación inmediata por WhatsApp y enlace seguro para gestionar o calificar tu cita.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <a href="#reserva" class="px-8 py-3.5 rounded-lg gold-gradient-bg text-slate-950 font-bold text-base shadow-xl shadow-yellow-500/10 hover:opacity-95 transition transform hover:-translate-y-0.5">
+                        Reservar Turno Ahora
+                    </a>
+                    <a href="#servicios" class="px-8 py-3.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 font-semibold hover:border-slate-700 transition">
+                        Ver Servicios
+                    </a>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="w-full h-[450px] rounded-2xl overflow-hidden shadow-2xl border border-yellow-500/20">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80" alt="Barber Shop Interior" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-20 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-heading font-black">NUESTROS SERVICIOS</h2>
+                <p class="text-slate-400 mt-3 text-sm">Técnicas de barbería tradicional, visagismo y cuidado capilar premium.</p>
+            </div>
+
+            <div id="landing-servicios-grid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Se cargan dinámicamente vía API -->
+            </div>
+        </div>
+    </section>
+
+    <!-- BARBEROS -->
+    <section id="barberos" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-heading font-black">MAESTROS BARBEROS</h2>
+                <p class="text-slate-400 mt-3 text-sm">Profesionales expertos listos para brindarte la mejor atención.</p>
+            </div>
+
+            <div id="landing-barberos-grid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Se cargan dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- WIDGET DE RESERVAS PÚBLICO (SIN LOGIN) -->
+    <section id="reserva" class="py-20 bg-slate-900/80 border-t border-b border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-2xl p-8 sm:p-12 shadow-2xl border border-yellow-500/20">
+                <div class="text-center mb-8">
+                    <span class="text-xs uppercase font-bold text-yellow-400 tracking-wider">Agendamiento Inmediato</span>
+                    <h2 class="text-3xl font-heading font-black mt-2">RESERVA TU CITA</h2>
+                    <p class="text-xs text-gray-400 mt-1">Sin contraseñas. Recibirás tu link de acceso y confirmación directa por WhatsApp.</p>
+                </div>
+
+                <form onsubmit="submitBooking(event)" class="space-y-6">
+                    
+                    <!-- Datos de Contacto del Cliente -->
+                    <div class="grid sm:grid-cols-3 gap-4 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-1.5">Tu Nombre Completo *</label>
+                            <input type="text" id="booking-nombre" required placeholder="Ej: Santiago Cruz" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-yellow-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-1.5">WhatsApp / Teléfono *</label>
+                            <input type="tel" id="booking-telefono" required placeholder="+573001234567" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-yellow-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-1.5">Correo (Opcional)</label>
+                            <input type="email" id="booking-email" placeholder="santiago@correo.com" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-yellow-500">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">1. Selecciona el Barbero *</label>
+                            <select id="booking-barber-select" onchange="checkAvailability()" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-500">
+                                <option value="">Cargando barberos...</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">2. Selecciona el Servicio *</label>
+                            <select id="booking-service-select" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-500">
+                                <option value="">Cargando servicios...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">3. Fecha de la Cita *</label>
+                            <input type="date" id="booking-date" onchange="checkAvailability()" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">Notas del Corte (Opcional)</label>
+                            <input type="text" id="booking-notes" placeholder="Ej: Fade medio, diseño en barba" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">4. Turno Disponible *</label>
+                        <div id="available-slots-container" class="p-4 bg-slate-950 rounded-xl border border-slate-800 min-h-[80px] flex items-center justify-center">
+                            <p class="text-sm text-gray-400">Seleccione barbero y fecha para consultar turnos.</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl gold-gradient-bg text-black font-bold text-base shadow-xl hover:opacity-95 transition">
+                        Confirmar y Agendar Turno
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="galeria" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-heading font-black">OPINIONES VERIFICADAS</h2>
+                <p class="text-slate-400 mt-3 text-sm">Reseñas de clientes con citas finalizadas en nuestra barbería.</p>
+            </div>
+
+            <div id="landing-reviews-grid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Se cargan dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto bg-slate-950 border-t border-slate-900 py-12 text-slate-500 text-xs">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+            <p class="font-heading font-bold text-sm text-yellow-400">BARBERÍA ELITES &copy; 2026</p>
+            <p>Gestión por Token Único • Spring Security 6 & JWT • PostgreSQL & Flyway</p>
+        </div>
+    </footer>
+
+    <!-- MODAL CONFIRMACIÓN CON WHATSAPP Y ENLACE ÚNICO -->
+    <div id="booking-confirmation-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-8 border border-yellow-500/30 text-center">
+            <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4 border border-emerald-500/30">
+                ✓
+            </div>
+            <h3 class="text-2xl font-bold text-white font-heading">¡Cita Confirmada!</h3>
+            <p class="text-xs text-gray-300 mt-1">Gracias <strong id="conf-cliente" class="text-white"></strong>, tu turno ha quedado reservado.</p>
+
+            <div class="my-5 p-4 rounded-xl bg-slate-900 text-left text-xs space-y-2 border border-slate-800">
+                <p><span class="text-gray-400">Servicio:</span> <span id="conf-servicio" class="text-white font-bold"></span></p>
+                <p><span class="text-gray-400">Barbero:</span> <span id="conf-barbero" class="text-yellow-400 font-bold"></span></p>
+                <p><span class="text-gray-400">Fecha y Hora:</span> <span id="conf-fecha" class="text-white font-semibold"></span></p>
+                <p><span class="text-gray-400">Total a pagar:</span> <span id="conf-precio" class="text-emerald-400 font-bold"></span></p>
+            </div>
+
+            <!-- Link de Gestión Único -->
+            <div class="mb-5 text-left">
+                <label class="block text-[11px] font-semibold text-gray-400 mb-1">Tu Link Único para Consultar / Cancelar / Calificar:</label>
+                <div class="flex gap-2">
+                    <input type="text" id="conf-link-input" readonly class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-yellow-400 font-mono focus:outline-none">
+                    <button onclick="copyManagementLink()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-semibold">Copiar</button>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <a id="conf-whatsapp-btn" href="#" target="_blank" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <span>📱 Enviar Confirmación por WhatsApp</span>
+                </a>
+                <a id="conf-view-btn" href="#" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-yellow-400 rounded-xl text-xs font-bold flex items-center justify-center transition">
+                    Ver mi Cita en Línea
+                </a>
+                <button onclick="closeConfirmationModal()" class="w-full py-2 text-gray-400 hover:text-white text-xs">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/booking.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const datePicker = document.getElementById('booking-date');
+            if (datePicker) {
+                datePicker.min = new Date().toISOString().split('T')[0];
+                datePicker.value = datePicker.min;
+            }
+
+            if (AuthStorage.isLoggedIn()) {
+                const user = AuthStorage.getUser();
+                const navAuth = document.getElementById('nav-auth-buttons');
+                if (navAuth && user) {
+                    navAuth.innerHTML = `
+                        <button onclick="redirectByRole('${user.rol}')" class="px-4 py-2 bg-yellow-500 text-black text-xs font-bold rounded-lg">
+                            Panel ${user.rol}
+                        </button>
+                        <button onclick="handleLogout()" class="text-xs text-gray-400 hover:text-white">Salir</button>
+                    `;
+                }
+            }
+
+            await loadBookingCatalog();
+            checkAvailability();
+
+            try {
+                const [serviciosRes, barberosRes, reviewsRes] = await Promise.all([
+                    apiRequest('/servicios'),
+                    apiRequest('/barberos'),
+                    apiRequest('/calificaciones/destacadas')
+                ]);
+
+                const servGrid = document.getElementById('landing-servicios-grid');
+                if (servGrid && serviciosRes.data) {
+                    servGrid.innerHTML = serviciosRes.data.map(s => `
+                        <div class="glass-card rounded-xl overflow-hidden transition transform hover:-translate-y-1">
+                            <img src="${s.imagenUrl || 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80'}" class="w-full h-44 object-cover">
+                            <div class="p-5">
+                                <h3 class="font-bold text-lg text-white">${s.nombre}</h3>
+                                <p class="text-xs text-slate-400 mt-2 line-clamp-2">${s.descripcion || ''}</p>
+                                <div class="mt-4 flex justify-between items-center">
+                                    <span class="text-yellow-400 font-bold">$${Number(s.precio).toLocaleString()}</span>
+                                    <span class="text-xs text-gray-400">⏱ ${s.duracionMin} min</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                const barbGrid = document.getElementById('landing-barberos-grid');
+                if (barbGrid && barberosRes.data) {
+                    barbGrid.innerHTML = barberosRes.data.map(b => `
+                        <div class="glass-card rounded-xl overflow-hidden text-center p-6 transition transform hover:-translate-y-1">
+                            <img src="${b.fotoUrl || 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80'}" class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-yellow-500/40 shadow-lg">
+                            <h3 class="font-bold text-lg text-white mt-4">${b.nombre}</h3>
+                            <p class="text-xs text-yellow-400 mt-1">${b.especialidad}</p>
+                            <p class="text-xs text-gray-400 mt-2">${b.biografia || ''}</p>
+                            <div class="mt-4 inline-flex items-center gap-1 bg-yellow-500/10 px-3 py-1 rounded-full text-yellow-400 text-xs font-bold">
+                                ⭐ ${b.promedioCalificacion} (${b.totalCalificaciones} reseñas)
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                const revGrid = document.getElementById('landing-reviews-grid');
+                if (revGrid && reviewsRes.data) {
+                    revGrid.innerHTML = reviewsRes.data.length > 0 ? reviewsRes.data.map(r => `
+                        <div class="glass-card p-6 rounded-xl">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-sm text-white">${r.clienteNombre}</span>
+                                <span class="text-yellow-400 text-sm">${'★'.repeat(r.puntuacion)}</span>
+                            </div>
+                            <p class="text-xs text-gray-300 mt-3 italic">"${r.comentario || 'Excelente servicio.'}"</p>
+                            <p class="text-[10px] text-gray-500 mt-3">Barbero: ${r.barberoNombre}</p>
+                        </div>
+                    `).join('') : '<p class="text-gray-400 text-center col-span-3 text-xs">Sin testimonios aún.</p>';
+                }
+            } catch (e) {
+                console.error('Error cargando landing:', e);
+            }
+        });
+    </script>
+</body>
+</html>

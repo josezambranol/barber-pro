@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Barbero | Barbería Elites</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-900 border-b border-slate-800 h-16 flex items-center">
+        <div class="max-w-7xl mx-auto px-4 w-full flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <span class="text-xl gold-gradient-text font-heading font-black">BARBERÍA ELITES</span>
+                <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 text-xs font-bold">BARBERO</span>
+            </a>
+            <div class="flex items-center gap-4 text-xs">
+                <span class="text-gray-400">Barbero: <strong id="nav-user-name" class="text-white">...</strong></span>
+                <button onclick="handleLogout()" class="text-gray-400 hover:text-red-400 font-semibold transition">
+                    Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8 w-full flex-1 grid lg:grid-cols-3 gap-8">
+        
+        <!-- Agenda Diaria (2 Columnas) -->
+        <div class="lg:col-span-2">
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl font-heading font-bold">AGENDA DE ATENCIÓN</h1>
+                    <p class="text-xs text-gray-400">Gestiona las citas programadas y marca servicios completados.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="text-xs text-gray-400 font-semibold">Fecha:</label>
+                    <input type="date" id="barbero-agenda-date" onchange="loadBarberoDashboard()" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                </div>
+            </div>
+
+            <div id="barbero-citas-container">
+                <p class="text-gray-500 text-sm">Cargando agenda...</p>
+            </div>
+        </div>
+
+        <!-- Columna Lateral: Disponibilidad y Calificaciones -->
+        <div class="space-y-6">
+            
+            <!-- Resumen de Calificaciones -->
+            <div class="glass-card rounded-2xl p-5 border border-yellow-500/20">
+                <h3 class="text-base font-bold font-heading mb-3">MIS CALIFICACIONES</h3>
+                <div id="barbero-reviews-container">
+                    <p class="text-xs text-gray-500">Cargando opiniones...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL CANCELAR CITA -->
+    <div id="cancelar-cita-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-red-500/30">
+            <h3 class="text-lg font-bold text-white font-heading">Cancelar Cita de Cliente</h3>
+            <p class="text-xs text-gray-400 mt-1">Ingresa el motivo de cancelación que se notificará y registrará en la auditoría.</p>
+            <form onsubmit="submitCancelarCita(event)" class="mt-4 space-y-4">
+                <input type="hidden" id="cancelar-cita-id">
+                <div>
+                    <label class="block text-xs text-gray-300 font-semibold mb-1">Motivo</label>
+                    <textarea id="cancelar-motivo" required rows="3" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-red-500" placeholder="Ej: Emergencia, barbero indispuesto"></textarea>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="document.getElementById('cancelar-cita-modal').classList.add('hidden')" class="px-4 py-2 bg-slate-800 text-gray-300 text-xs rounded-lg">Volver</button>
+                    <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-lg">Confirmar Cancelación</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (checkAuthGuard(['BARBERO', 'ADMIN'])) {
+                const dateInput = document.getElementById('barbero-agenda-date');
+                if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+                loadBarberoDashboard();
+            }
+        });
+    </script>
+</body>
+</html>

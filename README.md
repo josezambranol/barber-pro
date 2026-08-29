@@ -1,0 +1,114 @@
+# 💈 Barbería Elites — Plataforma Web de Barbería con Arquitectura Segura
+
+Plataforma de producción para agendamiento y gestión de barbería desarrollada con **Java + Spring Boot 3**, **Spring Security 6**, **PostgreSQL**, **Flyway**, **Cloudinary** y frontend responsive. Diseñada para portafolio profesional bajo principios de seguridad **OWASP Top 10**.
+
+---
+
+## 🎯 Enfoque y Modelo de Acceso
+
+1. **Clientes (Sin necesidad de cuenta / Sin login)**:
+   - Los clientes exploran la landing, consultan disponibilidad en vivo y reservan con solo su **Nombre** y **Teléfono / WhatsApp**.
+   - El sistema genera un **Token Único e Inadivinable** (`UUID v4` criptográfico) por cada cita.
+   - Con este token, el cliente recibe un enlace único para **consultar el estado**, **cancelar la cita** o **calificar con 1-5 estrellas** una vez completada (verificando que quien califica realmente fue atendido).
+2. **Panel Interno (Solo Barberos y Administradores)**:
+   - Autenticación robusta con **Spring Security + JWT** (Access Token de 15 min + Refresh Token rotativo persistido en base de datos).
+   - Control de acceso basado en roles (**RBAC** con `@PreAuthorize`).
+   - Gestión de agendas, confirmación/cierre de turnos, CRUD de servicios/barberos y **Auditoría de Seguridad en Vivo**.
+
+---
+
+## 🛡️ Matriz de Seguridad Implementada
+
+| Requisito de Seguridad | Mecanismo Implementado | Ubicación en el Código |
+| :--- | :--- | :--- |
+| **Token Único por Cita** | Token no adivinable (UUID v4) para ver detalle, cancelar y calificar sin exigir cuenta de usuario. | [`CitaService.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/service/CitaService.java)<br>[`cita.html`](file:///C:/Users/josed/barberia-segura/frontend/cita.html) |
+| **Autenticación Interna** | JWT firmado con HMAC-SHA256 (clave de entorno) para Administradores y Barberos. | [`JwtTokenProvider.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/security/jwt/JwtTokenProvider.java)<br>[`AuthService.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/service/AuthService.java) |
+| **Control de Acceso (RBAC)** | Anotaciones `@PreAuthorize` en endpoints (`BARBERO`, `ADMIN`). | [`SecurityConfig.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/config/SecurityConfig.java)<br>[`AdminController.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/controller/AdminController.java) |
+| **Protección de Contraseñas** | BCrypt con factor de costo 12 y política de complejidad de caracteres. | [`SecurityConfig.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/config/SecurityConfig.java) |
+| **Rate Limiting** | **Bucket4j**: 5 req/min en login (anti-brute force) y 10 req/hora en reservas públicas (anti-spam). | [`RateLimitingFilter.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/security/ratelimit/RateLimitingFilter.java) |
+| **Prevención de XSS** | Sanitización con **Jsoup / Safelist** en comentarios de calificaciones. | [`XssSanitizer.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/security/validation/XssSanitizer.java) |
+| **Protección Inyección SQL** | Spring Data JPA / Hibernate con consultas JPQL parametrizadas. | [`CitaRepository.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/repository/CitaRepository.java) |
+| **Validación de Archivos** | Inspección de tamaño (max 5MB), MIME y **Magic Bytes binarios** (`FF D8 FF`, `89 50 4E 47`, `RIFF..WEBP`) antes de subir a Cloudinary. | [`FileSecurityValidator.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/security/validation/FileSecurityValidator.java) |
+| **Auditoría de Seguridad** | Captura asíncrona de **logins fallidos** (Admin/Barbero), **cambios de roles** y **cancelaciones de citas**. Cero contraseñas o tokens en texto plano. | [`AuditService.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/service/AuditService.java)<br>[`AuditLog.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/model/entity/AuditLog.java) |
+| **Cabeceras HTTP Seguras** | HSTS (1 año), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `CSP` y `Referrer-Policy`. | [`SecurityConfig.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/config/SecurityConfig.java) |
+| **Gestión de Secretos** | Variables de entorno en `.env` (excluido en `.gitignore`). | [`.gitignore`](file:///C:/Users/josed/barberia-segura/.gitignore)<br>[`.env.example`](file:///C:/Users/josed/barberia-segura/backend/.env.example) |
+
+---
+
+## 🏗️ Estructura del Repositorio
+
+```
+barberia-segura/
+├── backend/
+│   ├── pom.xml                               # Dependencias Maven (Spring Boot 3, Security, JWT, Flyway, Cloudinary)
+│   ├── .env.example                          # Plantilla de variables de entorno
+│   └── src/
+│       └── main/
+│           ├── java/com/barberia/
+│           │   ├── BarberiaApplication.java
+│           │   ├── config/                   # SecurityConfig, OpenApiConfig, CloudinaryConfig
+│           │   ├── controller/               # CitaController, AuthController, BarberoController, AdminController, etc.
+│           │   ├── dto/                      # DTOs de reserva pública, token management y bean validation
+│           │   ├── exception/                # GlobalExceptionHandler con respuestas JSON estructuradas
+│           │   ├── model/entity/             # Entidades JPA (User, Barbero, Servicio, Cita, Calificacion, AuditLog)
+│           │   ├── repository/               # Repositorios JPA con consultas parametrizadas
+│           │   ├── security/                 # JwtTokenProvider, RateLimitingFilter, FileSecurityValidator, XssSanitizer
+│           │   └── service/                  # CitaService, AuthService, AuditService, CloudinaryImageService
+│           └── resources/
+│               ├── application.yml           # Configuración base
+│               ├── application-prod.yml      # Perfil de producción
+│               └── db/migration/
+│                   ├── V1__create_tables.sql # Migración Flyway: Esquema de base de datos
+│                   └── V2__seed_data.sql     # Migración Flyway: Personal administrativo y barberos iniciales
+├── frontend/
+│   ├── index.html                            # Landing page con catálogo y wizard de reserva directa
+│   ├── cita.html                             # Página de gestión por Token Único (ver, cancelar y calificar)
+│   ├── login.html                            # Portal de acceso exclusivo para Personal (Staff)
+│   ├── barbero.html                          # Panel de barbero (agenda diaria, confirmar/completar turnos)
+│   ├── admin.html                            # Panel admin (métricas, auditoría de seguridad en vivo, roles)
+│   ├── css/styles.css                        # Estilos dark/gold de lujo
+│   └── js/                                   # api.js, auth.js, booking.js, dashboard.js
+├── docker-compose.yml                        # Contenedor PostgreSQL 16
+├── .gitignore                                # Protección de secretos y artefactos
+└── README.md
+```
+
+---
+
+## 🚀 Guía de Despliegue y Ejecución Local
+
+### 1. Iniciar Base de Datos con Docker
+```bash
+docker compose up -d
+```
+Esto creará el contenedor con PostgreSQL 16 en el puerto `5432` con la base de datos `barberia_db`.
+
+### 2. Configurar Variables de Entorno
+```bash
+cd backend
+cp .env.example .env
+```
+
+### 3. Compilar y Ejecutar el Backend
+```bash
+mvn spring-boot:run
+```
+*Flyway aplicará automáticamente las migraciones `V1` y `V2`.*
+
+### 4. Documentación Interactiva de Endpoints (Swagger / OpenAPI)
+Abre tu navegador en:
+👉 **[http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)**
+
+### 5. Abrir la Aplicación Web
+Sirve la carpeta `frontend/` mediante cualquier servidor estático (ej. Live Server de VS Code en puerto `5500` o `python -m http.server 5500 -d frontend`).
+
+---
+
+## 👥 Cuentas de Acceso Interno (Contraseña: `Admin123!`)
+
+| Rol | Correo Electrónico | Funciones |
+| :--- | :--- | :--- |
+| **ADMIN** | `admin@barberia.com` | Gestión de servicios, barberos, cambio de roles de usuarios, métricas y visor de **Auditoría de Seguridad**. |
+| **BARBERO** | `carlos.barbero@barberia.com` | Agenda diaria/semanal, confirmación y finalización de citas, consulta de reseñas recibidas. |
+| **BARBERO** | `mateo.barbero@barberia.com` | Especialista en perfilado y diseño de barba. |
+| **CLIENTE** | *Sin cuenta* | Reserva directa con nombre y teléfono. Gestión por **Token Único** enviado por WhatsApp/correo. |

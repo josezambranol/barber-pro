@@ -1,0 +1,23 @@
+server:
+  port: ${PORT:8080}
+  ssl:
+    enabled: ${SSL_ENABLED:false} # Activar con certificado SSL en producción directa o detrás de proxy inverso
+  forward-headers-strategy: native
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:${DB_URL}}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+logging:
+  level:
+    root: INFO
+    com.barberia: INFO
+    org.springframework.security: WARN
+    com.barberia.security.ratelimit: WARN
+    com.barberia.service.AuditService: INFO
