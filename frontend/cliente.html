@@ -44,10 +44,10 @@
             </a>
             <div class="flex items-center gap-4 text-xs">
                 <span class="text-slate-400 hidden sm:inline">Hola, <strong id="nav-user-name" class="text-white">Cliente</strong></span>
-                <a href="index.html#reserva" class="btn-gold text-xs uppercase tracking-wider py-2 px-3.5">
+                <a href="index.html#reserva" class="btn-gold !py-2 !px-3.5 !text-xs">
                     + Agendar Cita
                 </a>
-                <button onclick="handleLogout()" class="px-3 py-1.5 rounded-xl bg-dark-900 border border-white/10 text-slate-400 hover:text-rose-400 font-semibold transition">
+                <button onclick="handleLogout()" class="btn-secondary !py-2 !px-3.5 !text-xs !text-slate-400 hover:!text-rose-400">
                     Cerrar Sesión
                 </button>
             </div>
@@ -61,7 +61,7 @@
                 <h1 class="text-2xl sm:text-3xl font-heading font-black text-white">MIS RESERVAS</h1>
                 <p class="text-xs text-slate-400 mt-1">Historial de citas, estado en tiempo real y calificaciones.</p>
             </div>
-            <a href="index.html#reserva" class="text-xs text-gold-400 hover:underline flex items-center gap-1">
+            <a href="index.html#reserva" class="text-xs text-gold-400 hover:underline flex items-center gap-1 font-bold">
                 <span>Nueva reserva</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </a>
@@ -84,7 +84,7 @@
                     <textarea id="cancelar-motivo" required rows="3" class="w-full bg-dark-950 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-rose-500 transition" placeholder="Ej: Imprevisto laboral"></textarea>
                 </div>
                 <div class="flex justify-end gap-2">
-                    <button type="button" onclick="document.getElementById('cancelar-cita-modal').classList.add('hidden')" class="px-4 py-2 bg-dark-900 text-slate-300 text-xs rounded-xl">Volver</button>
+                    <button type="button" onclick="document.getElementById('cancelar-cita-modal').classList.add('hidden')" class="btn-secondary !py-2 !px-4 !text-xs">Volver</button>
                     <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs rounded-xl transition">Confirmar Cancelación</button>
                 </div>
             </form>
@@ -100,12 +100,12 @@
                 <input type="hidden" id="calificar-cita-id">
                 <div>
                     <label class="block text-xs text-slate-300 font-semibold mb-2">Puntuación (1 a 5)</label>
-                    <div class="flex justify-center gap-4 text-lg">
-                        <label class="cursor-pointer"><input type="radio" name="rating" value="1" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">1</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating" value="2" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">2</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating" value="3" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">3</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating" value="4" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">4</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating" value="5" checked class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">5</span></label>
+                    <div class="flex justify-center gap-3 text-lg">
+                        <label class="cursor-pointer"><input type="radio" name="rating" value="1" class="peer sr-only"><span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">1</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating" value="2" class="peer sr-only"><span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">2</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating" value="3" class="peer sr-only"><span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">3</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating" value="4" class="peer sr-only"><span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">4</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating" value="5" checked class="peer sr-only"><span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">5</span></label>
                     </div>
                 </div>
                 <div>
@@ -113,8 +113,8 @@
                     <textarea id="calificar-comentario" rows="3" class="w-full bg-dark-950 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-gold-400 transition" placeholder="¿Qué te pareció el servicio y la atención?"></textarea>
                 </div>
                 <div class="flex justify-end gap-2">
-                    <button type="button" onclick="document.getElementById('calificar-modal').classList.add('hidden')" class="px-4 py-2 bg-dark-900 text-slate-300 text-xs rounded-xl">Cerrar</button>
-                    <button type="submit" class="btn-gold text-xs uppercase tracking-wider py-2 px-4">Publicar</button>
+                    <button type="button" onclick="document.getElementById('calificar-modal').classList.add('hidden')" class="btn-secondary !py-2 !px-4 !text-xs">Cerrar</button>
+                    <button type="submit" class="btn-gold !py-2 !px-4 !text-xs">Publicar</button>
                 </div>
             </form>
         </div>

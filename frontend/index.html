@@ -74,12 +74,12 @@
 
             <!-- ACTIONS -->
             <div class="hidden md:flex items-center gap-3">
-                <button onclick="openPerformanceModal()" class="p-2 rounded-xl bg-dark-900 hover:bg-dark-800 border border-white/10 text-slate-400 hover:text-gold-400 transition" title="Auditoría de Rendimiento">
+                <button onclick="openPerformanceModal()" class="p-2.5 rounded-xl bg-dark-900/80 hover:bg-dark-800 border border-white/10 text-slate-400 hover:text-gold-400 transition" title="Auditoría de Rendimiento">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                     </svg>
                 </button>
-                <a href="#reserva" class="btn-gold text-xs uppercase tracking-wider">
+                <a href="#reserva" class="btn-gold text-xs">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                         <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -89,8 +89,9 @@
                     <span>Reservar Turno</span>
                 </a>
                 <div id="nav-auth-buttons">
-                    <a href="login.html" class="px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-slate-300 hover:text-white text-xs font-semibold transition">
-                        Staff
+                    <a href="login.html" class="btn-staff-pill">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span>Staff</span>
                     </a>
                 </div>
             </div>
@@ -160,10 +161,10 @@
         </div>
 
         <div class="mt-auto pt-6 border-t border-white/10 space-y-3">
-            <a href="#reserva" onclick="toggleMobileNav(false)" class="btn-gold w-full text-xs uppercase tracking-wider py-3.5">
+            <a href="#reserva" onclick="toggleMobileNav(false)" class="btn-gold w-full text-xs py-3.5">
                 Reservar Turno
             </a>
-            <a href="login.html" class="block w-full py-3 text-center bg-dark-900 border border-white/10 rounded-xl text-xs font-semibold text-slate-300">
+            <a href="login.html" class="btn-secondary w-full text-xs py-3">
                 Acceso Personal (Staff)
             </a>
         </div>
@@ -189,7 +190,7 @@
             </p>
 
             <div class="mt-8 flex flex-wrap justify-center gap-3.5 reveal-on-scroll delay-300">
-                <a href="#reserva" class="btn-gold text-xs sm:text-sm uppercase tracking-wider">
+                <a href="#reserva" class="btn-gold text-xs sm:text-sm">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                     </svg>
@@ -273,9 +274,9 @@
                         </div>
                     </div>
                     <div class="p-6 pt-0">
-                        <a href="#reserva" onclick="preselectBarber(1)" class="w-full py-3 bg-dark-900 hover:bg-gold-500 hover:text-dark-950 border border-white/10 rounded-xl text-xs text-slate-200 font-bold transition flex items-center justify-center gap-2 group">
+                        <a href="#reserva" onclick="preselectBarber(1)" class="btn-card-action group">
                             <span>Agendar con Carlos</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </a>
                     </div>
                 </div>
@@ -307,9 +308,9 @@
                         </div>
                     </div>
                     <div class="p-6 pt-0">
-                        <a href="#reserva" onclick="preselectBarber(2)" class="w-full py-3 bg-dark-900 hover:bg-gold-500 hover:text-dark-950 border border-white/10 rounded-xl text-xs text-slate-200 font-bold transition flex items-center justify-center gap-2 group">
+                        <a href="#reserva" onclick="preselectBarber(2)" class="btn-card-action group">
                             <span>Agendar con Mateo</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </a>
                     </div>
                 </div>
@@ -341,9 +342,9 @@
                         </div>
                     </div>
                     <div class="p-6 pt-0">
-                        <a href="#reserva" onclick="preselectBarber(3)" class="w-full py-3 bg-dark-900 hover:bg-gold-500 hover:text-dark-950 border border-white/10 rounded-xl text-xs text-slate-200 font-bold transition flex items-center justify-center gap-2 group">
+                        <a href="#reserva" onclick="preselectBarber(3)" class="btn-card-action group">
                             <span>Agendar con David</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </a>
                     </div>
                 </div>
@@ -419,9 +420,12 @@
                         </div>
                         <p class="text-xs text-slate-400 mt-1.5">Degradado milimétrico o tijera clásica con acabado a navaja libre.</p>
                     </div>
-                    <div class="text-right flex-shrink-0">
+                    <div class="text-right flex-shrink-0 flex flex-col items-end gap-1.5">
                         <div class="text-base font-bold text-gold-400 font-heading">$35,000</div>
-                        <a href="#reserva" onclick="preselectService(1)" class="text-xs text-slate-300 hover:text-gold-400 font-semibold underline mt-1 block">Elegir</a>
+                        <a href="#reserva" onclick="preselectService(1)" class="btn-select-pill">
+                            <span>Elegir</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </a>
                     </div>
                 </div>
 
@@ -434,9 +438,12 @@
                         </div>
                         <p class="text-xs text-slate-400 mt-1.5">Toalla caliente aromatizada, bálsamos nutritivos e hidratación facial.</p>
                     </div>
-                    <div class="text-right flex-shrink-0">
+                    <div class="text-right flex-shrink-0 flex flex-col items-end gap-1.5">
                         <div class="text-base font-bold text-gold-400 font-heading">$25,000</div>
-                        <a href="#reserva" onclick="preselectService(2)" class="text-xs text-slate-300 hover:text-gold-400 font-semibold underline mt-1 block">Elegir</a>
+                        <a href="#reserva" onclick="preselectService(2)" class="btn-select-pill">
+                            <span>Elegir</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </a>
                     </div>
                 </div>
 
@@ -449,9 +456,12 @@
                         </div>
                         <p class="text-xs text-slate-400 mt-1.5">Corte completo + Ritual de barba + Mascarilla facial purificante.</p>
                     </div>
-                    <div class="text-right flex-shrink-0">
+                    <div class="text-right flex-shrink-0 flex flex-col items-end gap-1.5">
                         <div class="text-base font-bold text-gold-400 font-heading">$55,000</div>
-                        <a href="#reserva" onclick="preselectService(3)" class="text-xs text-slate-300 hover:text-gold-400 font-semibold underline mt-1 block">Elegir</a>
+                        <a href="#reserva" onclick="preselectService(3)" class="btn-select-pill">
+                            <span>Elegir</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </a>
                     </div>
                 </div>
 
@@ -464,9 +474,12 @@
                         </div>
                         <p class="text-xs text-slate-400 mt-1.5">Exfoliación suave, mascarilla de carbón activo y masaje craneal.</p>
                     </div>
-                    <div class="text-right flex-shrink-0">
+                    <div class="text-right flex-shrink-0 flex flex-col items-end gap-1.5">
                         <div class="text-base font-bold text-gold-400 font-heading">$30,000</div>
-                        <a href="#reserva" onclick="preselectService(4)" class="text-xs text-slate-300 hover:text-gold-400 font-semibold underline mt-1 block">Elegir</a>
+                        <a href="#reserva" onclick="preselectService(4)" class="btn-select-pill">
+                            <span>Elegir</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </a>
                     </div>
                 </div>
 
@@ -691,12 +704,12 @@
                 </div>
 
                 <div class="flex items-center gap-4 text-slate-400 text-xs">
-                    <button onclick="openPerformanceModal()" class="hover:text-gold-400 transition flex items-center gap-1.5 font-mono">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span id="perf-fps-val">60 FPS</span> • Diagnóstico
+                    <button onclick="openPerformanceModal()" class="btn-secondary !py-1.5 !px-3 !text-[11px]">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="perf-fps-val">60 FPS</span>
                     </button>
                     <span>•</span>
-                    <a href="login.html" class="hover:text-white transition">Acceso Staff</a>
+                    <a href="login.html" class="hover:text-gold-400 transition font-semibold">Acceso Staff</a>
                 </div>
             </div>
 
@@ -713,7 +726,7 @@
             <span class="text-[10px] text-gold-400 font-bold uppercase tracking-wider block">Atención Hoy</span>
             <span class="text-xs font-bold text-white">Reserva en 30 seg</span>
         </div>
-        <a href="#reserva" class="btn-gold text-xs uppercase tracking-wider px-5 py-2.5">
+        <a href="#reserva" class="btn-gold text-xs px-5 py-2.5">
             Agendar Cita
         </a>
     </div>
@@ -739,16 +752,16 @@
                 <label class="block text-[11px] font-semibold text-slate-300 mb-1">Tu Link de Gestión:</label>
                 <div class="flex gap-2">
                     <input type="text" id="conf-link-input" readonly class="w-full bg-dark-950 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-gold-400 font-mono focus:outline-none">
-                    <button onclick="copyManagementLink()" class="px-3 py-1.5 bg-gold-500 hover:bg-gold-400 text-dark-950 rounded-lg text-xs font-bold transition">Copiar</button>
+                    <button onclick="copyManagementLink()" class="btn-gold !py-1.5 !px-3 !text-[11px]">Copiar</button>
                 </div>
             </div>
 
             <div class="space-y-2">
-                <a id="conf-whatsapp-btn" href="#" target="_blank" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                <a id="conf-whatsapp-btn" href="#" target="_blank" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition shadow-lg">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                     <span>Guardar y Notificar por WhatsApp</span>
                 </a>
-                <a id="conf-view-btn" href="#" class="w-full py-2.5 bg-dark-900 hover:bg-dark-800 border border-white/10 text-gold-400 rounded-xl text-xs font-bold flex items-center justify-center transition">
+                <a id="conf-view-btn" href="#" class="btn-secondary w-full !py-2.5 !text-xs">
                     Ver mi Cita en Línea
                 </a>
                 <button onclick="closeConfirmationModal()" class="w-full py-2 text-slate-400 hover:text-white text-xs transition">
@@ -794,7 +807,7 @@
                 <div id="benchmark-result" class="hidden"></div>
 
                 <div class="pt-2">
-                    <button id="btn-run-benchmark" onclick="executePerformanceBenchmark()" class="btn-gold w-full text-xs uppercase tracking-wider py-3">
+                    <button id="btn-run-benchmark" onclick="executePerformanceBenchmark()" class="btn-gold w-full text-xs py-3.5">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                         <span>Ejecutar Test de Velocidad & DOM</span>
                     </button>
@@ -879,7 +892,7 @@
                 const navAuth = document.getElementById('nav-auth-buttons');
                 if (navAuth && user) {
                     navAuth.innerHTML = `
-                        <button onclick="redirectByRole('${user.rol}')" class="px-3.5 py-2 bg-gold-500 hover:bg-gold-400 text-dark-950 text-xs font-bold rounded-xl transition">
+                        <button onclick="redirectByRole('${user.rol}')" class="btn-gold !py-2 !px-3.5 !text-xs">
                             Panel ${user.rol}
                         </button>
                         <button onclick="handleLogout()" class="text-xs text-slate-400 hover:text-white font-semibold transition ml-2">Salir</button>

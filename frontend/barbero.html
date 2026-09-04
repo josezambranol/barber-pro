@@ -47,7 +47,7 @@
             </a>
             <div class="flex items-center gap-4 text-xs">
                 <span class="text-slate-400 hidden sm:inline">Sesión: <strong id="nav-user-name" class="text-white">...</strong></span>
-                <button onclick="handleLogout()" class="px-3 py-1.5 rounded-lg bg-dark-900 border border-white/10 text-slate-400 hover:text-rose-400 font-semibold transition">
+                <button onclick="handleLogout()" class="btn-secondary !py-2 !px-3.5 !text-xs !text-slate-300 hover:!text-rose-400">
                     Cerrar Sesión
                 </button>
             </div>
@@ -66,7 +66,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <label class="text-xs text-slate-400 font-semibold">Fecha:</label>
-                    <input type="date" id="barbero-agenda-date" onchange="loadBarberoDashboard()" class="bg-dark-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-400">
+                    <input type="date" id="barbero-agenda-date" onchange="loadBarberoDashboard()" class="bg-dark-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-gold-400">
                 </div>
             </div>
 
@@ -91,7 +91,7 @@
 
     <!-- MODAL CANCELAR CITA -->
     <div id="cancelar-cita-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="clean-card max-w-md w-full p-6 border border-rose-500/30">
+        <div class="clean-card max-w-md w-full p-6 border border-rose-500/30 shadow-2xl">
             <h3 class="text-lg font-bold text-white font-heading">Cancelar Turno de Cliente</h3>
             <p class="text-xs text-slate-400 mt-1">Ingresa el motivo de cancelación que se registrará en la auditoría.</p>
             <form onsubmit="submitCancelarCita(event)" class="mt-4 space-y-4">
@@ -101,7 +101,7 @@
                     <textarea id="cancelar-motivo" required rows="3" class="w-full bg-dark-950 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-rose-500" placeholder="Ej: Barbero indispuesto, reprogramación"></textarea>
                 </div>
                 <div class="flex justify-end gap-2">
-                    <button type="button" onclick="document.getElementById('cancelar-cita-modal').classList.add('hidden')" class="px-4 py-2 bg-dark-900 text-slate-300 text-xs rounded-xl">Volver</button>
+                    <button type="button" onclick="document.getElementById('cancelar-cita-modal').classList.add('hidden')" class="btn-secondary !py-2 !px-4 !text-xs">Volver</button>
                     <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs rounded-xl transition">Confirmar Cancelación</button>
                 </div>
             </form>

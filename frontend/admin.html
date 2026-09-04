@@ -47,11 +47,11 @@
             </a>
             <div class="flex items-center gap-3 text-xs">
                 <span class="text-slate-400 hidden md:inline">Admin: <strong id="nav-user-name" class="text-white">...</strong></span>
-                <a href="http://localhost:8080/swagger-ui.html" target="_blank" class="px-3 py-1.5 bg-dark-900 hover:bg-dark-800 border border-white/10 text-gold-400 font-mono rounded-xl transition flex items-center gap-1.5">
+                <a href="http://localhost:8080/swagger-ui.html" target="_blank" class="btn-secondary !py-2 !px-3.5 !text-xs !font-mono !text-gold-400">
                     <span>Swagger API</span>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 </a>
-                <button onclick="handleLogout()" class="px-3 py-1.5 rounded-xl bg-dark-900 border border-white/10 text-slate-400 hover:text-rose-400 font-semibold transition">
+                <button onclick="handleLogout()" class="btn-secondary !py-2 !px-3.5 !text-xs !text-slate-400 hover:!text-rose-400">
                     Cerrar Sesión
                 </button>
             </div>
@@ -88,14 +88,14 @@
                     <p class="text-xs text-slate-400 mt-0.5">Captura en tiempo real de logins fallidos, cambios de rol de usuarios y cancelaciones de citas.</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <select id="audit-filter-type" onchange="filterAuditLogs(this.value)" class="bg-dark-950 border border-white/10 text-xs text-white rounded-xl px-3 py-2">
+                    <select id="audit-filter-type" onchange="filterAuditLogs(this.value)" class="bg-dark-950 border border-white/10 text-xs text-white rounded-xl px-3 py-2.5">
                         <option value="">Todos los eventos</option>
                         <option value="LOGIN_FAILED">LOGIN_FAILED (Fuerza Bruta / Fallos)</option>
                         <option value="ROLE_CHANGED">ROLE_CHANGED (Cambios de Rol)</option>
                         <option value="APPOINTMENT_CANCELLED">APPOINTMENT_CANCELLED (Cancelaciones)</option>
                         <option value="UNAUTHORIZED_ACCESS">UNAUTHORIZED_ACCESS (Accesos denegados)</option>
                     </select>
-                    <button onclick="loadAdminDashboard()" class="px-3 py-2 bg-dark-900 hover:bg-dark-800 border border-white/10 text-xs rounded-xl transition">
+                    <button onclick="loadAdminDashboard()" class="btn-secondary !py-2.5 !px-3.5 !text-xs">
                         Actualizar
                     </button>
                 </div>
@@ -127,7 +127,7 @@
             <div class="clean-card rounded-2xl p-6 border border-white/10">
                 <div class="flex justify-between items-center mb-4">
                     <h2 class="text-base font-bold font-heading text-white">SERVICIOS DE LA BARBERÍA</h2>
-                    <button onclick="document.getElementById('nuevo-servicio-modal').classList.remove('hidden')" class="btn-gold text-xs uppercase tracking-wider py-2 px-3.5">
+                    <button onclick="document.getElementById('nuevo-servicio-modal').classList.remove('hidden')" class="btn-gold !py-2 !px-3.5 !text-xs">
                         + Nuevo Servicio
                     </button>
                 </div>
@@ -186,8 +186,8 @@
                     </div>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="document.getElementById('nuevo-servicio-modal').classList.add('hidden')" class="px-4 py-2 bg-dark-900 text-slate-300 text-xs rounded-xl">Cancelar</button>
-                    <button type="submit" class="btn-gold text-xs uppercase tracking-wider py-2 px-4">Guardar</button>
+                    <button type="button" onclick="document.getElementById('nuevo-servicio-modal').classList.add('hidden')" class="btn-secondary !py-2 !px-4 !text-xs">Cancelar</button>
+                    <button type="submit" class="btn-gold !py-2 !px-4 !text-xs">Guardar</button>
                 </div>
             </form>
         </div>

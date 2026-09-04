@@ -6,11 +6,14 @@
     --bg-surface-elevated: #131A2B;
     --bg-surface-hover: #192238;
     
+    --gold-100: #FFFDF0;
+    --gold-200: #FFF3C4;
     --gold-300: #FDE68A;
     --gold-400: #FCD34D;
     --gold-500: #EAB308;
     --gold-600: #CA8A04;
-    --gold-glow: rgba(234, 179, 8, 0.25);
+    --gold-700: #A16207;
+    --gold-glow: rgba(234, 179, 8, 0.35);
     --gold-subtle: rgba(234, 179, 8, 0.08);
     
     --emerald-400: #34D399;
@@ -22,8 +25,8 @@
     --text-muted: #64748B;
     
     --border-subtle: rgba(255, 255, 255, 0.07);
-    --border-gold: rgba(234, 179, 8, 0.3);
-    --border-hover: rgba(234, 179, 8, 0.5);
+    --border-gold: rgba(245, 208, 97, 0.3);
+    --border-hover: rgba(245, 208, 97, 0.55);
     
     --radius-sm: 8px;
     --radius-md: 14px;
@@ -54,9 +57,9 @@ body {
     overflow-x: hidden;
     position: relative;
     background-image: 
-        radial-gradient(circle at 50% -5%, rgba(234, 179, 8, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% -5%, rgba(234, 179, 8, 0.14) 0%, transparent 50%),
         radial-gradient(circle at 90% 40%, rgba(56, 189, 248, 0.04) 0%, transparent 40%),
-        radial-gradient(circle at 10% 80%, rgba(234, 179, 8, 0.05) 0%, transparent 45%);
+        radial-gradient(circle at 10% 80%, rgba(234, 179, 8, 0.06) 0%, transparent 45%);
     background-attachment: fixed;
 }
 
@@ -94,7 +97,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 20px rgba(234, 179, 8, 0.15);
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.2);
     overflow: hidden;
     transition: all var(--transition-smooth);
 }
@@ -103,7 +106,7 @@ body {
     content: '';
     position: absolute;
     inset: -50%;
-    background: conic-gradient(from 0deg, transparent 0%, transparent 70%, rgba(253, 224, 71, 0.8) 100%);
+    background: conic-gradient(from 0deg, transparent 0%, transparent 70%, rgba(253, 224, 71, 0.9) 100%);
     animation: rotateGlow 4s linear infinite;
     z-index: 1;
 }
@@ -164,6 +167,211 @@ body {
 .gold-border-glow {
     border: 1px solid rgba(234, 179, 8, 0.35);
     box-shadow: 0 0 25px rgba(234, 179, 8, 0.08);
+}
+
+/* ====================================================
+   SISTEMA DE BOTONES DE ALTO LUJO (HAUTE HORLOGERIE)
+   ==================================================== */
+
+/* 1. BOTÓN PRINCIPAL: ORO IMPERIAL METÁLICO BISELADO */
+.btn-gold {
+    position: relative;
+    background: linear-gradient(135deg, #FFF7D9 0%, #F6D365 20%, #E6AC38 48%, #C78619 75%, #9A5606 100%);
+    color: #0A0D14 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 245, 196, 0.9);
+    border-radius: 14px;
+    padding: 0.85rem 1.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.35),
+        0 4px 18px -2px rgba(230, 172, 56, 0.45),
+        0 0 35px -5px rgba(246, 211, 101, 0.25);
+}
+
+.btn-gold::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.6) 45%,
+        rgba(255, 255, 255, 0.85) 50%,
+        rgba(255, 255, 255, 0.6) 55%,
+        transparent 80%
+    );
+    transform: skewX(-20deg);
+    transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.btn-gold:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: #FFFFFF;
+    box-shadow: 
+        inset 0 1px 2px rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.4),
+        0 8px 30px rgba(230, 172, 56, 0.65),
+        0 0 50px rgba(255, 215, 0, 0.35);
+}
+
+.btn-gold:hover::before {
+    left: 150%;
+}
+
+.btn-gold:active {
+    transform: translateY(0px) scale(0.98);
+    box-shadow: 
+        inset 0 2px 5px rgba(0, 0, 0, 0.5),
+        0 2px 10px rgba(230, 172, 56, 0.3);
+}
+
+/* 2. BOTÓN SECUNDARIO: CRISTAL OBSIDIANA CON BORDE ORO SATINADO */
+.btn-secondary {
+    position: relative;
+    background: linear-gradient(180deg, rgba(26, 35, 58, 0.75) 0%, rgba(13, 18, 31, 0.95) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #F8FAFC;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(245, 208, 97, 0.38);
+    border-radius: 14px;
+    padding: 0.85rem 1.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.14),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.5),
+        0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(180deg, rgba(35, 48, 80, 0.9) 0%, rgba(19, 26, 43, 0.98) 100%);
+    border-color: var(--gold-400);
+    color: var(--gold-300);
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.25),
+        0 0 25px rgba(245, 208, 97, 0.3),
+        0 6px 20px rgba(0, 0, 0, 0.7);
+}
+
+.btn-secondary:active {
+    transform: translateY(0px) scale(0.98);
+}
+
+/* 3. BOTÓN DE ACCIÓN DE TARJETA (BARBEROS) */
+.btn-card-action {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(180deg, rgba(22, 30, 50, 0.8) 0%, rgba(11, 15, 26, 0.98) 100%);
+    border: 1px solid rgba(245, 208, 97, 0.3);
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    color: #E2E8F0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 12px rgba(0, 0, 0, 0.4);
+}
+
+.btn-card-action:hover {
+    background: linear-gradient(135deg, #FFF7D9 0%, #F6D365 30%, #E6AC38 70%, #C78619 100%);
+    color: #0A0D14 !important;
+    border-color: #FFF7D9;
+    transform: translateY(-2px);
+    box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.8),
+        0 6px 20px rgba(230, 172, 56, 0.5);
+}
+
+.btn-card-action:hover svg {
+    transform: translateX(4px);
+    stroke: #0A0D14;
+}
+
+/* 4. PILL BUTTON DE SERVICIOS */
+.btn-select-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(234, 179, 8, 0.12) 0%, rgba(234, 179, 8, 0.02) 100%);
+    border: 1px solid rgba(245, 208, 97, 0.35);
+    color: var(--gold-300);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-select-pill:hover {
+    background: linear-gradient(135deg, #F6D365 0%, #E6AC38 100%);
+    color: #070A10 !important;
+    border-color: #FFF;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.5);
+}
+
+/* 5. NAVBAR STAFF PILL */
+.btn-staff-pill {
+    padding: 0.55rem 1.15rem;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(26, 35, 58, 0.7) 0%, rgba(13, 18, 31, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #CBD5E1;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+}
+
+.btn-staff-pill:hover {
+    background: rgba(30, 41, 68, 0.95);
+    border-color: rgba(245, 208, 97, 0.5);
+    color: var(--gold-300);
+    box-shadow: 0 0 18px rgba(245, 208, 97, 0.2);
+    transform: translateY(-1px);
 }
 
 /* ====================================================
@@ -313,7 +521,7 @@ body {
 .turnos-day-card:hover, .turnos-day-card.active {
     background: var(--bg-surface-elevated);
     border-color: var(--gold-500);
-    box-shadow: 0 0 20px rgba(234, 179, 8, 0.12);
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.15);
 }
 
 .turnos-progress-bar {
@@ -332,26 +540,29 @@ body {
 }
 
 .slot-pill {
-    padding: 0.6rem 0.8rem;
-    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+    border-radius: 12px;
     font-size: 0.75rem;
     font-weight: 600;
     text-align: center;
     transition: all var(--transition-fast);
     border: 1px solid var(--border-subtle);
-    background: rgba(7, 10, 16, 0.6);
+    background: rgba(7, 10, 16, 0.7);
+    cursor: pointer;
 }
 
 .slot-pill.available {
-    border-color: rgba(16, 185, 129, 0.3);
+    border-color: rgba(16, 185, 129, 0.35);
     color: #A7F3D0;
-    background: rgba(16, 185, 129, 0.08);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, rgba(7, 10, 16, 0.8) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .slot-pill.available:hover {
-    background: rgba(16, 185, 129, 0.2);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.25) 0%, rgba(7, 10, 16, 0.9) 100%);
     border-color: var(--emerald-400);
     transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
 }
 
 .slot-pill.occupied {
@@ -360,7 +571,7 @@ body {
     background: rgba(255, 255, 255, 0.02);
     cursor: not-allowed;
     text-decoration: line-through;
-    opacity: 0.6;
+    opacity: 0.55;
 }
 
 /* ====================================================
@@ -382,65 +593,6 @@ body {
 .delay-200 { transition-delay: 0.2s; }
 .delay-300 { transition-delay: 0.3s; }
 .delay-400 { transition-delay: 0.4s; }
-
-/* Botones con efecto de brillo */
-.btn-gold {
-    position: relative;
-    background: linear-gradient(135deg, #FDE68A 0%, #EAB308 50%, #CA8A04 100%);
-    color: #070A10;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    border-radius: 12px;
-    padding: 0.85rem 1.6rem;
-    overflow: hidden;
-    transition: all var(--transition-fast);
-    box-shadow: 0 4px 18px rgba(234, 179, 8, 0.25);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-}
-
-.btn-gold::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-    transform: rotate(25deg) translateY(-100%);
-    transition: transform 0.6s ease;
-}
-
-.btn-gold:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(234, 179, 8, 0.4);
-}
-
-.btn-gold:hover::after {
-    transform: rotate(25deg) translateY(100%);
-}
-
-.btn-secondary {
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    font-weight: 600;
-    border-radius: 12px;
-    padding: 0.85rem 1.5rem;
-    transition: all var(--transition-fast);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-}
-
-.btn-secondary:hover {
-    border-color: var(--border-gold);
-    color: var(--gold-300);
-    transform: translateY(-2px);
-}
 
 /* ====================================================
    OPTIMIZACIÓN MÓVIL (MOBILE-FIRST POLISH)
@@ -470,14 +622,15 @@ body {
         left: 0;
         right: 0;
         z-index: 40;
-        background: rgba(7, 10, 16, 0.92);
-        backdrop-filter: blur(16px);
-        border-top: 1px solid var(--border-subtle);
+        background: rgba(7, 10, 16, 0.94);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid rgba(245, 208, 97, 0.2);
         padding: 12px 16px;
         display: flex;
-        gap: 10px;
+        gap: 12px;
         align-items: center;
-        box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
     }
 }
 
@@ -486,7 +639,7 @@ body {
     position: fixed;
     top: 0;
     right: 0;
-    width: 280px;
+    width: 290px;
     height: 100vh;
     background: rgba(13, 18, 31, 0.98);
     backdrop-filter: blur(20px);
@@ -506,8 +659,8 @@ body {
 .mobile-nav-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
     z-index: 90;
     opacity: 0;
     pointer-events: none;
@@ -517,26 +670,6 @@ body {
 .mobile-nav-overlay.open {
     opacity: 1;
     pointer-events: auto;
-}
-
-/* ====================================================
-   BENCHMARK / PERFORMANCE MODAL
-   ==================================================== */
-.perf-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 8px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 600;
-}
-
-.perf-good {
-    background: rgba(16, 185, 129, 0.15);
-    color: #34D399;
-    border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 /* ====================================================
@@ -558,7 +691,7 @@ body {
     display: flex;
     align-items: center;
     padding: 14px 18px;
-    border-radius: 12px;
+    border-radius: 14px;
     font-size: 13px;
     font-weight: 600;
     box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.7);

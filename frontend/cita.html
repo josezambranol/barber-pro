@@ -110,14 +110,14 @@
                     <textarea id="cancelar-motivo" required rows="3" class="w-full bg-dark-950 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-rose-500 transition" placeholder="Ej: Imprevisto de horario laboral"></textarea>
                 </div>
                 <div class="flex justify-end gap-2">
-                    <button type="button" onclick="document.getElementById('modal-cancelar').classList.add('hidden')" class="px-4 py-2 bg-dark-900 text-slate-300 text-xs rounded-xl font-medium">Volver</button>
+                    <button type="button" onclick="document.getElementById('modal-cancelar').classList.add('hidden')" class="btn-secondary !py-2 !px-4 !text-xs">Volver</button>
                     <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs rounded-xl transition">Confirmar Cancelación</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL CALIFICAR CITA (1-5 ESTRELLAS LIMPIAS) -->
+    <!-- MODAL CALIFICAR CITA -->
     <div id="modal-calificar" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="clean-card max-w-md w-full p-6 border border-gold-500/40 shadow-2xl">
             <h3 class="text-lg font-bold text-white font-heading">Calificar Atención</h3>
@@ -125,12 +125,12 @@
             <form onsubmit="submitCalificar(event)" class="mt-4 space-y-4">
                 <div>
                     <label class="block text-xs text-slate-300 font-semibold mb-2">Puntuación (1 a 5)</label>
-                    <div class="flex justify-center gap-4 text-xl">
-                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="1" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">1</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="2" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">2</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="3" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">3</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="4" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">4</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="5" checked class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">5</span></label>
+                    <div class="flex justify-center gap-3 text-lg">
+                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="1" class="peer sr-only"><span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">1</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="2" class="peer sr-only"><span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">2</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="3" class="peer sr-only"><span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">3</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="4" class="peer sr-only"><span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">4</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="5" checked class="peer sr-only"><span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">5</span></label>
                     </div>
                 </div>
                 <div>
@@ -138,8 +138,8 @@
                     <textarea id="calificar-comentario" rows="3" class="w-full bg-dark-950 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-gold-400 transition" placeholder="¿Cómo fue la atención, puntualidad y resultado?"></textarea>
                 </div>
                 <div class="flex justify-end gap-2">
-                    <button type="button" onclick="document.getElementById('modal-calificar').classList.add('hidden')" class="px-4 py-2 bg-dark-900 text-slate-300 text-xs rounded-xl">Cerrar</button>
-                    <button type="submit" class="btn-gold text-xs uppercase tracking-wider py-2 px-4">Publicar Reseña</button>
+                    <button type="button" onclick="document.getElementById('modal-calificar').classList.add('hidden')" class="btn-secondary !py-2 !px-4 !text-xs">Cerrar</button>
+                    <button type="submit" class="btn-gold !py-2 !px-4 !text-xs">Publicar Reseña</button>
                 </div>
             </form>
         </div>
@@ -214,7 +214,7 @@
 
             if (cita.estado === 'PENDIENTE' || cita.estado === 'CONFIRMADA') {
                 actionsHtml += `
-                    <button onclick="document.getElementById('modal-cancelar').classList.remove('hidden')" class="w-full py-2.5 bg-rose-950/40 hover:bg-rose-900 border border-rose-800/40 text-rose-300 rounded-xl text-xs font-bold transition">
+                    <button onclick="document.getElementById('modal-cancelar').classList.remove('hidden')" class="btn-secondary w-full !py-3 !text-xs !text-rose-300 hover:!text-rose-200 hover:!border-rose-500/40">
                         Cancelar mi Cita
                     </button>
                 `;
@@ -222,7 +222,7 @@
 
             if (cita.estado === 'COMPLETADA') {
                 actionsHtml += `
-                    <button onclick="document.getElementById('modal-calificar').classList.remove('hidden')" class="btn-gold w-full text-xs uppercase tracking-wider py-3 shadow-lg">
+                    <button onclick="document.getElementById('modal-calificar').classList.remove('hidden')" class="btn-gold w-full text-xs py-3 shadow-lg">
                         Calificar mi Experiencia
                     </button>
                 `;
