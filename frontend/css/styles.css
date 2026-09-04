@@ -441,8 +441,141 @@ body {
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* ====================================================
+   EDITORIAL CHAPTER MARKERS (STYLE ATELIER)
+   ==================================================== */
+.chapter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+}
+
+.chapter-index {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--gold-500);
+    opacity: 0.9;
+}
+
+.chapter-line {
+    width: 32px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-500), transparent);
+}
+
+/* ====================================================
+   CONCIERGE QUICK-ACTION BAR (TRI-CHANNEL)
+   ==================================================== */
+.concierge-card {
+    background: #0E1322;
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all var(--transition-fast);
+}
+
+.concierge-card:hover {
+    border-color: var(--gold-500);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.concierge-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(234, 179, 8, 0.1);
+    border: 1px solid rgba(234, 179, 8, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-400);
+    flex-shrink: 0;
+}
+
+/* ====================================================
+   PILLARS & AMENITIES DEL ESTUDIO
+   ==================================================== */
+.pillar-card {
+    padding: 2rem;
+    border-radius: 18px;
+    background: #0E1322;
+    border: 1px solid var(--border-subtle);
+    transition: all var(--transition-smooth);
+}
+
+.pillar-card:hover {
+    border-color: rgba(234, 179, 8, 0.35);
+    transform: translateY(-3px);
+    background: #11172A;
+}
+
+/* ====================================================
+   FAQ ACCORDION (INTERACTIVO & MINIMALISTA)
+   ==================================================== */
+.faq-item {
+    border-bottom: 1px solid var(--border-subtle);
+    transition: border-color var(--transition-fast);
+}
+
+.faq-item:hover {
+    border-bottom-color: rgba(234, 179, 8, 0.3);
+}
+
+.faq-trigger {
+    width: 100%;
+    padding: 1.25rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.faq-trigger:hover {
+    color: var(--gold-400);
+}
+
+.faq-icon {
+    transition: transform var(--transition-fast);
+    color: var(--gold-400);
+    flex-shrink: 0;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(180deg);
+}
+
+.faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.faq-item.active .faq-content {
+    max-height: 250px;
+    padding-bottom: 1.25rem;
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg-dark); }
 ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--gold-500); }
+

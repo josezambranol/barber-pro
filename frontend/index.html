@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>Barbería Elites | Alta Barbería & Agendamiento Seguro</title>
+    <title>Barbería Elites | Alta Barbería Masculina & Agendamiento VIP</title>
     
     <!-- Google Fonts Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +24,7 @@
                             800: '#141B2D',
                         },
                         gold: {
+                            300: '#FDE68A',
                             400: '#FCD34D',
                             500: '#EAB308',
                             600: '#CA8A04',
@@ -36,6 +37,29 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="bg-dark-950 text-slate-100 min-h-screen flex flex-col selection:bg-gold-500 selection:text-black">
+
+    <!-- TOP LUXURY STATUS BAR -->
+    <div class="bg-dark-950/95 border-b border-white/5 py-2 px-4 text-[11px] text-slate-400 hidden sm:block">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Atelier Abierto • Lunes a Sábado: 9:00 AM – 8:00 PM</span>
+                </div>
+                <div class="hidden lg:flex items-center gap-2 text-slate-500">
+                    <span>•</span>
+                    <span>Sede Central: Av. Principal #45-18, Zona Rosa</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:+573008805324" class="hover:text-gold-400 transition font-mono">+57 300 880 5324</a>
+                <span class="text-slate-600">|</span>
+                <a href="https://wa.me/573008805324?text=Hola,%20quisiera%20consultar%20disponibilidad%20para%20una%20cita%20VIP" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition font-semibold text-slate-300 flex items-center gap-1.5">
+                    <span>Concierge WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
 
     <!-- NAVBAR DESKTOP & MOBILE -->
     <nav class="sticky top-0 z-50 bg-dark-950/90 backdrop-blur-xl border-b border-white/10">
@@ -58,16 +82,17 @@
                 </div>
             </a>
 
-            <!-- DESKTOP NAV LINKS -->
-            <div class="hidden md:flex items-center space-x-8 text-xs font-semibold uppercase tracking-wider text-slate-300">
-                <a href="#barberos" class="hover:text-gold-400 transition py-1">Barberos</a>
+            <!-- DESKTOP NAV LINKS (EDITORIAL INDEX) -->
+            <div class="hidden lg:flex items-center space-x-7 text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <a href="#historia" class="hover:text-gold-400 transition py-1">/ 01 El Estudio</a>
+                <a href="#servicios" class="hover:text-gold-400 transition py-1">/ 02 Servicios</a>
+                <a href="#barberos" class="hover:text-gold-400 transition py-1">/ 03 Barberos</a>
                 <a href="#turnos-en-vivo" class="hover:text-gold-400 transition py-1 flex items-center gap-1.5">
-                    <span>Turnos</span>
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>/ 04 Turnos</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 </a>
-                <a href="#servicios" class="hover:text-gold-400 transition py-1">Servicios</a>
-                <a href="#experiencia" class="hover:text-gold-400 transition py-1">Estudio</a>
-                <a href="#opiniones" class="hover:text-gold-400 transition py-1">Opiniones</a>
+                <a href="#sede" class="hover:text-gold-400 transition py-1">/ 05 Sede</a>
+                <a href="#faq" class="hover:text-gold-400 transition py-1">/ 06 FAQ</a>
             </div>
 
             <!-- ACTIONS -->
@@ -89,7 +114,7 @@
             </div>
 
             <!-- MOBILE MENU BUTTON -->
-            <div class="flex md:hidden items-center gap-2">
+            <div class="flex lg:hidden items-center gap-2">
                 <button onclick="toggleMobileNav(true)" class="p-2.5 rounded-xl bg-dark-900 border border-white/10 text-white focus:outline-none" aria-label="Abrir menú">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -125,25 +150,29 @@
         </div>
 
         <div class="flex flex-col space-y-4 py-6 text-sm font-semibold text-slate-200">
-            <a href="#barberos" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
-                <span>Barberos Reconocidos</span>
-            </a>
-            <a href="#turnos-en-vivo" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-emerald-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                <span>Contador de Turnos</span>
+            <a href="#historia" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
+                <span class="text-xs font-mono text-gold-400">/ 01</span>
+                <span>El Estudio & Filosofía</span>
             </a>
             <a href="#servicios" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                <span>Servicios & Precios</span>
+                <span class="text-xs font-mono text-gold-400">/ 02</span>
+                <span>Carta de Servicios</span>
             </a>
-            <a href="#experiencia" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                <span>El Estudio</span>
+            <a href="#barberos" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
+                <span class="text-xs font-mono text-gold-400">/ 03</span>
+                <span>Maestros Barberos</span>
             </a>
-            <a href="#opiniones" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                <span>Opiniones</span>
+            <a href="#turnos-en-vivo" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
+                <span class="text-xs font-mono text-emerald-400">/ 04</span>
+                <span>Contador de Turnos</span>
+            </a>
+            <a href="#sede" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
+                <span class="text-xs font-mono text-gold-400">/ 05</span>
+                <span>Sede & Ubicación</span>
+            </a>
+            <a href="#faq" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
+                <span class="text-xs font-mono text-gold-400">/ 06</span>
+                <span>Preguntas Frecuentes</span>
             </a>
         </div>
 
@@ -158,7 +187,7 @@
     </div>
 
     <!-- HERO SECTION (EDITORIAL, FLUIDO, CINEMÁTICO) -->
-    <header class="relative py-28 sm:py-36 overflow-hidden" style="background: linear-gradient(180deg, rgba(7, 10, 16, 0.85) 0%, #070A10 100%), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;">
+    <header class="relative py-24 sm:py-32 overflow-hidden" style="background: linear-gradient(180deg, rgba(7, 10, 16, 0.88) 0%, #070A10 100%), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;">
         
         <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
             
@@ -173,7 +202,7 @@
             </h1>
 
             <p class="mt-6 text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed reveal-on-scroll delay-200">
-                El ritual de barbería de alta gama con asesoría de visagismo y toalla caliente. Reserva tu turno en segundos y gestiona tu cita con total privacidad.
+                El ritual de barbería de alta gama con asesoría de visagismo, toalla caliente y café de especialidad. Reserva tu turno en 30 segundos y gestiona tu cita con total privacidad.
             </p>
 
             <div class="mt-8 flex flex-wrap justify-center gap-4 reveal-on-scroll delay-300">
@@ -181,22 +210,22 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                     </svg>
-                    <span>Reservar Turno</span>
+                    <span>Reservar Turno Online</span>
                 </a>
                 <a href="#turnos-en-vivo" class="btn-secondary text-xs sm:text-sm">
                     <span>Consultar Disponibilidad</span>
                 </a>
             </div>
 
-            <!-- MÉTRICAS EDITORIALES (SIN CAJAS REPETITIVAS) -->
-            <div class="mt-16 pt-8 border-t border-white/10 grid grid-cols-3 gap-6 max-w-lg mx-auto text-center reveal-on-scroll">
+            <!-- MÉTRICAS EDITORIALES -->
+            <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-3 gap-6 max-w-lg mx-auto text-center reveal-on-scroll">
                 <div>
                     <div class="text-2xl font-black text-white font-heading">100%</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">Acceso Sin Password</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Sin Contraseñas</div>
                 </div>
                 <div class="border-x border-white/10">
                     <div class="text-2xl font-black text-gold-400 font-heading">4.9 / 5.0</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">Satisfacción Cliente</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Google Reviews</div>
                 </div>
                 <div>
                     <div class="text-2xl font-black text-emerald-400 font-heading">0 min</div>
@@ -207,16 +236,221 @@
         </div>
     </header>
 
-    <!-- SECCIÓN: BARBEROS RECONOCIDOS -->
-    <section id="barberos" class="py-24 bg-dark-950 border-t border-white/5">
+    <!-- CONCIERGE QUICK-ACTION BAR (TRI-CHANNEL INSPIRADO EN ARQUITECTURA MORGANS) -->
+    <section class="py-8 bg-dark-900/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-4">
+                
+                <a href="#reserva" class="concierge-card group">
+                    <div class="concierge-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase font-bold text-gold-400 tracking-wider block">Canal Directo</span>
+                        <h3 class="text-sm font-bold text-white group-hover:text-gold-300 transition font-heading">Reserva Online 24/7</h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Elige fecha, barbero y turno en tiempo real sin esperas.</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/573008805324?text=Hola,%20deseo%20asistencia%20personalizada%20para%20mi%20cita%20en%20Barber%C3%ADa%20Elites" target="_blank" rel="noopener noreferrer" class="concierge-card group">
+                    <div class="concierge-icon !text-emerald-400 !bg-emerald-500/10 !border-emerald-500/20">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase font-bold text-emerald-400 tracking-wider block">Atención Personal</span>
+                        <h3 class="text-sm font-bold text-white group-hover:text-emerald-300 transition font-heading">Concierge WhatsApp</h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Resolución inmediata de dudas, eventos y servicios especiales.</p>
+                    </div>
+                </a>
+
+                <a href="tel:+573008805324" class="concierge-card group">
+                    <div class="concierge-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase font-bold text-gold-400 tracking-wider block">Línea Telefónica</span>
+                        <h3 class="text-sm font-bold text-white group-hover:text-gold-300 transition font-heading">+57 300 880 5324</h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Comunícate con recepción en nuestro horario habitual.</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 01: EL ESTUDIO & FILOSOFÍA -->
+    <section id="historia" class="py-24 bg-dark-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="flex flex-wrap items-end justify-between gap-6 mb-12 reveal-on-scroll">
-                <div>
-                    <span class="text-xs uppercase tracking-widest font-bold text-gold-400">Elenco Profesional</span>
-                    <h2 class="text-3xl sm:text-4xl font-heading font-black text-white mt-1">BARBEROS RECONOCIDOS</h2>
-                    <p class="text-slate-400 mt-1.5 text-sm max-w-xl">Maestros del detalle y especialistas en corte masculino, visagismo y afeitado tradicional.</p>
+            <div class="mb-14 reveal-on-scroll">
+                <div class="chapter-tag mb-2">
+                    <span class="chapter-index">/ 01</span>
+                    <span class="chapter-line"></span>
+                    <span>Historia & Filosofía</span>
                 </div>
+                <h2 class="text-3xl sm:text-4xl font-heading font-black text-white">EL ARTE DE LA DISTINCIÓN MASCULINA</h2>
+                <p class="text-slate-400 mt-2 text-sm max-w-2xl">
+                    Nacimos para transformar un corte rutinario en un ritual privado de relajación, precisión y alta técnica artesanal.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-4 sm:grid-cols-2 gap-6">
+                
+                <div class="pillar-card reveal-on-scroll">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center text-gold-400 mb-4">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                    </div>
+                    <h3 class="font-heading font-bold text-base text-white">Puntualidad de Reloj</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Tu tiempo es sagrado. Nuestro sistema de agendamiento asegura cero tiempos muertos en sala de espera.
+                    </p>
+                </div>
+
+                <div class="pillar-card reveal-on-scroll delay-100">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center text-gold-400 mb-4">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </div>
+                    <h3 class="font-heading font-bold text-base text-white">Visagismo Personalizado</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Analizamos proporciones faciales y densidad capilar antes de trazar el primer corte o contorno de barba.
+                    </p>
+                </div>
+
+                <div class="pillar-card reveal-on-scroll delay-200">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center text-gold-400 mb-4">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                    </div>
+                    <h3 class="font-heading font-bold text-base text-white">Specialty Lounge & Bar</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Disfruta de café espresso de origen, bebidas selectas y atmósfera acústica curada sin estridencias.
+                    </p>
+                </div>
+
+                <div class="pillar-card reveal-on-scroll delay-300">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center text-gold-400 mb-4">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3 class="font-heading font-bold text-base text-white">Privacidad Criptográfica</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Tus reservas se gestionan mediante tokens únicos sin exponer tus datos personales en listas públicas.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 02: CARTA DE SERVICIOS -->
+    <section id="servicios" class="py-24 bg-dark-900/40 border-t border-b border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="mb-14 reveal-on-scroll">
+                <div class="chapter-tag mb-2">
+                    <span class="chapter-index">/ 02</span>
+                    <span class="chapter-line"></span>
+                    <span>Carta Signature</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-heading font-black text-white">SERVICIOS & TRATAMIENTOS</h2>
+                <p class="text-slate-400 mt-2 text-sm">Cada atención incluye lavado purificante, toalla caliente y producto de peinado profesional.</p>
+            </div>
+
+            <div id="landing-servicios-grid" class="divide-y divide-white/10">
+                
+                <!-- Service 1 -->
+                <div class="service-item-row flex items-center justify-between gap-4 reveal-on-scroll">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-3">
+                            <h3 class="service-name font-heading font-bold text-lg text-white transition">Corte Ejecutivo & Fade</h3>
+                            <span class="text-[10px] text-slate-400 font-mono">45 min</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Degradado milimétrico o tijera clásica con acabado a navaja libre y visagismo.</p>
+                    </div>
+                    <div class="text-right flex-shrink-0 flex items-center gap-4">
+                        <div class="text-lg font-bold text-gold-400 font-heading">$35,000</div>
+                        <a href="#reserva" onclick="preselectService(1)" class="btn-gold !py-1.5 !px-3 !text-xs">
+                            Elegir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-item-row flex items-center justify-between gap-4 reveal-on-scroll delay-100">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-3">
+                            <h3 class="service-name font-heading font-bold text-lg text-white transition">Perfilado de Barba & Spa</h3>
+                            <span class="text-[10px] text-slate-400 font-mono">30 min</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Toalla caliente aromatizada, aceites esenciales nutritivos y contornos a navaja.</p>
+                    </div>
+                    <div class="text-right flex-shrink-0 flex items-center gap-4">
+                        <div class="text-lg font-bold text-gold-400 font-heading">$25,000</div>
+                        <a href="#reserva" onclick="preselectService(2)" class="btn-gold !py-1.5 !px-3 !text-xs">
+                            Elegir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-item-row flex items-center justify-between gap-4 reveal-on-scroll delay-200">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-3">
+                            <h3 class="service-name font-heading font-bold text-lg text-white transition">Combo Elites Signature</h3>
+                            <span class="text-[10px] text-gold-400 font-mono font-bold">75 min</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Corte completo + Ritual de barba con toalla caliente + Mascarilla facial purificante.</p>
+                    </div>
+                    <div class="text-right flex-shrink-0 flex items-center gap-4">
+                        <div class="text-lg font-bold text-gold-400 font-heading">$55,000</div>
+                        <a href="#reserva" onclick="preselectService(3)" class="btn-gold !py-1.5 !px-3 !text-xs">
+                            Elegir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-item-row flex items-center justify-between gap-4 reveal-on-scroll delay-300">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-3">
+                            <h3 class="service-name font-heading font-bold text-lg text-white transition">Limpieza Facial Detox & Exfoliación</h3>
+                            <span class="text-[10px] text-slate-400 font-mono">40 min</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Vapor de ozono, mascarilla de arcilla negra purificante y masaje relajante craneal.</p>
+                    </div>
+                    <div class="text-right flex-shrink-0 flex items-center gap-4">
+                        <div class="text-lg font-bold text-gold-400 font-heading">$30,000</div>
+                        <a href="#reserva" onclick="preselectService(4)" class="btn-gold !py-1.5 !px-3 !text-xs">
+                            Elegir
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 03: MAESTROS BARBEROS -->
+    <section id="barberos" class="py-24 bg-dark-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="mb-14 reveal-on-scroll">
+                <div class="chapter-tag mb-2">
+                    <span class="chapter-index">/ 03</span>
+                    <span class="chapter-line"></span>
+                    <span>Elenco Profesional</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-heading font-black text-white">MAESTROS BARBEROS</h2>
+                <p class="text-slate-400 mt-2 text-sm max-w-xl">Especialistas en técnica tradicional, cortes de tendencia y asesoría personalizada de imagen.</p>
             </div>
 
             <div id="landing-barberos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -225,7 +459,7 @@
                 <div class="barber-showcase-item flex flex-col justify-between border border-white/10 reveal-on-scroll">
                     <div>
                         <div class="h-72 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Carlos Martínez" class="w-full h-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Carlos Martínez" loading="lazy" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
                             <span class="absolute top-3 right-3 bg-dark-950/90 text-gold-400 border border-gold-500/30 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md">
                                 Master Barber
@@ -253,7 +487,7 @@
                 <div class="barber-showcase-item flex flex-col justify-between border border-white/10 reveal-on-scroll delay-100">
                     <div>
                         <div class="h-72 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Mateo Rodríguez" class="w-full h-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Mateo Rodríguez" loading="lazy" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
                             <span class="absolute top-3 right-3 bg-dark-950/90 text-gold-400 border border-gold-500/30 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md">
                                 Beard Specialist
@@ -266,7 +500,7 @@
                             </div>
                             <p class="text-xs text-gold-400 font-semibold mt-0.5">Barba Spa & Toalla Caliente</p>
                             <p class="text-xs text-slate-400 mt-3 leading-relaxed">
-                                Maestro en perfilado con navaja clásica, aceites nutritivos y tratamiento facial purificante.
+                                Maestro en perfilado con navaja clásica, aceites nutritivos e hidratación profunda.
                             </p>
                         </div>
                     </div>
@@ -281,7 +515,7 @@
                 <div class="barber-showcase-item flex flex-col justify-between border border-white/10 reveal-on-scroll delay-200">
                     <div>
                         <div class="h-72 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="David Herrera" class="w-full h-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="David Herrera" loading="lazy" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
                             <span class="absolute top-3 right-3 bg-dark-950/90 text-gold-400 border border-gold-500/30 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md">
                                 Style Director
@@ -310,16 +544,18 @@
         </div>
     </section>
 
-    <!-- SECCIÓN: CONTADOR DE TURNOS POR DÍA (SIN NOMBRES) -->
+    <!-- CAPÍTULO 04: CONTADOR DE TURNOS POR DÍA (SIN NOMBRES) -->
     <section id="turnos-en-vivo" class="py-24 bg-dark-900/40 border-t border-b border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="flex flex-wrap items-end justify-between gap-6 mb-10 reveal-on-scroll">
-                <div>
-                    <span class="text-xs uppercase tracking-widest font-bold text-gold-400">Disponibilidad en Vivo</span>
-                    <h2 class="text-3xl sm:text-4xl font-heading font-black text-white mt-1">ESTADO DE TURNOS DIARIOS</h2>
-                    <p class="text-slate-400 mt-1.5 text-sm">Monitoreo anónimo en tiempo real. Consulta la cantidad de cupos disponibles por jornada.</p>
+            <div class="mb-10 reveal-on-scroll">
+                <div class="chapter-tag mb-2">
+                    <span class="chapter-index">/ 04</span>
+                    <span class="chapter-line"></span>
+                    <span>Disponibilidad en Vivo</span>
                 </div>
+                <h2 class="text-3xl sm:text-4xl font-heading font-black text-white">ESTADO DE TURNOS DIARIOS</h2>
+                <p class="text-slate-400 mt-1.5 text-sm">Monitoreo anónimo en tiempo real. Consulta la cantidad de cupos disponibles por jornada.</p>
             </div>
 
             <!-- TIMELINE HORIZONTAL DE DÍAS -->
@@ -345,138 +581,7 @@
         </div>
     </section>
 
-    <!-- SECCIÓN: CARTA DE SERVICIOS (ESTILO MENU EDITORIAL) -->
-    <section id="servicios" class="py-24 bg-dark-950">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center mb-16 reveal-on-scroll">
-                <span class="text-xs uppercase tracking-widest font-bold text-gold-400">Carta Signature</span>
-                <h2 class="text-3xl sm:text-4xl font-heading font-black text-white mt-1">SERVICIOS & TRATAMIENTOS</h2>
-                <p class="text-slate-400 mt-2 text-sm max-w-lg mx-auto">Cada atención incluye lavado purificante, toalla caliente y producto de peinado profesional.</p>
-            </div>
-
-            <div id="landing-servicios-grid" class="divide-y divide-white/10">
-                
-                <!-- Service 1 -->
-                <div class="service-item-row flex items-center justify-between gap-4 reveal-on-scroll">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-3">
-                            <h3 class="service-name font-heading font-bold text-lg text-white transition">Corte Ejecutivo & Fade</h3>
-                            <span class="text-[10px] text-slate-400 font-mono">45 min</span>
-                        </div>
-                        <p class="text-xs text-slate-400">Degradado milimétrico o tijera clásica con acabado a navaja libre.</p>
-                    </div>
-                    <div class="text-right flex-shrink-0 flex items-center gap-4">
-                        <div class="text-lg font-bold text-gold-400 font-heading">$35,000</div>
-                        <a href="#reserva" onclick="preselectService(1)" class="btn-gold !py-1.5 !px-3 !text-xs">
-                            Elegir
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Service 2 -->
-                <div class="service-item-row flex items-center justify-between gap-4 reveal-on-scroll delay-100">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-3">
-                            <h3 class="service-name font-heading font-bold text-lg text-white transition">Perfilado de Barba & Spa</h3>
-                            <span class="text-[10px] text-slate-400 font-mono">30 min</span>
-                        </div>
-                        <p class="text-xs text-slate-400">Toalla caliente aromatizada, bálsamos nutritivos e hidratación facial.</p>
-                    </div>
-                    <div class="text-right flex-shrink-0 flex items-center gap-4">
-                        <div class="text-lg font-bold text-gold-400 font-heading">$25,000</div>
-                        <a href="#reserva" onclick="preselectService(2)" class="btn-gold !py-1.5 !px-3 !text-xs">
-                            Elegir
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Service 3 -->
-                <div class="service-item-row flex items-center justify-between gap-4 reveal-on-scroll delay-200">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-3">
-                            <h3 class="service-name font-heading font-bold text-lg text-white transition">Combo Elites Signature</h3>
-                            <span class="text-[10px] text-gold-400 font-mono">75 min</span>
-                        </div>
-                        <p class="text-xs text-slate-400">Corte completo + Ritual de barba + Mascarilla facial purificante.</p>
-                    </div>
-                    <div class="text-right flex-shrink-0 flex items-center gap-4">
-                        <div class="text-lg font-bold text-gold-400 font-heading">$55,000</div>
-                        <a href="#reserva" onclick="preselectService(3)" class="btn-gold !py-1.5 !px-3 !text-xs">
-                            Elegir
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Service 4 -->
-                <div class="service-item-row flex items-center justify-between gap-4 reveal-on-scroll delay-300">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-3">
-                            <h3 class="service-name font-heading font-bold text-lg text-white transition">Limpieza Facial Detox</h3>
-                            <span class="text-[10px] text-slate-400 font-mono">40 min</span>
-                        </div>
-                        <p class="text-xs text-slate-400">Exfoliación suave, mascarilla purificante y masaje craneal.</p>
-                    </div>
-                    <div class="text-right flex-shrink-0 flex items-center gap-4">
-                        <div class="text-lg font-bold text-gold-400 font-heading">$30,000</div>
-                        <a href="#reserva" onclick="preselectService(4)" class="btn-gold !py-1.5 !px-3 !text-xs">
-                            Elegir
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SECCIÓN: EXPERIENCIA DEL ESTUDIO -->
-    <section id="experiencia" class="py-24 bg-dark-900/30 border-t border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                
-                <div class="lg:col-span-6 space-y-6 reveal-on-scroll">
-                    <span class="text-xs uppercase tracking-widest font-bold text-gold-400">Nuestra Esencia</span>
-                    <h2 class="text-3xl sm:text-4xl font-heading font-black text-white leading-tight">
-                        UN ESPACIO PENSADO PARA <br>
-                        <span class="gold-text">TU CONFORT Y DISTINCIÓN</span>
-                    </h2>
-                    
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        En <strong>Barbería Elites</strong> redefinimos el ritual de cuidado masculino. Una experiencia donde la puntualidad, el trato cercano y la privacidad son prioritarios.
-                    </p>
-
-                    <div class="space-y-4 pt-4 border-t border-white/10 text-xs text-slate-300">
-                        <div class="flex items-center gap-3">
-                            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-                            <span>Café de especialidad de cortesía durante tu atención.</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-                            <span>Asesoría personalizada de visagismo según fisonomía.</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-                            <span>Ritual de toalla caliente y aceites esenciales.</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                            <span>Gestión instantánea por Token único vía WhatsApp.</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-6 reveal-on-scroll delay-100">
-                    <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80" alt="Interior Estudio" loading="lazy" class="w-full h-80 sm:h-96 object-cover">
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN: AGENDADOR DE CITAS (MONOLÍTICO & SEGURO) -->
+    <!-- AGENDADOR DIRECTO DE CITAS (FORMULARIO PRINCIPAL SEGURO) -->
     <section id="reserva" class="py-24 bg-dark-950">
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
             
@@ -526,7 +631,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1.5">Notas (Opcional)</label>
-                            <input type="text" id="booking-notes" placeholder="Ej: Fade medio, diseño en barba" class="w-full bg-dark-950 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400 transition">
+                            <input type="text" id="booking-notes" placeholder="Ej: Fade medio, perfilado en barba" class="w-full bg-dark-950 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400 transition">
                         </div>
                     </div>
 
@@ -551,48 +656,184 @@
         </div>
     </section>
 
-    <!-- SECCIÓN: OPINIONES EDITORIALES -->
-    <section id="opiniones" class="py-24 bg-dark-900/30 border-t border-b border-white/5">
+    <!-- CAPÍTULO 05: SEDE, HORARIOS & UBICACIÓN -->
+    <section id="sede" class="py-24 bg-dark-900/40 border-t border-b border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="max-w-2xl mb-12 reveal-on-scroll">
-                <span class="text-xs uppercase tracking-widest font-bold text-gold-400">Opiniones Verificadas</span>
-                <h2 class="text-3xl sm:text-4xl font-heading font-black text-white mt-1">EXPERIENCIAS REALES</h2>
+            <div class="mb-14 reveal-on-scroll">
+                <div class="chapter-tag mb-2">
+                    <span class="chapter-index">/ 05</span>
+                    <span class="chapter-line"></span>
+                    <span>Ubicación & Contacto</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-heading font-black text-white">NUESTRO ATELIER CENTRAL</h2>
+                <p class="text-slate-400 mt-2 text-sm max-w-xl">Ubicado en el epicentro de la ciudad, con parqueadero privado y fácil acceso vehicular.</p>
             </div>
 
-            <div id="landing-reviews-grid" class="grid sm:grid-cols-3 gap-8">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
                 
-                <div class="space-y-3 reveal-on-scroll">
+                <div class="lg:col-span-6 space-y-6 reveal-on-scroll">
+                    
+                    <div class="p-6 rounded-2xl bg-dark-900 border border-white/10 space-y-4">
+                        <div class="flex items-center gap-3 text-gold-400 font-heading font-bold text-base">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Atelier Central - Zona Rosa</span>
+                        </div>
+                        <p class="text-sm text-slate-300">Av. Principal #45-18, Edificio Elites Suite 101, Zona Rosa.</p>
+                        
+                        <div class="pt-4 border-t border-white/10 grid grid-cols-2 gap-4 text-xs">
+                            <div>
+                                <span class="text-slate-500 font-semibold block uppercase text-[10px]">Lunes a Sábado</span>
+                                <span class="text-slate-200 font-mono font-bold mt-0.5 block">9:00 AM – 8:00 PM</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 font-semibold block uppercase text-[10px]">Domingos & Festivos</span>
+                                <span class="text-slate-200 font-mono font-bold mt-0.5 block">10:00 AM – 4:00 PM</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-wrap gap-3">
+                            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-secondary !py-2 !px-4 !text-xs">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                                <span>Abrir en Google Maps</span>
+                            </a>
+                            <a href="https://waze.com" target="_blank" rel="noopener noreferrer" class="btn-secondary !py-2 !px-4 !text-xs">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                                <span>Llegar con Waze</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-dark-900/60 border border-white/5">
+                            <span class="text-gold-400 font-bold block mb-1">Parqueadero</span>
+                            <span class="text-slate-400">Servicio de valet parking y celdas cubiertas vigiladas.</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-dark-900/60 border border-white/5">
+                            <span class="text-emerald-400 font-bold block mb-1">Medios de Pago</span>
+                            <span class="text-slate-400">Tarjetas de crédito, débito, transferencias y efectivo.</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="lg:col-span-6 reveal-on-scroll delay-100">
+                    <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl relative">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80" alt="Interior Estudio" loading="lazy" class="w-full h-80 sm:h-96 object-cover">
+                        <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-dark-950/85 backdrop-blur-md border border-white/10 text-xs flex items-center justify-between">
+                            <span class="text-slate-300 font-medium">Ambiente privado sin música estridente</span>
+                            <span class="text-gold-400 font-bold font-mono">100% Climatizado</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CAPÍTULO 06: EXPERIENCIAS REALES & FAQ -->
+    <section id="faq" class="py-24 bg-dark-950">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="mb-14 reveal-on-scroll">
+                <div class="chapter-tag mb-2">
+                    <span class="chapter-index">/ 06</span>
+                    <span class="chapter-line"></span>
+                    <span>Testimonios & Dudas</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-heading font-black text-white">OPINIONES VERIFICADAS & FAQ</h2>
+            </div>
+
+            <!-- GOOGLE REVIEWS SECTION -->
+            <div class="grid sm:grid-cols-3 gap-6 mb-16">
+                
+                <div class="p-6 rounded-2xl bg-dark-900 border border-white/10 space-y-3 reveal-on-scroll">
                     <div class="flex justify-between items-center text-xs">
                         <span class="font-bold text-white font-heading">Alejandro Morales</span>
-                        <span class="text-gold-400 font-mono font-bold">5.0 Pts</span>
+                        <span class="text-gold-400 font-mono font-bold">5.0 ★</span>
                     </div>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        "Carlos entendió exactamente el estilo ejecutivo que buscaba. Puntualidad impecable y el café de cortesía es excelente."
+                        "Carlos entendió exactamente el estilo ejecutivo que buscaba. Puntualidad impecable y el café espresso es excelente."
                     </p>
-                    <span class="inline-block text-[10px] text-emerald-400 font-mono">Cita Verificada</span>
+                    <div class="flex items-center justify-between pt-2 border-t border-white/5 text-[10px]">
+                        <span class="text-emerald-400 font-mono">Google Review</span>
+                        <span class="text-slate-500">Cita Verificada</span>
+                    </div>
                 </div>
 
-                <div class="space-y-3 reveal-on-scroll delay-100">
+                <div class="p-6 rounded-2xl bg-dark-900 border border-white/10 space-y-3 reveal-on-scroll delay-100">
                     <div class="flex justify-between items-center text-xs">
                         <span class="font-bold text-white font-heading">Juan Camilo Rivas</span>
-                        <span class="text-gold-400 font-mono font-bold">5.0 Pts</span>
+                        <span class="text-gold-400 font-mono font-bold">5.0 ★</span>
                     </div>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        "El tratamiento de toalla caliente con Mateo es inmejorable. El enlace único por WhatsApp hace que gestionar todo sea comodísimo."
+                        "El tratamiento de toalla caliente con Mateo es inmejorable. El enlace de gestión por WhatsApp hace que todo sea súper cómodo."
                     </p>
-                    <span class="inline-block text-[10px] text-emerald-400 font-mono">Cita Verificada</span>
+                    <div class="flex items-center justify-between pt-2 border-t border-white/5 text-[10px]">
+                        <span class="text-emerald-400 font-mono">Google Review</span>
+                        <span class="text-slate-500">Cita Verificada</span>
+                    </div>
                 </div>
 
-                <div class="space-y-3 reveal-on-scroll delay-200">
+                <div class="p-6 rounded-2xl bg-dark-900 border border-white/10 space-y-3 reveal-on-scroll delay-200">
                     <div class="flex justify-between items-center text-xs">
                         <span class="font-bold text-white font-heading">Felipe Gómez</span>
-                        <span class="text-gold-400 font-mono font-bold">5.0 Pts</span>
+                        <span class="text-gold-400 font-mono font-bold">5.0 ★</span>
                     </div>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        "Ambiente sobrio, sin música estridente ni esperas. David tiene gran técnica para cortes modernos texturizados."
+                        "Ambiente sobrio, sin esperas y excelente técnica de visagismo con David. Totalmente recomendado."
                     </p>
-                    <span class="inline-block text-[10px] text-emerald-400 font-mono">Cita Verificada</span>
+                    <div class="flex items-center justify-between pt-2 border-t border-white/5 text-[10px]">
+                        <span class="text-emerald-400 font-mono">Google Review</span>
+                        <span class="text-slate-500">Cita Verificada</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FAQ ACCORDION -->
+            <div class="max-w-3xl mx-auto space-y-2 reveal-on-scroll">
+                <h3 class="font-heading font-bold text-xl text-white mb-6">Preguntas Frecuentes</h3>
+                
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">
+                        <span>¿Cómo funciona el agendamiento sin contraseña?</span>
+                        <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-content">
+                        No necesitas crear contraseñas que puedas olvidar. Al agendar tu cita se genera un Token Criptográfico Seguro de Gestión que te enviamos a tu WhatsApp. Con ese enlace único puedes consultar el estado o cancelar tu turno en cualquier instante.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">
+                        <span>¿Qué incluye el ritual de toalla caliente y visagismo?</span>
+                        <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-content">
+                        Todos nuestros servicios de barba y corte incluyen diagnóstico facial para definir la forma óptima de corte según tu fisonomía, seguido por aplicación de toallas de algodón egipcio vaporizadas con aceites esenciales de eucalipto para abrir los poros y relajar el rostro.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">
+                        <span>¿Puedo reprogramar o cancelar mi cita?</span>
+                        <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-content">
+                        Sí, directamente desde tu enlace de gestión personal o a través de nuestra línea de WhatsApp. Te recomendamos realizar cualquier cambio con al menos 2 horas de anticipación para liberar el cupo en el sistema de turnos.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">
+                        <span>¿Qué métodos de pago reciben en la barbería?</span>
+                        <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-content">
+                        Aceptamos todas las tarjetas de crédito y débito (Visa, Mastercard, American Express), transferencias bancarias directas, pagos digitales y efectivo en recepción.
+                    </div>
                 </div>
 
             </div>
@@ -601,31 +842,51 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="mt-auto bg-dark-950 border-t border-white/10 py-12 text-slate-400 text-xs">
+    <footer class="mt-auto bg-dark-950 border-t border-white/10 py-14 text-slate-400 text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-                <div class="flex items-center gap-3">
-                    <div class="animated-emblem !w-9 !h-9">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400">
-                            <circle cx="6" cy="6" r="3"></circle>
-                            <circle cx="6" cy="18" r="3"></circle>
-                            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-                        </svg>
+            
+            <div class="grid md:grid-cols-4 gap-8 pb-10 border-b border-white/10 text-left">
+                
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="animated-emblem !w-9 !h-9">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400">
+                                <circle cx="6" cy="6" r="3"></circle>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                            </svg>
+                        </div>
+                        <span class="font-heading font-black text-base text-white">BARBERÍA ELITES</span>
                     </div>
-                    <div>
-                        <span class="font-heading font-black text-sm text-white">BARBERÍA ELITES</span>
-                        <p class="text-[11px] text-slate-500">Arquitectura de Alta Seguridad & Agendamiento VIP</p>
+                    <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+                        El santuario del cuidado masculino clásico con estándares contemporáneos y privacidad de primer nivel.
+                    </p>
+                    <div class="text-[11px] text-slate-500 font-mono">
+                        Av. Principal #45-18, Zona Rosa • +57 300 880 5324
                     </div>
                 </div>
 
-                <div class="flex items-center gap-4 text-slate-400 text-xs">
-                    <a href="login.html" class="hover:text-gold-400 transition font-semibold">Acceso Staff</a>
+                <div class="space-y-2.5">
+                    <span class="font-heading font-bold text-white text-xs uppercase tracking-wider block">Capítulos</span>
+                    <a href="#historia" class="block hover:text-gold-400 transition">/ 01 El Estudio</a>
+                    <a href="#servicios" class="block hover:text-gold-400 transition">/ 02 Carta de Servicios</a>
+                    <a href="#barberos" class="block hover:text-gold-400 transition">/ 03 Maestros Barberos</a>
+                    <a href="#turnos-en-vivo" class="block hover:text-gold-400 transition">/ 04 Turnos en Vivo</a>
+                    <a href="#sede" class="block hover:text-gold-400 transition">/ 05 Sede & Contacto</a>
                 </div>
+
+                <div class="space-y-2.5">
+                    <span class="font-heading font-bold text-white text-xs uppercase tracking-wider block">Plataforma</span>
+                    <a href="cita.html" class="block hover:text-gold-400 transition">Gestionar Cita con Token</a>
+                    <a href="login.html" class="block hover:text-gold-400 transition">Acceso Staff & Administración</a>
+                    <a href="https://wa.me/573008805324" target="_blank" class="block hover:text-emerald-400 transition">Concierge WhatsApp</a>
+                </div>
+
             </div>
 
-            <div class="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-3">
                 <p>&copy; 2026 Barbería Elites. Todos los derechos reservados.</p>
-                <p>Desarrollado bajo principios OWASP Top 10 • PostgreSQL 16 & Spring Boot 3</p>
+                <p class="font-mono">Arquitectura Frontend Segura • OWASP Top 10 Sanitized</p>
             </div>
         </div>
     </footer>
@@ -704,6 +965,15 @@
             }
         }
 
+        function toggleFaq(button) {
+            const item = button.closest('.faq-item');
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
         function preselectService(serviceId) {
             const select = document.getElementById('booking-service-select');
             if (select) {
@@ -763,7 +1033,7 @@
                 { id: 1, nombre: 'Corte Ejecutivo & Fade', precio: 35000, duracionMin: 45 },
                 { id: 2, nombre: 'Perfilado de Barba & Spa', precio: 25000, duracionMin: 30 },
                 { id: 3, nombre: 'Combo Elites Signature', precio: 55000, duracionMin: 75 },
-                { id: 4, nombre: 'Limpieza Facial Detox', precio: 30000, duracionMin: 40 }
+                { id: 4, nombre: 'Limpieza Facial Detox & Exfoliación', precio: 30000, duracionMin: 40 }
             ];
 
             const barberSelect = document.getElementById('booking-barber-select');
