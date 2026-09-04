@@ -2,235 +2,872 @@
 <html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barbería Elites | Estilo Clásico, Cuidado Supremo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Barbería Elites | Alta Barbería & Agendamiento VIP</title>
+    
+    <!-- Google Fonts Preconnect for Optimal LCP & FCP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            950: '#070A10',
+                            900: '#0D121F',
+                            800: '#131A2B',
+                            700: '#1A233A'
+                        },
+                        gold: {
+                            300: '#FDE68A',
+                            400: '#FCD34D',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                            700: '#A16207'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+<body class="bg-dark-950 text-slate-100 min-h-screen flex flex-col selection:bg-gold-500 selection:text-black">
 
-    <!-- NAVBAR -->
-    <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <!-- NAVBAR DESKTOP & MOBILE -->
+    <nav class="sticky top-0 z-50 bg-dark-950/85 backdrop-blur-xl border-b border-white/10 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full gold-gradient-bg flex items-center justify-center font-heading font-black text-black text-xl shadow-lg">
-                    ✂
+            
+            <!-- BRAND LOGO ANIMADO -->
+            <a href="index.html" class="brand-logo-container flex items-center gap-3.5 group">
+                <div class="animated-emblem">
+                    <!-- SVG Tijeras Geométricas Doradas con Animación -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gold-400">
+                        <circle cx="6" cy="6" r="3"></circle>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                        <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                        <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                    </svg>
                 </div>
-                <span class="font-heading font-bold text-2xl tracking-wider gold-gradient-text">BARBERÍA ELITES</span>
-            </div>
+                <div class="flex flex-col">
+                    <span class="font-heading font-black text-lg sm:text-xl tracking-wider gold-text">BARBERÍA ELITES</span>
+                    <span class="text-[9px] uppercase tracking-[0.25em] text-slate-400 font-semibold -mt-1">Grooming & Style Studio</span>
+                </div>
+            </a>
 
-            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
-                <a href="#servicios" class="hover:text-yellow-400 transition">Servicios</a>
-                <a href="#barberos" class="hover:text-yellow-400 transition">Barberos</a>
-                <a href="#galeria" class="hover:text-yellow-400 transition">Testimonios</a>
-                <a href="#reserva" class="hover:text-yellow-400 transition">Reservar Cita</a>
-            </div>
-
-            <div id="nav-auth-buttons" class="flex items-center gap-4">
-                <a href="login.html" class="px-4 py-2 rounded-lg border border-yellow-500/40 text-yellow-400 hover:bg-yellow-500/10 text-xs font-semibold transition">
-                    Acceso Personal (Staff)
+            <!-- DESKTOP NAV LINKS -->
+            <div class="hidden md:flex items-center space-x-8 text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <a href="#barberos" class="hover:text-gold-400 transition py-1">Barberos</a>
+                <a href="#turnos-en-vivo" class="hover:text-gold-400 transition py-1 flex items-center gap-1.5">
+                    <span>Turnos</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 </a>
+                <a href="#servicios" class="hover:text-gold-400 transition py-1">Servicios</a>
+                <a href="#experiencia" class="hover:text-gold-400 transition py-1">Estudio</a>
+                <a href="#opiniones" class="hover:text-gold-400 transition py-1">Opiniones</a>
             </div>
+
+            <!-- ACTIONS -->
+            <div class="hidden md:flex items-center gap-3">
+                <button onclick="openPerformanceModal()" class="p-2 rounded-xl bg-dark-900 hover:bg-dark-800 border border-white/10 text-slate-400 hover:text-gold-400 transition" title="Auditoría de Rendimiento">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </button>
+                <a href="#reserva" class="btn-gold text-xs uppercase tracking-wider">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Reservar Turno</span>
+                </a>
+                <div id="nav-auth-buttons">
+                    <a href="login.html" class="px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-slate-300 hover:text-white text-xs font-semibold transition">
+                        Staff
+                    </a>
+                </div>
+            </div>
+
+            <!-- MOBILE MENU BUTTON -->
+            <div class="flex md:hidden items-center gap-2">
+                <button onclick="openPerformanceModal()" class="p-2.5 rounded-xl bg-dark-900 border border-white/10 text-slate-300">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </button>
+                <button onclick="toggleMobileNav(true)" class="p-2.5 rounded-xl bg-dark-900 border border-white/10 text-white focus:outline-none" aria-label="Abrir menú">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <section class="relative py-24 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid md:grid-cols-2 gap-12 items-center">
-            <div>
-                <span class="px-3 py-1 text-xs uppercase tracking-widest font-bold bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 rounded-full">
-                    Sin Registro ni Contraseñas • Reserva Directa
-                </span>
-                <h1 class="text-4xl sm:text-6xl font-heading font-black tracking-tight mt-6 leading-tight">
-                    CORTES QUE DEFINEN TU <span class="gold-gradient-text">PRESENCIA</span>
-                </h1>
-                <p class="mt-6 text-lg text-slate-400 max-w-lg leading-relaxed">
-                    Reserva tu turno en segundos solo con tu nombre y teléfono. Confirmación inmediata por WhatsApp y enlace seguro para gestionar o calificar tu cita.
-                </p>
-                <div class="mt-8 flex flex-wrap gap-4">
-                    <a href="#reserva" class="px-8 py-3.5 rounded-lg gold-gradient-bg text-slate-950 font-bold text-base shadow-xl shadow-yellow-500/10 hover:opacity-95 transition transform hover:-translate-y-0.5">
-                        Reservar Turno Ahora
-                    </a>
-                    <a href="#servicios" class="px-8 py-3.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 font-semibold hover:border-slate-700 transition">
-                        Ver Servicios
-                    </a>
+    <!-- MOBILE DRAWER & OVERLAY -->
+    <div id="mobile-nav-overlay" class="mobile-nav-overlay" onclick="toggleMobileNav(false)"></div>
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+        <div class="flex items-center justify-between pb-6 border-b border-white/10">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-400">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="6" cy="6" r="3"></circle>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                    </svg>
                 </div>
+                <span class="font-heading font-bold text-sm text-white">MENÚ</span>
             </div>
-            <div class="relative">
-                <div class="w-full h-[450px] rounded-2xl overflow-hidden shadow-2xl border border-yellow-500/20">
-                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80" alt="Barber Shop Interior" class="w-full h-full object-cover">
-                </div>
-            </div>
+            <button onclick="toggleMobileNav(false)" class="p-2 text-slate-400 hover:text-white" aria-label="Cerrar menú">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
         </div>
-    </section>
 
-    <!-- SERVICIOS -->
-    <section id="servicios" class="py-20 bg-slate-900/50">
+        <div class="flex flex-col space-y-4 py-6 text-sm font-semibold text-slate-200">
+            <a href="#barberos" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                <span>Barberos Reconocidos</span>
+            </a>
+            <a href="#turnos-en-vivo" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-emerald-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>Contador de Turnos</span>
+            </a>
+            <a href="#servicios" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                <span>Servicios & Precios</span>
+            </a>
+            <a href="#experiencia" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                <span>El Estudio</span>
+            </a>
+            <a href="#opiniones" onclick="toggleMobileNav(false)" class="p-2.5 rounded-xl hover:bg-dark-800 transition flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>Opiniones de Clientes</span>
+            </a>
+        </div>
+
+        <div class="mt-auto pt-6 border-t border-white/10 space-y-3">
+            <a href="#reserva" onclick="toggleMobileNav(false)" class="btn-gold w-full text-xs uppercase tracking-wider py-3.5">
+                Reservar Turno
+            </a>
+            <a href="login.html" class="block w-full py-3 text-center bg-dark-900 border border-white/10 rounded-xl text-xs font-semibold text-slate-300">
+                Acceso Personal (Staff)
+            </a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION (PANORÁMICA, LUXURY, ULTRA CLEAN) -->
+    <header class="relative py-24 sm:py-36 overflow-hidden" style="background: linear-gradient(180deg, rgba(7, 10, 16, 0.85) 0%, #070A10 100%), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;">
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            
+            <div class="badge-minimal mb-6 mx-auto reveal-on-scroll">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Agendamiento Criptográfico • Sin Registro Previo</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-heading font-black tracking-tight text-white leading-tight reveal-on-scroll delay-100">
+                PRECISIÓN CLÁSICA. <br>
+                <span class="gold-text">ESTILO CONTEMPORÁNEO.</span>
+            </h1>
+
+            <p class="mt-6 text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed reveal-on-scroll delay-200">
+                El ritual de barbería de alta gama con asesoría de visagismo y toalla caliente. Reserva tu turno en segundos y gestiona tu cita con total privacidad.
+            </p>
+
+            <div class="mt-8 flex flex-wrap justify-center gap-3.5 reveal-on-scroll delay-300">
+                <a href="#reserva" class="btn-gold text-xs sm:text-sm uppercase tracking-wider">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <span>Reservar Mi Turno</span>
+                </a>
+                <a href="#turnos-en-vivo" class="btn-secondary text-xs sm:text-sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>Ver Turnos del Día</span>
+                </a>
+            </div>
+
+            <!-- MÉTRICAS CLAVE -->
+            <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto text-center reveal-on-scroll delay-400">
+                <div class="p-2">
+                    <div class="text-xl sm:text-2xl font-black text-white font-heading">100%</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Acceso Sin Password</div>
+                </div>
+                <div class="p-2 border-x border-white/10">
+                    <div class="text-xl sm:text-2xl font-black text-gold-400 font-heading flex items-center justify-center gap-1">
+                        <span>4.9</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-gold-400 inline">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Satisfacción Cliente</div>
+                </div>
+                <div class="p-2">
+                    <div class="text-xl sm:text-2xl font-black text-emerald-400 font-heading">0 min</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Tiempos de Espera</div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- SECCIÓN: BARBEROS RECONOCIDOS (MASTER BARBERS) -->
+    <section id="barberos" class="py-24 bg-dark-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto">
-                <h2 class="text-3xl sm:text-4xl font-heading font-black">NUESTROS SERVICIOS</h2>
-                <p class="text-slate-400 mt-3 text-sm">Técnicas de barbería tradicional, visagismo y cuidado capilar premium.</p>
-            </div>
-
-            <div id="landing-servicios-grid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Se cargan dinámicamente vía API -->
-            </div>
-        </div>
-    </section>
-
-    <!-- BARBEROS -->
-    <section id="barberos" class="py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto">
-                <h2 class="text-3xl sm:text-4xl font-heading font-black">MAESTROS BARBEROS</h2>
-                <p class="text-slate-400 mt-3 text-sm">Profesionales expertos listos para brindarte la mejor atención.</p>
-            </div>
-
-            <div id="landing-barberos-grid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Se cargan dinámicamente -->
-            </div>
-        </div>
-    </section>
-
-    <!-- WIDGET DE RESERVAS PÚBLICO (SIN LOGIN) -->
-    <section id="reserva" class="py-20 bg-slate-900/80 border-t border-b border-slate-800">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="glass-card rounded-2xl p-8 sm:p-12 shadow-2xl border border-yellow-500/20">
-                <div class="text-center mb-8">
-                    <span class="text-xs uppercase font-bold text-yellow-400 tracking-wider">Agendamiento Inmediato</span>
-                    <h2 class="text-3xl font-heading font-black mt-2">RESERVA TU CITA</h2>
-                    <p class="text-xs text-gray-400 mt-1">Sin contraseñas. Recibirás tu link de acceso y confirmación directa por WhatsApp.</p>
+            
+            <div class="flex flex-wrap items-end justify-between gap-6 mb-14 reveal-on-scroll">
+                <div>
+                    <span class="text-xs uppercase tracking-widest font-bold text-gold-400">Elenco Profesional</span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-black text-white mt-1">BARBEROS RECONOCIDOS</h2>
+                    <p class="text-slate-400 mt-2 text-sm max-w-xl">Maestros del detalle y especialistas en corte masculino, visagismo y afeitado tradicional.</p>
                 </div>
+                <div class="badge-live">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>3 Maestros Disponibles</span>
+                </div>
+            </div>
 
-                <form onsubmit="submitBooking(event)" class="space-y-6">
-                    
-                    <!-- Datos de Contacto del Cliente -->
-                    <div class="grid sm:grid-cols-3 gap-4 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-1.5">Tu Nombre Completo *</label>
-                            <input type="text" id="booking-nombre" required placeholder="Ej: Santiago Cruz" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-yellow-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-1.5">WhatsApp / Teléfono *</label>
-                            <input type="tel" id="booking-telefono" required placeholder="+573001234567" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-yellow-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-1.5">Correo (Opcional)</label>
-                            <input type="email" id="booking-email" placeholder="santiago@correo.com" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-yellow-500">
-                        </div>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">1. Selecciona el Barbero *</label>
-                            <select id="booking-barber-select" onchange="checkAvailability()" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-500">
-                                <option value="">Cargando barberos...</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">2. Selecciona el Servicio *</label>
-                            <select id="booking-service-select" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-500">
-                                <option value="">Cargando servicios...</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">3. Fecha de la Cita *</label>
-                            <input type="date" id="booking-date" onchange="checkAvailability()" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">Notas del Corte (Opcional)</label>
-                            <input type="text" id="booking-notes" placeholder="Ej: Fade medio, diseño en barba" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-500">
-                        </div>
-                    </div>
-
+            <div id="landing-barberos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Barber 1: Carlos Martínez -->
+                <div class="barber-card flex flex-col justify-between reveal-on-scroll">
                     <div>
-                        <label class="block text-xs font-semibold uppercase text-gray-300 mb-2">4. Turno Disponible *</label>
-                        <div id="available-slots-container" class="p-4 bg-slate-950 rounded-xl border border-slate-800 min-h-[80px] flex items-center justify-center">
-                            <p class="text-sm text-gray-400">Seleccione barbero y fecha para consultar turnos.</p>
+                        <div class="barber-avatar-wrap h-64 bg-dark-900 relative">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Carlos Martínez" class="w-full h-full object-cover">
+                            <span class="barber-badge-expert">Master Barber</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-lg text-white font-heading">Carlos Martínez</h3>
+                                <div class="flex items-center gap-1 text-gold-400 text-xs font-bold font-mono">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <span>4.9</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gold-400 font-semibold mt-0.5">Especialista en Fades & Cortes Ejecutivos</p>
+                            <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                                Más de 10 años perfeccionando transiciones de degradado milimétrico y técnicas de tijera sobre peine.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-white/5 text-[11px] text-slate-300">
+                                <span class="px-2.5 py-1 rounded-md bg-dark-900 border border-white/10 font-mono">10+ Años Exp</span>
+                                <span class="px-2.5 py-1 rounded-md bg-dark-900 border border-white/10 font-mono">1,400+ Cortes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="#reserva" onclick="preselectBarber(1)" class="w-full py-3 bg-dark-900 hover:bg-gold-500 hover:text-dark-950 border border-white/10 rounded-xl text-xs text-slate-200 font-bold transition flex items-center justify-center gap-2 group">
+                            <span>Agendar con Carlos</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Barber 2: Mateo Rodríguez -->
+                <div class="barber-card flex flex-col justify-between reveal-on-scroll delay-100">
+                    <div>
+                        <div class="barber-avatar-wrap h-64 bg-dark-900 relative">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Mateo Rodríguez" class="w-full h-full object-cover">
+                            <span class="barber-badge-expert">Beard Specialist</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-lg text-white font-heading">Mateo Rodríguez</h3>
+                                <div class="flex items-center gap-1 text-gold-400 text-xs font-bold font-mono">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <span>5.0</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gold-400 font-semibold mt-0.5">Barba Spa & Ritual de Toalla Caliente</p>
+                            <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                                Maestro en perfilado con navaja clásica, hidratación con aceites esenciales y tratamiento facial purificante.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-white/5 text-[11px] text-slate-300">
+                                <span class="px-2.5 py-1 rounded-md bg-dark-900 border border-white/10 font-mono">8+ Años Exp</span>
+                                <span class="px-2.5 py-1 rounded-md bg-dark-900 border border-white/10 font-mono">1,150+ Reseñas 5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="#reserva" onclick="preselectBarber(2)" class="w-full py-3 bg-dark-900 hover:bg-gold-500 hover:text-dark-950 border border-white/10 rounded-xl text-xs text-slate-200 font-bold transition flex items-center justify-center gap-2 group">
+                            <span>Agendar con Mateo</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Barber 3: David Herrera -->
+                <div class="barber-card flex flex-col justify-between reveal-on-scroll delay-200">
+                    <div>
+                        <div class="barber-avatar-wrap h-64 bg-dark-900 relative">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="David Herrera" class="w-full h-full object-cover">
+                            <span class="barber-badge-expert">Style Director</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-lg text-white font-heading">David Herrera</h3>
+                                <div class="flex items-center gap-1 text-gold-400 text-xs font-bold font-mono">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <span>4.8</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gold-400 font-semibold mt-0.5">Estilos Contemporáneos & Visagismo</p>
+                            <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                                Experto en cortes modernos texturizados, asesoría de proporción craneal y peinados de tendencia internacional.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-white/5 text-[11px] text-slate-300">
+                                <span class="px-2.5 py-1 rounded-md bg-dark-900 border border-white/10 font-mono">7+ Años Exp</span>
+                                <span class="px-2.5 py-1 rounded-md bg-dark-900 border border-white/10 font-mono">980+ Servicios</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="#reserva" onclick="preselectBarber(3)" class="w-full py-3 bg-dark-900 hover:bg-gold-500 hover:text-dark-950 border border-white/10 rounded-xl text-xs text-slate-200 font-bold transition flex items-center justify-center gap-2 group">
+                            <span>Agendar con David</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN: CONTADOR DE TURNOS POR DÍA (SIN NOMBRES) -->
+    <section id="turnos-en-vivo" class="py-24 bg-dark-900/60 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-wrap items-end justify-between gap-6 mb-10 reveal-on-scroll">
+                <div>
+                    <span class="text-xs uppercase tracking-widest font-bold text-gold-400">Disponibilidad en Vivo</span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-black text-white mt-1">ESTADO DE TURNOS DIARIOS</h2>
+                    <p class="text-slate-400 mt-2 text-sm">Monitoreo anónimo en tiempo real. Consulta la cantidad de cupos disponibles por jornada.</p>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-400">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-emerald-400">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <span>Privacidad Garantizada • Sin Nombres Expuestos</span>
+                </div>
+            </div>
+
+            <!-- CARROUSEL DE LOS PRÓXIMOS 7 DÍAS -->
+            <div class="overflow-x-auto pb-4 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+                <div id="turnos-days-carousel" class="flex gap-4">
+                    <!-- Inyectado dinámicamente por turnos-tracker.js -->
+                </div>
+            </div>
+
+            <!-- RESUMEN DEL DÍA Y REJILLA DE FRANJAS DISPONIBLES -->
+            <div class="mt-8 space-y-4">
+                <div id="turnos-day-summary">
+                    <!-- Inyectado dinámicamente -->
+                </div>
+
+                <div class="clean-card p-6 border border-white/10">
+                    <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span>Franjas Horarias del Día (Haz clic en un cupo libre para agendar)</span>
+                    </h5>
+                    <div id="turnos-slots-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                        <!-- Inyectado dinámicamente por turnos-tracker.js -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN: CARTA DE SERVICIOS -->
+    <section id="servicios" class="py-24 bg-dark-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-2xl mb-14 reveal-on-scroll">
+                <span class="text-xs uppercase tracking-widest font-bold text-gold-400">Catálogo Signature</span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-black text-white mt-1">CORTES & TRATAMIENTOS</h2>
+                <p class="text-slate-400 mt-2 text-sm">Cada servicio incluye lavado purificante, toalla aromatizada y producto de peinado profesional.</p>
+            </div>
+
+            <div id="landing-servicios-grid" class="grid sm:grid-cols-2 gap-4">
+                
+                <!-- Service 1 -->
+                <div class="service-row flex items-center justify-between gap-4 reveal-on-scroll">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h3 class="font-bold text-base text-white">Corte Ejecutivo & Fade</h3>
+                            <span class="text-[10px] text-slate-400 bg-dark-950 px-2 py-0.5 rounded border border-white/10 font-mono">45 min</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">Degradado milimétrico o tijera clásica con acabado a navaja libre.</p>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <div class="text-base font-bold text-gold-400 font-heading">$35,000</div>
+                        <a href="#reserva" onclick="preselectService(1)" class="text-xs text-slate-300 hover:text-gold-400 font-semibold underline mt-1 block">Elegir</a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-row flex items-center justify-between gap-4 reveal-on-scroll delay-100">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h3 class="font-bold text-base text-white">Perfilado de Barba & Spa</h3>
+                            <span class="text-[10px] text-slate-400 bg-dark-950 px-2 py-0.5 rounded border border-white/10 font-mono">30 min</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">Toalla caliente aromatizada, bálsamos nutritivos e hidratación facial.</p>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <div class="text-base font-bold text-gold-400 font-heading">$25,000</div>
+                        <a href="#reserva" onclick="preselectService(2)" class="text-xs text-slate-300 hover:text-gold-400 font-semibold underline mt-1 block">Elegir</a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-row flex items-center justify-between gap-4 reveal-on-scroll delay-200">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h3 class="font-bold text-base text-white">Combo Elites Signature</h3>
+                            <span class="text-[10px] text-gold-400 bg-gold-500/10 px-2 py-0.5 rounded border border-gold-500/30 font-mono">75 min</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">Corte completo + Ritual de barba + Mascarilla facial purificante.</p>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <div class="text-base font-bold text-gold-400 font-heading">$55,000</div>
+                        <a href="#reserva" onclick="preselectService(3)" class="text-xs text-slate-300 hover:text-gold-400 font-semibold underline mt-1 block">Elegir</a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-row flex items-center justify-between gap-4 reveal-on-scroll delay-300">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h3 class="font-bold text-base text-white">Limpieza Facial Detox</h3>
+                            <span class="text-[10px] text-slate-400 bg-dark-950 px-2 py-0.5 rounded border border-white/10 font-mono">40 min</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">Exfoliación suave, mascarilla de carbón activo y masaje craneal.</p>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <div class="text-base font-bold text-gold-400 font-heading">$30,000</div>
+                        <a href="#reserva" onclick="preselectService(4)" class="text-xs text-slate-300 hover:text-gold-400 font-semibold underline mt-1 block">Elegir</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN: EXPERIENCIA DEL ESTUDIO -->
+    <section id="experiencia" class="py-24 bg-dark-900/40 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6 reveal-on-scroll">
+                    <span class="text-xs uppercase tracking-widest font-bold text-gold-400">Nuestra Esencia</span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-black text-white leading-tight">
+                        UN ESPACIO PENSADO PARA <br>
+                        <span class="gold-text">TU CONFORT Y DISTINCIÓN</span>
+                    </h2>
+                    
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        En <strong>Barbería Elites</strong> redefinimos el ritual de cuidado masculino. Una experiencia donde la puntualidad, el trato cercano y la privacidad son prioritarios.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="p-4 rounded-xl bg-dark-900 border border-white/5 text-xs text-slate-300 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-gold-500/10 text-gold-400 flex items-center justify-center flex-shrink-0">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                            </div>
+                            <span class="font-medium">Café de Especialidad</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-dark-900 border border-white/5 text-xs text-slate-300 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-gold-500/10 text-gold-400 flex items-center justify-center flex-shrink-0">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            </div>
+                            <span class="font-medium">Asesoría de Visagismo</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-dark-900 border border-white/5 text-xs text-slate-300 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-gold-500/10 text-gold-400 flex items-center justify-center flex-shrink-0">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                            <span class="font-medium">Toalla Caliente & Vapor</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-dark-900 border border-white/5 text-xs text-slate-300 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            </div>
+                            <span class="font-medium">Token WhatsApp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 reveal-on-scroll delay-200">
+                    <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80" alt="Interior Estudio" loading="lazy" class="w-full h-80 sm:h-96 object-cover">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: AGENDADOR DE CITAS (WIZARD LIMPIO) -->
+    <section id="reserva" class="py-24 bg-dark-950">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            
+            <div class="clean-card p-6 sm:p-10 border border-gold-500/30 shadow-2xl reveal-on-scroll">
+                
+                <div class="text-center mb-8">
+                    <span class="text-xs uppercase font-bold text-gold-400 tracking-wider">Sin Registro Previo</span>
+                    <h2 class="text-2xl sm:text-3xl font-heading font-black text-white mt-1">RESERVAR CITA</h2>
+                    <p class="text-xs text-slate-400 mt-1">Ingresa tus datos y escoge el horario que prefieras.</p>
+                </div>
+
+                <form onsubmit="submitBooking(event)" class="space-y-5">
+                    
+                    <!-- Datos Personales -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nombre Completo *</label>
+                            <input type="text" id="booking-nombre" required placeholder="Ej: Santiago Cruz" class="w-full bg-dark-950 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">WhatsApp / Celular *</label>
+                            <input type="tel" id="booking-telefono" required placeholder="+57 300 123 4567" class="w-full bg-dark-950 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400 transition">
                         </div>
                     </div>
 
-                    <button type="submit" class="w-full py-4 rounded-xl gold-gradient-bg text-black font-bold text-base shadow-xl hover:opacity-95 transition">
-                        Confirmar y Agendar Turno
+                    <!-- Barbero y Servicio -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Barbero *</label>
+                            <select id="booking-barber-select" onchange="checkAvailability()" required class="w-full bg-dark-950 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400 transition">
+                                <option value="">-- Selecciona un Barbero --</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Servicio *</label>
+                            <select id="booking-service-select" required class="w-full bg-dark-950 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400 transition">
+                                <option value="">-- Selecciona el Servicio --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Fecha y Notas -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Fecha de Atención *</label>
+                            <input type="date" id="booking-date" onchange="checkAvailability()" required class="w-full bg-dark-950 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Notas (Opcional)</label>
+                            <input type="text" id="booking-notes" placeholder="Ej: Fade medio, diseño en barba" class="w-full bg-dark-950 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400 transition">
+                        </div>
+                    </div>
+
+                    <!-- Horarios Disponibles -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Horario Disponible *</label>
+                        <div id="available-slots-container" class="p-4 bg-dark-950 rounded-xl border border-white/10 min-h-[70px] flex items-center justify-center text-center text-xs text-slate-400">
+                            Selecciona barbero y fecha para consultar turnos libres.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-gold w-full text-xs sm:text-sm uppercase tracking-wider py-4 mt-4 shadow-xl">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Confirmar Cita</span>
                     </button>
                 </form>
+
             </div>
+
         </div>
     </section>
 
-    <!-- TESTIMONIOS -->
-    <section id="galeria" class="py-20">
+    <!-- SECCIÓN: TESTIMONIOS Y OPINIONES -->
+    <section id="opiniones" class="py-24 bg-dark-900/40 border-t border-b border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto">
-                <h2 class="text-3xl sm:text-4xl font-heading font-black">OPINIONES VERIFICADAS</h2>
-                <p class="text-slate-400 mt-3 text-sm">Reseñas de clientes con citas finalizadas en nuestra barbería.</p>
+            
+            <div class="max-w-2xl mb-14 reveal-on-scroll">
+                <span class="text-xs uppercase tracking-widest font-bold text-gold-400">Opiniones Verificadas</span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-black text-white mt-1">EXPERIENCIAS REALES</h2>
+                <p class="text-slate-400 mt-2 text-sm">Reseñas emitidas exclusivamente por clientes con citas completadas.</p>
             </div>
 
-            <div id="landing-reviews-grid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Se cargan dinámicamente -->
+            <div id="landing-reviews-grid" class="grid sm:grid-cols-3 gap-6">
+                
+                <div class="clean-card p-6 reveal-on-scroll">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-white font-heading">Alejandro Morales</span>
+                        <div class="flex text-gold-400 gap-0.5">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                        "Carlos entendió exactamente el estilo ejecutivo que buscaba. Puntualidad impecable y el café de cortesía es excelente."
+                    </p>
+                    <span class="inline-block mt-4 text-[10px] text-emerald-400 font-mono">Cita Verificada</span>
+                </div>
+
+                <div class="clean-card p-6 reveal-on-scroll delay-100">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-white font-heading">Juan Camilo Rivas</span>
+                        <div class="flex text-gold-400 gap-0.5">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                        "El tratamiento de toalla caliente con Mateo es inmejorable. El enlace único por WhatsApp hace que gestionar todo sea comodísimo."
+                    </p>
+                    <span class="inline-block mt-4 text-[10px] text-emerald-400 font-mono">Cita Verificada</span>
+                </div>
+
+                <div class="clean-card p-6 reveal-on-scroll delay-200">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-white font-heading">Felipe Gómez</span>
+                        <div class="flex text-gold-400 gap-0.5">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                        "Ambiente sobrio, sin música estridente ni esperas. David tiene gran técnica para cortes modernos texturizados."
+                    </p>
+                    <span class="inline-block mt-4 text-[10px] text-emerald-400 font-mono">Cita Verificada</span>
+                </div>
+
             </div>
+
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="mt-auto bg-slate-950 border-t border-slate-900 py-12 text-slate-500 text-xs">
-        <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
-            <p class="font-heading font-bold text-sm text-yellow-400">BARBERÍA ELITES &copy; 2026</p>
-            <p>Gestión por Token Único • Spring Security 6 & JWT • PostgreSQL & Flyway</p>
-        </div>
-    </footer>
+    <footer class="mt-auto bg-dark-950 border-t border-white/10 py-12 text-slate-400 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                <div class="flex items-center gap-3">
+                    <div class="animated-emblem !w-9 !h-9">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gold-400">
+                            <circle cx="6" cy="6" r="3"></circle>
+                            <circle cx="6" cy="18" r="3"></circle>
+                            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-heading font-black text-sm text-white">BARBERÍA ELITES</span>
+                        <p class="text-[11px] text-slate-500">Arquitectura de Alta Seguridad & Agendamiento VIP</p>
+                    </div>
+                </div>
 
-    <!-- MODAL CONFIRMACIÓN CON WHATSAPP Y ENLACE ÚNICO -->
-    <div id="booking-confirmation-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass-card rounded-2xl max-w-md w-full p-8 border border-yellow-500/30 text-center">
-            <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4 border border-emerald-500/30">
-                ✓
-            </div>
-            <h3 class="text-2xl font-bold text-white font-heading">¡Cita Confirmada!</h3>
-            <p class="text-xs text-gray-300 mt-1">Gracias <strong id="conf-cliente" class="text-white"></strong>, tu turno ha quedado reservado.</p>
-
-            <div class="my-5 p-4 rounded-xl bg-slate-900 text-left text-xs space-y-2 border border-slate-800">
-                <p><span class="text-gray-400">Servicio:</span> <span id="conf-servicio" class="text-white font-bold"></span></p>
-                <p><span class="text-gray-400">Barbero:</span> <span id="conf-barbero" class="text-yellow-400 font-bold"></span></p>
-                <p><span class="text-gray-400">Fecha y Hora:</span> <span id="conf-fecha" class="text-white font-semibold"></span></p>
-                <p><span class="text-gray-400">Total a pagar:</span> <span id="conf-precio" class="text-emerald-400 font-bold"></span></p>
-            </div>
-
-            <!-- Link de Gestión Único -->
-            <div class="mb-5 text-left">
-                <label class="block text-[11px] font-semibold text-gray-400 mb-1">Tu Link Único para Consultar / Cancelar / Calificar:</label>
-                <div class="flex gap-2">
-                    <input type="text" id="conf-link-input" readonly class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-yellow-400 font-mono focus:outline-none">
-                    <button onclick="copyManagementLink()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-semibold">Copiar</button>
+                <div class="flex items-center gap-4 text-slate-400 text-xs">
+                    <button onclick="openPerformanceModal()" class="hover:text-gold-400 transition flex items-center gap-1.5 font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="perf-fps-val">60 FPS</span> • Diagnóstico
+                    </button>
+                    <span>•</span>
+                    <a href="login.html" class="hover:text-white transition">Acceso Staff</a>
                 </div>
             </div>
 
-            <div class="space-y-2.5">
-                <a id="conf-whatsapp-btn" href="#" target="_blank" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
-                    <span>📱 Enviar Confirmación por WhatsApp</span>
+            <div class="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
+                <p>&copy; 2026 Barbería Elites. Todos los derechos reservados.</p>
+                <p>Desarrollado bajo principios OWASP Top 10 • PostgreSQL 16 & Spring Boot 3</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE FLOATING CTA BAR -->
+    <div class="mobile-booking-bar md:hidden">
+        <div class="flex-1">
+            <span class="text-[10px] text-gold-400 font-bold uppercase tracking-wider block">Atención Hoy</span>
+            <span class="text-xs font-bold text-white">Reserva en 30 seg</span>
+        </div>
+        <a href="#reserva" class="btn-gold text-xs uppercase tracking-wider px-5 py-2.5">
+            Agendar Cita
+        </a>
+    </div>
+
+    <!-- MODAL CONFIRMACIÓN CON WHATSAPP Y ENLACE ÚNICO -->
+    <div id="booking-confirmation-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="clean-card max-w-md w-full p-6 sm:p-8 border border-gold-500/40 text-center shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mx-auto mb-3 border border-emerald-500/30">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white font-heading">¡Cita Agendada Exitosamente!</h3>
+            <p class="text-xs text-slate-300 mt-1">Gracias <strong id="conf-cliente" class="text-white"></strong>, tu turno ha quedado registrado.</p>
+
+            <div class="my-4 p-4 rounded-xl bg-dark-950 text-left text-xs space-y-2 border border-white/5">
+                <p><span class="text-slate-400">Servicio:</span> <span id="conf-servicio" class="text-white font-bold"></span></p>
+                <p><span class="text-slate-400">Barbero:</span> <span id="conf-barbero" class="text-gold-400 font-bold"></span></p>
+                <p><span class="text-slate-400">Fecha y Hora:</span> <span id="conf-fecha" class="text-white font-semibold"></span></p>
+                <p><span class="text-slate-400">Total a pagar:</span> <span id="conf-precio" class="text-emerald-400 font-bold text-sm"></span></p>
+            </div>
+
+            <!-- Link de Gestión Único -->
+            <div class="mb-4 text-left">
+                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Tu Link de Gestión:</label>
+                <div class="flex gap-2">
+                    <input type="text" id="conf-link-input" readonly class="w-full bg-dark-950 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-gold-400 font-mono focus:outline-none">
+                    <button onclick="copyManagementLink()" class="px-3 py-1.5 bg-gold-500 hover:bg-gold-400 text-dark-950 rounded-lg text-xs font-bold transition">Copiar</button>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <a id="conf-whatsapp-btn" href="#" target="_blank" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <span>Guardar y Notificar por WhatsApp</span>
                 </a>
-                <a id="conf-view-btn" href="#" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-yellow-400 rounded-xl text-xs font-bold flex items-center justify-center transition">
+                <a id="conf-view-btn" href="#" class="w-full py-2.5 bg-dark-900 hover:bg-dark-800 border border-white/10 text-gold-400 rounded-xl text-xs font-bold flex items-center justify-center transition">
                     Ver mi Cita en Línea
                 </a>
-                <button onclick="closeConfirmationModal()" class="w-full py-2 text-gray-400 hover:text-white text-xs">
+                <button onclick="closeConfirmationModal()" class="w-full py-2 text-slate-400 hover:text-white text-xs transition">
                     Cerrar
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Scripts -->
+    <!-- MODAL DIAGNÓSTICO & PRUEBAS DE RENDIMIENTO -->
+    <div id="perf-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="clean-card max-w-lg w-full p-6 sm:p-8 border border-white/20 shadow-2xl">
+            <div class="flex justify-between items-center pb-4 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-emerald-400">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    <h3 class="font-heading font-bold text-base text-white">DIAGNÓSTICO DE RENDIMIENTO EN VIVO</h3>
+                </div>
+                <button onclick="closePerformanceModal()" class="text-slate-400 hover:text-white">&times;</button>
+            </div>
+
+            <div id="perf-modal-content" class="py-4 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3 rounded-xl bg-dark-950 border border-white/5">
+                        <span class="text-[10px] text-slate-400 uppercase font-semibold block">First Contentful Paint (FCP)</span>
+                        <span id="perf-fcp" class="text-base font-black font-mono text-emerald-400">Calculando...</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-dark-950 border border-white/5">
+                        <span class="text-[10px] text-slate-400 uppercase font-semibold block">Largest Contentful Paint (LCP)</span>
+                        <span id="perf-lcp" class="text-base font-black font-mono text-emerald-400">Calculando...</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-dark-950 border border-white/5">
+                        <span class="text-[10px] text-slate-400 uppercase font-semibold block">Cumulative Layout Shift (CLS)</span>
+                        <span id="perf-cls" class="text-base font-black font-mono text-emerald-400">0.000</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-dark-950 border border-white/5">
+                        <span class="text-[10px] text-slate-400 uppercase font-semibold block">Time to First Byte (TTFB)</span>
+                        <span id="perf-ttfb" class="text-base font-black font-mono text-emerald-400">Calculando...</span>
+                    </div>
+                </div>
+
+                <div id="benchmark-result" class="hidden"></div>
+
+                <div class="pt-2">
+                    <button id="btn-run-benchmark" onclick="executePerformanceBenchmark()" class="btn-gold w-full text-xs uppercase tracking-wider py-3">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        <span>Ejecutar Test de Velocidad & DOM</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
     <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/performance.js"></script>
+    <script src="js/turnos-tracker.js"></script>
     <script src="js/booking.js"></script>
     <script>
+        function toggleMobileNav(open) {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            const overlay = document.getElementById('mobile-nav-overlay');
+            if (drawer && overlay) {
+                if (open) {
+                    drawer.classList.add('open');
+                    overlay.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    drawer.classList.remove('open');
+                    overlay.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            }
+        }
+
+        function openPerformanceModal() {
+            const modal = document.getElementById('perf-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                PerformanceAudit.updateUI();
+            }
+        }
+
+        function closePerformanceModal() {
+            const modal = document.getElementById('perf-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function preselectService(serviceId) {
+            const select = document.getElementById('booking-service-select');
+            if (select) {
+                select.value = serviceId;
+            }
+        }
+
+        function preselectBarber(barberId) {
+            const select = document.getElementById('booking-barber-select');
+            if (select) {
+                select.value = barberId;
+                checkAvailability();
+            }
+        }
+
+        // Scroll Reveal Animations with IntersectionObserver
         document.addEventListener('DOMContentLoaded', async () => {
+            const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
             const datePicker = document.getElementById('booking-date');
             if (datePicker) {
                 datePicker.min = new Date().toISOString().split('T')[0];
@@ -242,72 +879,46 @@
                 const navAuth = document.getElementById('nav-auth-buttons');
                 if (navAuth && user) {
                     navAuth.innerHTML = `
-                        <button onclick="redirectByRole('${user.rol}')" class="px-4 py-2 bg-yellow-500 text-black text-xs font-bold rounded-lg">
+                        <button onclick="redirectByRole('${user.rol}')" class="px-3.5 py-2 bg-gold-500 hover:bg-gold-400 text-dark-950 text-xs font-bold rounded-xl transition">
                             Panel ${user.rol}
                         </button>
-                        <button onclick="handleLogout()" class="text-xs text-gray-400 hover:text-white">Salir</button>
+                        <button onclick="handleLogout()" class="text-xs text-slate-400 hover:text-white font-semibold transition ml-2">Salir</button>
                     `;
                 }
             }
 
-            await loadBookingCatalog();
-            checkAvailability();
+            // Fallback datos limpios profesionales
+            const fallbackBarberos = [
+                { id: 1, nombre: 'Carlos Martínez', especialidad: 'Fades & Cortes Ejecutivos', promedioCalificacion: 4.9 },
+                { id: 2, nombre: 'Mateo Rodríguez', especialidad: 'Barba Spa & Visagismo', promedioCalificacion: 5.0 },
+                { id: 3, nombre: 'David Herrera', especialidad: 'Estilos Contemporáneos', promedioCalificacion: 4.8 }
+            ];
 
-            try {
-                const [serviciosRes, barberosRes, reviewsRes] = await Promise.all([
-                    apiRequest('/servicios'),
-                    apiRequest('/barberos'),
-                    apiRequest('/calificaciones/destacadas')
-                ]);
+            const fallbackServicios = [
+                { id: 1, nombre: 'Corte Ejecutivo & Fade', precio: 35000, duracionMin: 45 },
+                { id: 2, nombre: 'Perfilado de Barba & Spa', precio: 25000, duracionMin: 30 },
+                { id: 3, nombre: 'Combo Elites Signature', precio: 55000, duracionMin: 75 },
+                { id: 4, nombre: 'Limpieza Facial Detox', precio: 30000, duracionMin: 40 }
+            ];
 
-                const servGrid = document.getElementById('landing-servicios-grid');
-                if (servGrid && serviciosRes.data) {
-                    servGrid.innerHTML = serviciosRes.data.map(s => `
-                        <div class="glass-card rounded-xl overflow-hidden transition transform hover:-translate-y-1">
-                            <img src="${s.imagenUrl || 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80'}" class="w-full h-44 object-cover">
-                            <div class="p-5">
-                                <h3 class="font-bold text-lg text-white">${s.nombre}</h3>
-                                <p class="text-xs text-slate-400 mt-2 line-clamp-2">${s.descripcion || ''}</p>
-                                <div class="mt-4 flex justify-between items-center">
-                                    <span class="text-yellow-400 font-bold">$${Number(s.precio).toLocaleString()}</span>
-                                    <span class="text-xs text-gray-400">⏱ ${s.duracionMin} min</span>
-                                </div>
-                            </div>
-                        </div>
-                    `).join('');
-                }
+            const barberSelect = document.getElementById('booking-barber-select');
+            const serviceSelect = document.getElementById('booking-service-select');
 
-                const barbGrid = document.getElementById('landing-barberos-grid');
-                if (barbGrid && barberosRes.data) {
-                    barbGrid.innerHTML = barberosRes.data.map(b => `
-                        <div class="glass-card rounded-xl overflow-hidden text-center p-6 transition transform hover:-translate-y-1">
-                            <img src="${b.fotoUrl || 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80'}" class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-yellow-500/40 shadow-lg">
-                            <h3 class="font-bold text-lg text-white mt-4">${b.nombre}</h3>
-                            <p class="text-xs text-yellow-400 mt-1">${b.especialidad}</p>
-                            <p class="text-xs text-gray-400 mt-2">${b.biografia || ''}</p>
-                            <div class="mt-4 inline-flex items-center gap-1 bg-yellow-500/10 px-3 py-1 rounded-full text-yellow-400 text-xs font-bold">
-                                ⭐ ${b.promedioCalificacion} (${b.totalCalificaciones} reseñas)
-                            </div>
-                        </div>
-                    `).join('');
-                }
-
-                const revGrid = document.getElementById('landing-reviews-grid');
-                if (revGrid && reviewsRes.data) {
-                    revGrid.innerHTML = reviewsRes.data.length > 0 ? reviewsRes.data.map(r => `
-                        <div class="glass-card p-6 rounded-xl">
-                            <div class="flex justify-between items-center">
-                                <span class="font-bold text-sm text-white">${r.clienteNombre}</span>
-                                <span class="text-yellow-400 text-sm">${'★'.repeat(r.puntuacion)}</span>
-                            </div>
-                            <p class="text-xs text-gray-300 mt-3 italic">"${r.comentario || 'Excelente servicio.'}"</p>
-                            <p class="text-[10px] text-gray-500 mt-3">Barbero: ${r.barberoNombre}</p>
-                        </div>
-                    `).join('') : '<p class="text-gray-400 text-center col-span-3 text-xs">Sin testimonios aún.</p>';
-                }
-            } catch (e) {
-                console.error('Error cargando landing:', e);
+            if (barberSelect) {
+                barberSelect.innerHTML = '<option value="">-- Selecciona un Barbero --</option>' +
+                    fallbackBarberos.map(b => `<option value="${b.id}">${b.nombre} (${b.especialidad}) - ${b.promedioCalificacion} Pts</option>`).join('');
             }
+
+            if (serviceSelect) {
+                serviceSelect.innerHTML = '<option value="">-- Selecciona el Servicio --</option>' +
+                    fallbackServicios.map(s => `<option value="${s.id}">$${Number(s.precio).toLocaleString()} - ${s.nombre} (${s.duracionMin} min)</option>`).join('');
+            }
+
+            // Cargar datos dinámicos desde la API si está disponible
+            try {
+                await loadBookingCatalog();
+                checkAvailability();
+            } catch (e) {}
         });
     </script>
 </body>

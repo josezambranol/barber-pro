@@ -1,5 +1,6 @@
 /**
  * Módulo de Paneles de Control (Barbero, Administrador y Auditoría)
+ * Interfaz limpia, profesional y sin emojis.
  */
 
 // ==========================================
@@ -20,51 +21,51 @@ async function loadBarberoDashboard() {
         const citContainer = document.getElementById('barbero-citas-container');
         if (citContainer && citasRes.data) {
             citContainer.innerHTML = citasRes.data.length > 0 ? citasRes.data.map(c => `
-                <div class="glass-card rounded-xl p-4 mb-3 flex flex-wrap justify-between items-center gap-4">
+                <div class="clean-card p-5 mb-4 flex flex-wrap justify-between items-center gap-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${getStatusBadgeClass(c.estado)}">${c.estado}</span>
-                            <span class="text-xs text-gray-400 font-mono">Token: ${c.tokenGestion.substring(0, 8)}...</span>
+                            <span class="text-xs text-slate-400 font-mono">Token: ${c.tokenGestion.substring(0, 8)}...</span>
                         </div>
                         <h4 class="text-base font-bold text-white mt-2">${c.nombreCliente} (${c.telefonoCliente})</h4>
-                        <p class="text-sm text-yellow-400 font-medium">${c.servicioNombre} - $${Number(c.servicioPrecio).toLocaleString()} (${c.servicioDuracionMin} min)</p>
-                        <p class="text-xs text-gray-400">⏰ ${c.hora.substring(0, 5)} hrs ${c.notasCliente ? `| Nota cliente: "${c.notasCliente}"` : ''}</p>
-                        ${c.motivoCancelacion ? `<p class="text-xs text-red-400 mt-1 bg-red-950/40 p-1.5 rounded">Cancelado: ${c.motivoCancelacion} (Por: ${c.canceladoPor})</p>` : ''}
+                        <p class="text-sm text-gold-400 font-medium">${c.servicioNombre} - $${Number(c.servicioPrecio).toLocaleString()} (${c.servicioDuracionMin} min)</p>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">${c.hora.substring(0, 5)} hrs ${c.notasCliente ? `| Nota: "${c.notasCliente}"` : ''}</p>
+                        ${c.motivoCancelacion ? `<p class="text-xs text-rose-300 mt-2 bg-rose-950/40 p-2 rounded border border-rose-900/40">Cancelado: ${c.motivoCancelacion} (Por: ${c.canceladoPor})</p>` : ''}
                     </div>
                     <div class="flex flex-wrap gap-2">
                         ${c.estado === 'PENDIENTE' ? `
-                            <button onclick="updateCitaEstado(${c.id}, 'CONFIRMADA')" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold">
-                                ✓ Confirmar
+                            <button onclick="updateCitaEstado(${c.id}, 'CONFIRMADA')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition">
+                                Confirmar Turno
                             </button>
                         ` : ''}
                         ${c.estado === 'CONFIRMADA' ? `
-                            <button onclick="updateCitaEstado(${c.id}, 'COMPLETADA')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold">
-                                ✓ Marcar Completada
+                            <button onclick="updateCitaEstado(${c.id}, 'COMPLETADA')" class="btn-gold text-xs uppercase tracking-wider py-2 px-3.5">
+                                Completar Atención
                             </button>
                         ` : ''}
                         ${c.estado !== 'COMPLETADA' && c.estado !== 'CANCELADA' ? `
-                            <button onclick="openCancelarModal(${c.id})" class="px-3 py-1.5 bg-rose-900/80 hover:bg-rose-800 text-white rounded-lg text-xs font-semibold">
+                            <button onclick="openCancelarModal(${c.id})" class="px-3.5 py-2 bg-dark-900 hover:bg-rose-950/80 border border-white/10 hover:border-rose-500/40 text-rose-300 rounded-xl text-xs font-bold transition">
                                 Cancelar
                             </button>
                         ` : ''}
                     </div>
                 </div>
-            `).join('') : '<p class="text-gray-400 py-8 text-center glass-card rounded-xl">No hay citas registradas para esta fecha.</p>';
+            `).join('') : '<p class="text-slate-400 py-8 text-center clean-card text-xs">No hay turnos agendados para esta fecha.</p>';
         }
 
         // Reseñas del Barbero
         const revContainer = document.getElementById('barbero-reviews-container');
         if (revContainer && reviewsRes.data) {
             revContainer.innerHTML = reviewsRes.data.length > 0 ? reviewsRes.data.map(r => `
-                <div class="glass-card p-3 rounded-lg mb-2">
+                <div class="clean-card p-4 mb-3 border border-white/5">
                     <div class="flex justify-between items-center">
-                        <span class="font-semibold text-xs text-white">${r.clienteNombre}</span>
-                        <span class="text-yellow-400 text-xs font-bold">${'★'.repeat(r.puntuacion)}</span>
+                        <span class="font-bold text-xs text-white">${r.clienteNombre}</span>
+                        <span class="text-gold-400 text-xs font-mono font-bold">${r.puntuacion}.0 / 5.0</span>
                     </div>
-                    <p class="text-xs text-gray-300 mt-1.5">"${r.comentario || 'Sin comentario'}"</p>
-                    <p class="text-[10px] text-gray-500 mt-1 font-mono">${new Date(r.fecha).toLocaleDateString()}</p>
+                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">"${r.comentario || 'Sin comentario'}"</p>
+                    <p class="text-[10px] text-slate-500 mt-2 font-mono">${new Date(r.fecha).toLocaleDateString()}</p>
                 </div>
-            `).join('') : '<p class="text-gray-400 text-xs py-4 text-center">Sin calificaciones registradas aún.</p>';
+            `).join('') : '<p class="text-slate-400 text-xs py-4 text-center">Sin opiniones registradas aún.</p>';
         }
     } catch (e) {
         console.error('Error cargando panel de barbero:', e);
@@ -130,13 +131,13 @@ async function loadAdminDashboard() {
         const auditTable = document.getElementById('admin-audit-table-body');
         if (auditTable && auditRes.data && auditRes.data.content) {
             auditTable.innerHTML = auditRes.data.content.map(a => `
-                <tr class="border-b border-slate-800 hover:bg-slate-800/40 text-xs">
-                    <td class="p-3 font-mono text-gray-400">${new Date(a.timestamp).toLocaleString()}</td>
+                <tr class="border-b border-white/5 hover:bg-dark-900/60 text-xs">
+                    <td class="p-3 font-mono text-slate-400">${new Date(a.timestamp).toLocaleString()}</td>
                     <td class="p-3"><span class="px-2 py-0.5 rounded ${getAuditBadgeClass(a.eventType)}">${a.eventType}</span></td>
                     <td class="p-3 text-slate-300 font-semibold">${a.principalEmail}</td>
-                    <td class="p-3 text-gray-400 font-mono">${a.targetResource}</td>
+                    <td class="p-3 text-slate-400 font-mono">${a.targetResource}</td>
                     <td class="p-3 text-slate-300">${a.details}</td>
-                    <td class="p-3 font-mono text-gray-500">${a.ipAddress}</td>
+                    <td class="p-3 font-mono text-slate-500">${a.ipAddress}</td>
                 </tr>
             `).join('');
         }
@@ -145,15 +146,17 @@ async function loadAdminDashboard() {
         const servTable = document.getElementById('admin-servicios-list');
         if (servTable && serviciosRes.data) {
             servTable.innerHTML = serviciosRes.data.map(s => `
-                <div class="glass-card p-4 rounded-xl flex justify-between items-center mb-3">
+                <div class="clean-card p-4 rounded-xl flex justify-between items-center mb-2">
                     <div class="flex items-center gap-3">
-                        <img src="${s.imagenUrl || 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=150&q=80'}" class="w-12 h-12 rounded-lg object-cover">
+                        <div class="w-10 h-10 rounded-lg bg-gold-500/10 text-gold-400 flex items-center justify-center font-bold text-xs">
+                            ${s.duracionMin}m
+                        </div>
                         <div>
-                            <h4 class="font-bold text-white">${s.nombre}</h4>
-                            <p class="text-xs text-yellow-400">$${Number(s.precio).toLocaleString()} | ${s.duracionMin} min</p>
+                            <h4 class="font-bold text-white text-xs sm:text-sm">${s.nombre}</h4>
+                            <p class="text-[11px] text-gold-400 font-mono">$${Number(s.precio).toLocaleString()}</p>
                         </div>
                     </div>
-                    <button onclick="deleteServicio(${s.id})" class="px-3 py-1 bg-rose-900 hover:bg-rose-800 text-rose-200 text-xs rounded-lg">Desactivar</button>
+                    <button onclick="deleteServicio(${s.id})" class="px-3 py-1.5 bg-dark-900 hover:bg-rose-950/80 border border-white/10 hover:border-rose-500/30 text-rose-300 text-xs rounded-lg transition">Desactivar</button>
                 </div>
             `).join('');
         }
@@ -162,12 +165,12 @@ async function loadAdminDashboard() {
         const userTable = document.getElementById('admin-usuarios-table-body');
         if (userTable && usuariosRes.data) {
             userTable.innerHTML = usuariosRes.data.map(u => `
-                <tr class="border-b border-slate-800 text-xs">
+                <tr class="border-b border-white/5 text-xs">
                     <td class="p-3 font-semibold text-white">${u.nombre}</td>
-                    <td class="p-3 text-gray-400">${u.email}</td>
-                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-yellow-500/10 text-yellow-400 font-bold">${u.rol}</span></td>
+                    <td class="p-3 text-slate-400">${u.email}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-gold-500/10 text-gold-400 font-bold border border-gold-500/20">${u.rol}</span></td>
                     <td class="p-3">
-                        <select onchange="changeUserRole(${u.id}, this.value)" class="bg-slate-900 border border-slate-700 text-white rounded px-2 py-1 text-xs">
+                        <select onchange="changeUserRole(${u.id}, this.value)" class="bg-dark-950 border border-white/10 text-white rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-gold-400">
                             <option value="BARBERO" ${u.rol === 'BARBERO' ? 'selected' : ''}>BARBERO</option>
                             <option value="ADMIN" ${u.rol === 'ADMIN' ? 'selected' : ''}>ADMIN</option>
                         </select>
@@ -204,23 +207,45 @@ async function deleteServicio(id) {
     } catch (e) {}
 }
 
+// ==========================================
+// 3. PANEL CLIENTE
+// ==========================================
+async function loadClienteDashboard() {
+    const container = document.getElementById('cliente-citas-container');
+    if (!container) return;
+
+    try {
+        container.innerHTML = `
+            <div class="clean-card p-6 text-center space-y-4">
+                <h3 class="text-base font-bold text-white font-heading">Gestión por Token Criptográfico</h3>
+                <p class="text-xs text-slate-400 max-w-md mx-auto">
+                    Por seguridad y privacidad, tus citas se gestionan mediante el enlace único generado en cada reserva.
+                </p>
+                <a href="index.html#reserva" class="btn-gold text-xs uppercase tracking-wider py-2.5 px-4 inline-block">
+                    + Agendar Nueva Cita
+                </a>
+            </div>
+        `;
+    } catch (e) {}
+}
+
 // Visual Helpers
 function getStatusBadgeClass(status) {
     switch (status) {
-        case 'PENDIENTE': return 'badge-pending';
-        case 'CONFIRMADA': return 'badge-confirmed';
-        case 'COMPLETADA': return 'badge-completed';
-        case 'CANCELADA': return 'badge-cancelled';
-        default: return 'bg-gray-800 text-gray-300';
+        case 'PENDIENTE': return 'text-amber-400 bg-amber-500/10 border border-amber-500/30';
+        case 'CONFIRMADA': return 'text-gold-400 bg-gold-500/10 border border-gold-500/30';
+        case 'COMPLETADA': return 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/30';
+        case 'CANCELADA': return 'text-rose-400 bg-rose-500/10 border border-rose-500/30';
+        default: return 'text-slate-400 bg-slate-800';
     }
 }
 
 function getAuditBadgeClass(type) {
     switch (type) {
-        case 'LOGIN_FAILED': return 'bg-red-900/60 text-red-300 font-bold';
-        case 'ROLE_CHANGED': return 'bg-purple-900/60 text-purple-300 font-bold';
-        case 'APPOINTMENT_CANCELLED': return 'bg-orange-900/60 text-orange-300 font-bold';
-        case 'LOGIN_SUCCESS': return 'bg-emerald-900/60 text-emerald-300';
-        default: return 'bg-slate-800 text-slate-300';
+        case 'LOGIN_FAILED': return 'bg-rose-950 text-rose-300 border border-rose-800 font-mono font-bold';
+        case 'ROLE_CHANGED': return 'bg-purple-950 text-purple-300 border border-purple-800 font-mono font-bold';
+        case 'APPOINTMENT_CANCELLED': return 'bg-amber-950 text-amber-300 border border-amber-800 font-mono font-bold';
+        case 'LOGIN_SUCCESS': return 'bg-emerald-950 text-emerald-300 border border-emerald-800 font-mono';
+        default: return 'bg-dark-900 text-slate-300 border border-white/10 font-mono';
     }
 }

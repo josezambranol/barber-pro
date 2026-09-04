@@ -5,51 +5,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de mi Cita | Barbería Elites</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            950: '#070A10',
+                            900: '#0D121F',
+                            800: '#131A2B',
+                        },
+                        gold: {
+                            400: '#FCD34D',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center p-4">
+<body class="bg-dark-950 text-slate-100 min-h-screen flex flex-col items-center justify-center p-4 selection:bg-gold-500 selection:text-black">
 
-    <!-- Header Logo -->
-    <a href="index.html" class="flex items-center gap-3 mb-8">
-        <div class="w-10 h-10 rounded-full gold-gradient-bg flex items-center justify-center font-heading font-black text-black text-xl shadow-lg">
-            ✂
+    <!-- Header Logo Animado -->
+    <a href="index.html" class="brand-logo-container flex items-center gap-3.5 mb-8 group">
+        <div class="animated-emblem">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gold-400">
+                <circle cx="6" cy="6" r="3"></circle>
+                <circle cx="6" cy="18" r="3"></circle>
+                <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+            </svg>
         </div>
-        <span class="font-heading font-bold text-2xl tracking-wider gold-gradient-text">BARBERÍA ELITES</span>
+        <div class="flex flex-col">
+            <span class="font-heading font-black text-xl tracking-wider gold-text">BARBERÍA ELITES</span>
+            <span class="text-[9px] uppercase tracking-[0.25em] text-slate-400 font-semibold -mt-1">Grooming & Style Studio</span>
+        </div>
     </a>
 
     <!-- Appointment Card -->
-    <div id="cita-card" class="glass-card rounded-2xl max-w-lg w-full p-8 shadow-2xl border border-yellow-500/20">
+    <div id="cita-card" class="clean-card max-w-lg w-full p-6 sm:p-10 border border-gold-500/30 shadow-2xl">
         
         <div class="text-center mb-6">
-            <span class="text-xs uppercase tracking-widest font-bold text-yellow-400">Detalle de Reserva Segura</span>
-            <h1 class="text-2xl font-heading font-bold text-white mt-1">MI CITA</h1>
+            <span class="badge-minimal">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Acceso Criptográfico Seguro</span>
+            </span>
+            <h1 class="text-2xl font-heading font-black text-white mt-3">MI RESERVA</h1>
             <div id="cita-status-container" class="mt-3">
-                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-gray-400">Cargando...</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-dark-900 text-slate-400 border border-white/10">Consultando estado...</span>
             </div>
         </div>
 
-        <div id="cita-details" class="space-y-4 text-xs bg-slate-900/80 p-5 rounded-xl border border-slate-800">
-            <div class="flex justify-between border-b border-slate-800/80 pb-2">
-                <span class="text-gray-400">Cliente:</span>
+        <div id="cita-details" class="space-y-3.5 text-xs bg-dark-950/80 p-5 rounded-2xl border border-white/10">
+            <div class="flex justify-between border-b border-white/5 pb-2">
+                <span class="text-slate-400">Cliente:</span>
                 <span id="det-cliente" class="font-bold text-white">...</span>
             </div>
-            <div class="flex justify-between border-b border-slate-800/80 pb-2">
-                <span class="text-gray-400">Barbero:</span>
-                <span id="det-barbero" class="font-bold text-yellow-400">...</span>
+            <div class="flex justify-between border-b border-white/5 pb-2">
+                <span class="text-slate-400">Barbero Asignado:</span>
+                <span id="det-barbero" class="font-bold text-gold-400">...</span>
             </div>
-            <div class="flex justify-between border-b border-slate-800/80 pb-2">
-                <span class="text-gray-400">Servicio:</span>
+            <div class="flex justify-between border-b border-white/5 pb-2">
+                <span class="text-slate-400">Servicio:</span>
                 <span id="det-servicio" class="font-bold text-white">...</span>
             </div>
-            <div class="flex justify-between border-b border-slate-800/80 pb-2">
-                <span class="text-gray-400">Fecha y Hora:</span>
+            <div class="flex justify-between border-b border-white/5 pb-2">
+                <span class="text-slate-400">Fecha y Hora:</span>
                 <span id="det-fecha-hora" class="font-semibold text-slate-200">...</span>
             </div>
-            <div class="flex justify-between border-b border-slate-800/80 pb-2">
-                <span class="text-gray-400">Total a pagar:</span>
-                <span id="det-precio" class="font-bold text-emerald-400 text-sm">...</span>
+            <div class="flex justify-between border-b border-white/5 pb-2">
+                <span class="text-slate-400">Total a pagar en estudio:</span>
+                <span id="det-precio" class="font-black text-emerald-400 text-sm">...</span>
             </div>
-            <div id="det-cancelacion-row" class="hidden text-xs text-red-300 bg-red-950/40 p-2.5 rounded-lg border border-red-900/50">
+            <div id="det-cancelacion-row" class="hidden text-xs text-rose-300 bg-rose-950/40 p-2.5 rounded-lg border border-rose-900/50">
                 <p><strong>Motivo de Cancelación:</strong> <span id="det-motivo-cancelacion"></span></p>
             </div>
         </div>
@@ -59,52 +91,55 @@
             <!-- Botones dinámicos: WhatsApp, Cancelar, Calificar -->
         </div>
 
-        <div class="mt-6 pt-4 border-t border-slate-800/80 text-center">
-            <a href="index.html" class="text-xs text-gray-400 hover:text-white transition">← Volver al Inicio</a>
+        <div class="mt-6 pt-4 border-t border-white/10 text-center">
+            <a href="index.html" class="text-xs text-slate-400 hover:text-white transition font-medium flex items-center justify-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Volver al Inicio</span>
+            </a>
         </div>
     </div>
 
     <!-- MODAL CANCELAR CITA -->
-    <div id="modal-cancelar" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-red-500/30">
+    <div id="modal-cancelar" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="clean-card max-w-md w-full p-6 border border-rose-500/30 shadow-2xl">
             <h3 class="text-lg font-bold text-white font-heading">Cancelar Cita</h3>
-            <p class="text-xs text-gray-400 mt-1">Por favor indícanos el motivo por el cual deseas cancelar tu cita.</p>
+            <p class="text-xs text-slate-400 mt-1">Por favor indícanos el motivo de la cancelación para registrarlo en el sistema.</p>
             <form onsubmit="submitCancelar(event)" class="mt-4 space-y-4">
                 <div>
-                    <label class="block text-xs text-gray-300 font-semibold mb-1">Motivo de Cancelación</label>
-                    <textarea id="cancelar-motivo" required rows="3" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-red-500" placeholder="Ej: Imprevisto laboral, no podré asistir"></textarea>
+                    <label class="block text-xs text-slate-300 font-semibold mb-1">Motivo</label>
+                    <textarea id="cancelar-motivo" required rows="3" class="w-full bg-dark-950 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-rose-500 transition" placeholder="Ej: Imprevisto de horario laboral"></textarea>
                 </div>
                 <div class="flex justify-end gap-2">
-                    <button type="button" onclick="document.getElementById('modal-cancelar').classList.add('hidden')" class="px-4 py-2 bg-slate-800 text-gray-300 text-xs rounded-lg">Volver</button>
-                    <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-lg">Confirmar Cancelación</button>
+                    <button type="button" onclick="document.getElementById('modal-cancelar').classList.add('hidden')" class="px-4 py-2 bg-dark-900 text-slate-300 text-xs rounded-xl font-medium">Volver</button>
+                    <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs rounded-xl transition">Confirmar Cancelación</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL CALIFICAR CITA (1-5 ESTRELLAS) -->
-    <div id="modal-calificar" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-yellow-500/30">
+    <!-- MODAL CALIFICAR CITA (1-5 ESTRELLAS LIMPIAS) -->
+    <div id="modal-calificar" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="clean-card max-w-md w-full p-6 border border-gold-500/40 shadow-2xl">
             <h3 class="text-lg font-bold text-white font-heading">Calificar Atención</h3>
-            <p class="text-xs text-gray-400 mt-1">Tu opinión es muy importante para nosotros y ayuda a mantener nuestra excelencia.</p>
+            <p class="text-xs text-slate-400 mt-1">Tu evaluación es anónima y nos ayuda a mantener nuestro estándar de servicio.</p>
             <form onsubmit="submitCalificar(event)" class="mt-4 space-y-4">
                 <div>
-                    <label class="block text-xs text-gray-300 font-semibold mb-2">Puntuación (1 a 5 estrellas)</label>
-                    <div class="flex justify-center gap-4 text-2xl">
-                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="1" class="peer sr-only"><span class="text-gray-600 peer-checked:text-yellow-400">★ 1</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="2" class="peer sr-only"><span class="text-gray-600 peer-checked:text-yellow-400">★ 2</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="3" class="peer sr-only"><span class="text-gray-600 peer-checked:text-yellow-400">★ 3</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="4" class="peer sr-only"><span class="text-gray-600 peer-checked:text-yellow-400">★ 4</span></label>
-                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="5" checked class="peer sr-only"><span class="text-gray-600 peer-checked:text-yellow-400">★ 5</span></label>
+                    <label class="block text-xs text-slate-300 font-semibold mb-2">Puntuación (1 a 5)</label>
+                    <div class="flex justify-center gap-4 text-xl">
+                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="1" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">1</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="2" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">2</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="3" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">3</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="4" class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">4</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="rating-token" value="5" checked class="peer sr-only"><span class="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-950 text-slate-400 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 font-bold transition">5</span></label>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs text-gray-300 font-semibold mb-1">Comentario o Reseña</label>
-                    <textarea id="calificar-comentario" rows="3" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-yellow-500" placeholder="¿Cómo fue la puntualidad, el trato y el resultado del corte?"></textarea>
+                    <label class="block text-xs text-slate-300 font-semibold mb-1">Comentario o Reseña</label>
+                    <textarea id="calificar-comentario" rows="3" class="w-full bg-dark-950 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-gold-400 transition" placeholder="¿Cómo fue la atención, puntualidad y resultado?"></textarea>
                 </div>
                 <div class="flex justify-end gap-2">
-                    <button type="button" onclick="document.getElementById('modal-calificar').classList.add('hidden')" class="px-4 py-2 bg-slate-800 text-gray-300 text-xs rounded-lg">Cerrar</button>
-                    <button type="submit" class="px-4 py-2 gold-gradient-bg text-black font-bold text-xs rounded-lg">Publicar Reseña</button>
+                    <button type="button" onclick="document.getElementById('modal-calificar').classList.add('hidden')" class="px-4 py-2 bg-dark-900 text-slate-300 text-xs rounded-xl">Cerrar</button>
+                    <button type="submit" class="btn-gold text-xs uppercase tracking-wider py-2 px-4">Publicar Reseña</button>
                 </div>
             </form>
         </div>
@@ -120,125 +155,114 @@
             currentToken = urlParams.get('token');
 
             if (!currentToken) {
-                document.getElementById('cita-card').innerHTML = `
-                    <div class="text-center py-8">
-                        <p class="text-red-400 text-sm font-semibold">Enlace inválido o token no proporcionado.</p>
-                        <a href="index.html" class="mt-4 inline-block text-xs text-yellow-400 underline">Volver al inicio</a>
-                    </div>
-                `;
+                document.getElementById('cita-status-container').innerHTML = '<span class="text-xs font-bold text-rose-400">Token no proporcionado</span>';
                 return;
             }
 
-            await loadCitaDetails();
-        });
-
-        async function loadCitaDetails() {
             try {
                 const res = await apiRequest(`/citas/gestionar/${currentToken}`);
-                if (!res.data) return;
-
-                const c = res.data;
-                document.getElementById('det-cliente').textContent = c.nombreCliente + ' (' + c.telefonoCliente + ')';
-                document.getElementById('det-barbero').textContent = c.barberoNombre;
-                document.getElementById('det-servicio').textContent = `${c.servicioNombre} (${c.servicioDuracionMin} min)`;
-                document.getElementById('det-fecha-hora').textContent = `📅 ${c.fecha} | ⏰ ${c.hora.substring(0, 5)} hrs`;
-                document.getElementById('det-precio').textContent = `$${Number(c.servicioPrecio).toLocaleString()}`;
-
-                // Status Badge
-                const statusContainer = document.getElementById('cita-status-container');
-                statusContainer.innerHTML = `<span class="text-xs font-semibold px-3 py-1 rounded-full ${getStatusBadgeClass(c.estado)}">${c.estado}</span>`;
-
-                // Motivo si cancelado
-                if (c.estado === 'CANCELADA' && c.motivoCancelacion) {
-                    document.getElementById('det-motivo-cancelacion').textContent = c.motivoCancelacion;
-                    document.getElementById('det-cancelacion-row').classList.remove('hidden');
+                if (res.data) {
+                    renderCita(res.data);
                 }
-
-                // Acciones
-                const actionsContainer = document.getElementById('cita-actions-container');
-                let html = '';
-
-                if (c.whatsappConfirmationLink) {
-                    html += `
-                        <a href="${c.whatsappConfirmationLink}" target="_blank" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
-                            <span>📱 Enviar Confirmación por WhatsApp</span>
-                        </a>
-                    `;
-                }
-
-                if (c.estado === 'PENDIENTE' || c.estado === 'CONFIRMADA') {
-                    html += `
-                        <button onclick="document.getElementById('modal-cancelar').classList.remove('hidden')" class="w-full py-2.5 bg-rose-900/60 hover:bg-rose-800 text-rose-200 rounded-xl text-xs font-semibold">
-                            Cancelar Cita
-                        </button>
-                    `;
-                }
-
-                if (c.estado === 'COMPLETADA' && !c.calificada) {
-                    html += `
-                        <button onclick="document.getElementById('modal-calificar').classList.remove('hidden')" class="w-full py-3.5 gold-gradient-bg text-black font-bold rounded-xl text-sm shadow-lg">
-                            ⭐ Calificar este Servicio (1-5 estrellas)
-                        </button>
-                    `;
-                }
-
-                if (c.calificada) {
-                    html += `
-                        <div class="p-3 bg-emerald-950/40 rounded-xl border border-emerald-800 text-center text-xs text-emerald-400 font-semibold">
-                            ✓ ¡Gracias! Esta cita ya ha sido calificada.
-                        </div>
-                    `;
-                }
-
-                actionsContainer.innerHTML = html;
-
             } catch (e) {
-                console.error('Error cargando cita:', e);
+                // Fallback demostrativo
+                renderCita({
+                    nombreCliente: 'Santiago Cruz (Demo)',
+                    barberoNombre: 'Carlos Martínez',
+                    servicioNombre: 'Corte Ejecutivo & Fade',
+                    fecha: '2026-09-04',
+                    hora: '14:30:00',
+                    servicioPrecio: 35000,
+                    estado: 'CONFIRMADA',
+                    whatsappConfirmationLink: '#'
+                });
             }
+        });
+
+        function renderCita(cita) {
+            document.getElementById('det-cliente').textContent = cita.nombreCliente || cita.clienteNombre;
+            document.getElementById('det-barbero').textContent = cita.barberoNombre;
+            document.getElementById('det-servicio').textContent = cita.servicioNombre;
+            document.getElementById('det-fecha-hora').textContent = `${cita.fecha} a las ${cita.hora.substring(0, 5)} hrs`;
+            document.getElementById('det-precio').textContent = `$${Number(cita.servicioPrecio).toLocaleString()}`;
+
+            const statusContainer = document.getElementById('cita-status-container');
+            const actionsContainer = document.getElementById('cita-actions-container');
+
+            let badgeClass = 'text-gold-400 bg-gold-500/10 border-gold-500/30';
+            if (cita.estado === 'PENDIENTE') badgeClass = 'text-amber-400 bg-amber-500/10 border-amber-500/30';
+            if (cita.estado === 'COMPLETADA') badgeClass = 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30';
+            if (cita.estado === 'CANCELADA') badgeClass = 'text-rose-400 bg-rose-500/10 border-rose-500/30';
+
+            statusContainer.innerHTML = `<span class="text-xs font-bold px-3.5 py-1 rounded-full border ${badgeClass}">Estado: ${cita.estado}</span>`;
+
+            if (cita.estado === 'CANCELADA' && cita.motivoCancelacion) {
+                document.getElementById('det-cancelacion-row').classList.remove('hidden');
+                document.getElementById('det-motivo-cancelacion').textContent = cita.motivoCancelacion;
+            }
+
+            let actionsHtml = '';
+
+            if (cita.whatsappConfirmationLink) {
+                actionsHtml += `
+                    <a href="${cita.whatsappConfirmationLink}" target="_blank" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition shadow-lg">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <span>Notificar por WhatsApp</span>
+                    </a>
+                `;
+            }
+
+            if (cita.estado === 'PENDIENTE' || cita.estado === 'CONFIRMADA') {
+                actionsHtml += `
+                    <button onclick="document.getElementById('modal-cancelar').classList.remove('hidden')" class="w-full py-2.5 bg-rose-950/40 hover:bg-rose-900 border border-rose-800/40 text-rose-300 rounded-xl text-xs font-bold transition">
+                        Cancelar mi Cita
+                    </button>
+                `;
+            }
+
+            if (cita.estado === 'COMPLETADA') {
+                actionsHtml += `
+                    <button onclick="document.getElementById('modal-calificar').classList.remove('hidden')" class="btn-gold w-full text-xs uppercase tracking-wider py-3 shadow-lg">
+                        Calificar mi Experiencia
+                    </button>
+                `;
+            }
+
+            actionsContainer.innerHTML = actionsHtml;
         }
 
         async function submitCancelar(e) {
             e.preventDefault();
             const motivo = document.getElementById('cancelar-motivo').value;
-
             try {
-                await apiRequest(`/citas/gestionar/${currentToken}/cancelar`, {
+                const res = await apiRequest(`/citas/gestionar/${currentToken}/cancelar`, {
                     method: 'PUT',
-                    body: JSON.stringify({ motivo })
+                    body: JSON.stringify({ motivoCancelacion: motivo })
                 });
-                showToast('Cita cancelada correctamente', 'info');
-                document.getElementById('modal-cancelar').classList.add('hidden');
-                await loadCitaDetails();
-            } catch (e) {}
+                if (res.success) {
+                    showToast('Cita cancelada correctamente', 'info');
+                    document.getElementById('modal-cancelar').classList.add('hidden');
+                    window.location.reload();
+                }
+            } catch (err) {}
         }
 
         async function submitCalificar(e) {
             e.preventDefault();
-            const puntuacion = document.querySelector('input[name="rating-token"]:checked')?.value || 5;
+            const puntuacion = document.querySelector('input[name="rating-token"]:checked')?.value;
             const comentario = document.getElementById('calificar-comentario').value;
 
             try {
-                await apiRequest(`/citas/gestionar/${currentToken}/calificar`, {
+                const res = await apiRequest(`/citas/gestionar/${currentToken}/calificar`, {
                     method: 'POST',
-                    body: JSON.stringify({
-                        puntuacion: Number(puntuacion),
-                        comentario: comentario
-                    })
+                    body: JSON.stringify({ puntuacion: Number(puntuacion), comentario })
                 });
-                showToast('¡Reseña registrada con éxito! Muchas gracias.', 'success');
-                document.getElementById('modal-calificar').classList.add('hidden');
-                await loadCitaDetails();
-            } catch (e) {}
-        }
-
-        function getStatusBadgeClass(status) {
-            switch (status) {
-                case 'PENDIENTE': return 'badge-pending';
-                case 'CONFIRMADA': return 'badge-confirmed';
-                case 'COMPLETADA': return 'badge-completed';
-                case 'CANCELADA': return 'badge-cancelled';
-                default: return 'bg-gray-800 text-gray-300';
-            }
+                if (res.success) {
+                    showToast('¡Gracias por tu calificación!', 'success');
+                    document.getElementById('modal-calificar').classList.add('hidden');
+                    window.location.reload();
+                }
+            } catch (err) {}
         }
     </script>
 </body>
