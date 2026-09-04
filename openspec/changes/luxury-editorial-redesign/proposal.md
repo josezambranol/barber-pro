@@ -11,6 +11,9 @@ Esta propuesta busca transformar radicalmente la identidad visual hacia un lujo 
 - **Hero de Alto Impacto (5-Second Impression):** Nuevo encabezado con composición enriquecida, tarjeta de disponibilidad inmediata, sello de prestigio ("Desde 2018") y acceso directo a reserva en un clic.
 - **Tarjetas y Componentes de Lujo:** Bordes con degradado metálico sutil, micro-relieves, tipografía Cinzel y Plus Jakarta Sans de alto contraste, e insignias de calificación verificada.
 - **Acciones Concierge:** Botón flotante persistente de WhatsApp Concierge y barra de reserva instantánea optimizada para móvil y escritorio.
+- **Relato Editorial del Atelier:** La sección Historia deja la cuadrícula uniforme de beneficios y adopta una composición asimétrica con fotografía propia local, manifiesto de marca, ritual de tres etapas y principios del estudio.
+- **Compatibilidad por Mejora Progresiva:** El contenido permanece visible sin JavaScript, contempla `prefers-reduced-motion` y ofrece fallback cuando `IntersectionObserver` no está disponible.
+- **Higiene de Código:** Se eliminan estilos sustituidos y el monitor de rendimiento huérfano que no era consumido por ninguna página.
 
 ## Capabilities
 
@@ -24,3 +27,6 @@ Esta propuesta busca transformar radicalmente la identidad visual hacia un lujo 
 - `frontend/index.html`: Estructura visual, Hero, secciones editoriales, testimonios y componentes.
 - `frontend/css/styles.css`: Definición de variables de color de lujo, efectos de iluminación ámbar, tarjetas multicapa y tipografía.
 - `frontend/cita.html`, `frontend/login.html`: Alineación visual con la nueva paleta de alta gama.
+- `frontend/assets/images/atelier-ritual.jpg`: Fotografía editorial local y optimizada de la sección Historia.
+- `frontend/assets/brand-mark.svg`: Favicon local alineado con el emblema existente.
+- `docs/adr/0001-experiencia-editorial-progresiva.md`: Registro de la decisión arquitectónica.

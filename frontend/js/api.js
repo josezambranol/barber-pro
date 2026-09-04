@@ -14,10 +14,18 @@ function showToast(message, type = 'info') {
 
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
-    toast.innerHTML = `
-        <div class="flex-1">${message}</div>
-        <button class="ml-3 text-white opacity-70 hover:opacity-100" onclick="this.parentElement.remove()">&times;</button>
-    `;
+    const messageElement = document.createElement('div');
+    messageElement.className = 'toast__message';
+    messageElement.textContent = String(message);
+
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.className = 'toast__close';
+    closeButton.setAttribute('aria-label', 'Cerrar notificación');
+    closeButton.textContent = '×';
+    closeButton.addEventListener('click', () => toast.remove());
+
+    toast.append(messageElement, closeButton);
 
     container.appendChild(toast);
     setTimeout(() => {
@@ -93,7 +101,6 @@ async function apiRequest(endpoint, options = {}) {
         // Handle 429 (Rate Limit)
         if (response.status === 429) {
             const data = await response.json().catch(() => ({ message: 'Límite de solicitudes alcanzado. Espere un momento.' }));
-            showToast(data.message || 'Demasiadas solicitudes. Por favor espere.', 'error');
             throw new Error(data.message);
         }
 
@@ -110,7 +117,9 @@ async function apiRequest(endpoint, options = {}) {
 
         return data;
     } catch (error) {
-        showToast(error.message, 'error');
+        if (!options.silent) {
+            showToast(error.message, 'error');
+        }
         throw error;
     }
 }

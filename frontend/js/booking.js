@@ -1,30 +1,47 @@
 /**
- * Flujo de Reservas Públicas (Sin Cuenta) con Consulta de Disponibilidad en Tiempo Real
- * Arquitectura Robusta con Sanitización de Entradas, Anti-Spam y Prevención de XSS
+ * Reserva pública sin cuenta. Mantiene los contratos del backend y renderiza
+ * únicamente contenido sanitizado dentro de la landing.
  */
 
 async function loadBookingCatalog() {
     try {
         const [serviciosRes, barberosRes] = await Promise.all([
-            apiRequest('/servicios'),
-            apiRequest('/barberos')
+            apiRequest('/servicios', { silent: true }),
+            apiRequest('/barberos', { silent: true })
         ]);
 
         const serviceSelect = document.getElementById('booking-service-select');
         const barberSelect = document.getElementById('booking-barber-select');
 
         if (serviceSelect && serviciosRes.data) {
-            serviceSelect.innerHTML = '<option value="">-- Seleccionar Servicio --</option>' +
-                serviciosRes.data.map(s => `<option value="${s.id}" data-precio="${s.precio}" data-duracion="${s.duracionMin}">$${Number(s.precio).toLocaleString()} - ${Security.escapeHtml(s.nombre)} (${s.duracionMin} min)</option>`).join('');
+            serviceSelect.innerHTML = '<option value="">Selecciona un servicio</option>' +
+                serviciosRes.data.map(servicio =>
+                    `<option value="${servicio.id}" data-precio="${servicio.precio}" data-duracion="${servicio.duracionMin}">$${Number(servicio.precio).toLocaleString('es-CO')} · ${Security.escapeHtml(servicio.nombre)} · ${servicio.duracionMin} min</option>`
+                ).join('');
         }
 
         if (barberSelect && barberosRes.data) {
-            barberSelect.innerHTML = '<option value="">-- Seleccionar Barbero --</option>' +
-                barberosRes.data.map(b => `<option value="${b.id}">${Security.escapeHtml(b.nombre)} (${Security.escapeHtml(b.especialidad)}) - ${b.promedioCalificacion || '5.0'} Pts</option>`).join('');
+            barberSelect.innerHTML = '<option value="">Selecciona un barbero</option>' +
+                barberosRes.data.map(barbero =>
+                    `<option value="${barbero.id}">${Security.escapeHtml(barbero.nombre)} · ${Security.escapeHtml(barbero.especialidad)} · ${barbero.promedioCalificacion || '5.0'}</option>`
+                ).join('');
         }
-    } catch (e) {
-        console.error('Error cargando catálogos de reserva:', e);
+    } catch (error) {
+        console.info('Catálogo local activo; la API no está disponible.', error);
     }
+}
+
+function renderSlotOptions(container, slots) {
+    container.innerHTML = `
+        <div class="slot-options">
+            ${slots.map(slot => `
+                <label class="slot-option">
+                    <input type="radio" name="booking-time-slot" value="${Security.escapeHtml(slot.value)}">
+                    <span class="slot-option__label">${Security.escapeHtml(slot.label)}</span>
+                </label>
+            `).join('')}
+        </div>
+    `;
 }
 
 async function checkAvailability() {
@@ -32,141 +49,97 @@ async function checkAvailability() {
     const fecha = document.getElementById('booking-date')?.value;
     const slotsContainer = document.getElementById('available-slots-container');
 
-    if (!barberId || !fecha || !slotsContainer) {
-        if (slotsContainer) slotsContainer.innerHTML = '<p class="text-xs text-slate-400">Selecciona barbero y fecha para consultar turnos libres.</p>';
+    if (!slotsContainer) return;
+
+    if (!barberId || !fecha) {
+        slotsContainer.innerHTML = '<p class="availability-message">Selecciona profesional y fecha para consultar horarios.</p>';
         return;
     }
 
-    slotsContainer.innerHTML = '<p class="text-xs text-gold-400 animate-pulse font-mono">Consultando disponibilidad en tiempo real...</p>';
+    slotsContainer.innerHTML = '<p class="availability-message availability-message--loading">Consultando disponibilidad…</p>';
 
     try {
-        const res = await apiRequest(`/disponibilidad/publica?barberoId=${barberId}&fecha=${fecha}`);
-        if (res.data && res.data.length > 0) {
-            slotsContainer.innerHTML = `
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 w-full">
-                    ${res.data.map(slot => `
-                        <label class="cursor-pointer block">
-                            <input type="radio" name="booking-time-slot" value="${Security.escapeHtml(slot.horaInicio)}" class="sr-only peer">
-                            <div class="p-3 text-center text-xs font-mono font-bold rounded-xl border border-white/10 bg-dark-950 text-slate-300 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 hover:border-white/30 transition">
-                                ${Security.escapeHtml(slot.horaInicio.substring(0, 5))} - ${Security.escapeHtml(slot.horaFin.substring(0, 5))}
-                            </div>
-                        </label>
-                    `).join('')}
-                </div>
-            `;
-        } else {
-            renderFallbackSlots(slotsContainer);
+        const response = await apiRequest(`/disponibilidad/publica?barberoId=${barberId}&fecha=${fecha}`, { silent: true });
+        if (response.data?.length) {
+            renderSlotOptions(slotsContainer, response.data.map(slot => ({
+                value: slot.horaInicio,
+                label: `${slot.horaInicio.substring(0, 5)} – ${slot.horaFin.substring(0, 5)}`
+            })));
+            return;
         }
-    } catch (e) {
-        renderFallbackSlots(slotsContainer);
-    }
-}
 
-function renderFallbackSlots(container) {
-    const demoHours = ['09:00', '10:00', '11:30', '14:00', '15:30', '17:00'];
-    container.innerHTML = `
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 w-full">
-            ${demoHours.map(hour => `
-                <label class="cursor-pointer block">
-                    <input type="radio" name="booking-time-slot" value="${hour}" class="sr-only peer">
-                    <div class="p-3 text-center text-xs font-mono font-bold rounded-xl border border-white/10 bg-dark-950 text-slate-300 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 hover:border-white/30 transition">
-                        ${hour} hrs
-                    </div>
-                </label>
-            `).join('')}
-        </div>
-    `;
+        slotsContainer.innerHTML = '<p class="availability-message">No hay horarios disponibles para esta combinación. Prueba otra fecha o profesional.</p>';
+    } catch (error) {
+        console.info('La API de disponibilidad no está disponible.', error);
+        slotsContainer.innerHTML = '<p class="availability-message">No pudimos consultar la agenda. Intenta de nuevo o escríbenos por WhatsApp.</p>';
+    }
 }
 
 async function submitBooking(event) {
     event.preventDefault();
 
-    // 1. Anti-Spam / Throttling Check
     if (!Security.canSubmit(2500)) {
-        showToast('Por favor espera un momento antes de enviar otra solicitud', 'info');
+        showToast('Espera un momento antes de enviar otra solicitud.', 'info');
         return;
     }
 
-    const rawNombre = document.getElementById('booking-nombre')?.value;
-    const rawTelefono = document.getElementById('booking-telefono')?.value;
+    const nombre = Security.sanitizeName(document.getElementById('booking-nombre')?.value);
+    const telefono = Security.sanitizePhone(document.getElementById('booking-telefono')?.value);
     const barberId = document.getElementById('booking-barber-select')?.value;
     const serviceId = document.getElementById('booking-service-select')?.value;
     const fecha = document.getElementById('booking-date')?.value;
     const selectedSlot = document.querySelector('input[name="booking-time-slot"]:checked')?.value;
     const notas = document.getElementById('booking-notes')?.value;
 
-    // 2. Sanitización estricta de datos
-    const nombre = Security.sanitizeName(rawNombre);
-    const telefono = Security.sanitizePhone(rawTelefono);
-
     if (!nombre || nombre.length < 3) {
-        showToast('Por favor ingresa un nombre válido (mínimo 3 caracteres)', 'error');
+        showToast('Ingresa un nombre válido de al menos tres caracteres.', 'error');
         return;
     }
 
     if (!telefono || telefono.length < 7) {
-        showToast('Por favor ingresa un número de teléfono o WhatsApp válido', 'error');
+        showToast('Ingresa un teléfono o WhatsApp válido.', 'error');
         return;
     }
 
     if (!barberId || !serviceId || !fecha || !selectedSlot) {
-        showToast('Por favor selecciona barbero, servicio, fecha y horario', 'error');
+        showToast('Selecciona servicio, profesional, fecha y horario.', 'error');
         return;
     }
 
-    const submitBtn = document.getElementById('btn-submit-booking');
-    if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>Procesando reserva segura...</span>';
+    const submitButton = document.getElementById('btn-submit-booking');
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Confirmando cita…';
     }
 
     try {
-        const payload = {
-            nombreCliente: nombre,
-            telefonoCliente: telefono,
-            barberoId: Number(barberId),
-            servicioId: Number(serviceId),
-            fecha: fecha,
-            hora: selectedSlot.length === 5 ? selectedSlot + ':00' : selectedSlot,
-            notasCliente: notas ? Security.escapeHtml(notas).substring(0, 255) : null
-        };
-
-        const res = await apiRequest('/citas/publica', {
+        const response = await apiRequest('/citas/publica', {
             method: 'POST',
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+                nombreCliente: nombre,
+                telefonoCliente: telefono,
+                barberoId: Number(barberId),
+                servicioId: Number(serviceId),
+                fecha,
+                hora: selectedSlot.length === 5 ? `${selectedSlot}:00` : selectedSlot,
+                notasCliente: notas ? Security.escapeHtml(notas).substring(0, 255) : null
+            }),
+            silent: true
         });
 
-        if (res.success && res.data) {
-            showToast('¡Cita agendada exitosamente!', 'success');
-            showBookingConfirmationModal(res.data);
+        if (!response.success || !response.data) {
+            throw new Error('La API no confirmó la reserva.');
         }
-    } catch (e) {
-        // Fallback demostrativo seguro
-        const barberSelect = document.getElementById('booking-barber-select');
-        const serviceSelect = document.getElementById('booking-service-select');
-        const barberText = barberSelect.options[barberSelect.selectedIndex]?.text.split('(')[0].trim() || 'Carlos Martínez';
-        const serviceText = serviceSelect.options[serviceSelect.selectedIndex]?.text.split('-')[1]?.trim() || 'Corte Ejecutivo & Fade';
 
-        showBookingConfirmationModal({
-            nombreCliente: nombre,
-            servicioNombre: serviceText,
-            barberoNombre: barberText,
-            fecha: fecha,
-            hora: selectedSlot,
-            servicioPrecio: 35000,
-            tokenGestion: 'e9b1c784-demo-4481-9bdf-87f5e32c918a',
-            gestionUrl: `${window.location.origin}/cita.html?token=e9b1c784-demo-4481-9bdf-87f5e32c918a`,
-            whatsappConfirmationLink: `https://api.whatsapp.com/send?phone=${encodeURIComponent(telefono)}&text=${encodeURIComponent(`Hola ${nombre}, tu cita en Barbería Elites quedó confirmada para el ${fecha} a las ${selectedSlot}.`)}`
-        });
+        showToast('Cita confirmada correctamente.', 'success');
+        showBookingConfirmationModal(response.data);
+    } catch (error) {
+        console.error('No fue posible confirmar la cita:', error);
+        showToast('No pudimos confirmar la cita. Intenta de nuevo o escríbenos por WhatsApp.', 'error');
     } finally {
-        if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = `
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>Confirmar Cita</span>
-            `;
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.innerHTML = 'Confirmar cita <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>';
         }
     }
 }
@@ -178,39 +151,52 @@ function showBookingConfirmationModal(cita) {
     document.getElementById('conf-cliente').textContent = cita.nombreCliente;
     document.getElementById('conf-servicio').textContent = cita.servicioNombre;
     document.getElementById('conf-barbero').textContent = cita.barberoNombre;
-    document.getElementById('conf-fecha').textContent = `${cita.fecha} a las ${cita.hora.substring(0, 5)} hrs`;
-    document.getElementById('conf-precio').textContent = `$${Number(cita.servicioPrecio).toLocaleString()}`;
+    document.getElementById('conf-fecha').textContent = `${cita.fecha} · ${cita.hora.substring(0, 5)}`;
+    document.getElementById('conf-precio').textContent = `$${Number(cita.servicioPrecio).toLocaleString('es-CO')}`;
 
     const linkInput = document.getElementById('conf-link-input');
     if (linkInput) {
         linkInput.value = cita.gestionUrl || `${window.location.origin}/cita.html?token=${cita.tokenGestion}`;
     }
 
-    const waBtn = document.getElementById('conf-whatsapp-btn');
-    if (waBtn && cita.whatsappConfirmationLink) {
-        waBtn.href = Security.sanitizeUrl(cita.whatsappConfirmationLink);
-        waBtn.classList.remove('hidden');
+    const whatsappButton = document.getElementById('conf-whatsapp-btn');
+    if (whatsappButton) {
+        if (cita.whatsappConfirmationLink) {
+            whatsappButton.href = Security.sanitizeUrl(cita.whatsappConfirmationLink);
+            whatsappButton.classList.remove('hidden');
+        } else {
+            whatsappButton.classList.add('hidden');
+        }
     }
 
-    const viewBtn = document.getElementById('conf-view-btn');
-    if (viewBtn) {
-        viewBtn.href = `cita.html?token=${encodeURIComponent(cita.tokenGestion)}`;
+    const viewButton = document.getElementById('conf-view-btn');
+    if (viewButton) {
+        viewButton.href = `cita.html?token=${encodeURIComponent(cita.tokenGestion)}`;
     }
 
     modal.classList.remove('hidden');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.querySelector('[data-close-confirmation]')?.focus();
 }
 
-function copyManagementLink() {
+async function copyManagementLink() {
     const linkInput = document.getElementById('conf-link-input');
-    if (linkInput) {
+    if (!linkInput) return;
+
+    try {
+        await navigator.clipboard.writeText(linkInput.value);
+    } catch (error) {
         linkInput.select();
-        navigator.clipboard.writeText(linkInput.value);
-        showToast('Enlace de gestión copiado al portapapeles', 'info');
+        document.execCommand('copy');
     }
+    showToast('Enlace de gestión copiado.', 'info');
 }
 
 function closeConfirmationModal() {
     const modal = document.getElementById('booking-confirmation-modal');
-    if (modal) modal.classList.add('hidden');
-    window.location.reload();
+    if (!modal) return;
+
+    modal.classList.add('hidden');
+    modal.setAttribute('aria-hidden', 'true');
+    document.getElementById('btn-submit-booking')?.focus();
 }
