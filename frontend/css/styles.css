@@ -2,38 +2,25 @@
 
 :root {
     --bg-dark: #070A10;
-    --bg-surface: #0D121F;
-    --bg-surface-elevated: #131A2B;
-    --bg-surface-hover: #192238;
+    --bg-surface: #0E1322;
+    --bg-surface-elevated: #141B2D;
     
-    --gold-100: #FFFDF0;
-    --gold-200: #FFF3C4;
     --gold-300: #FDE68A;
     --gold-400: #FCD34D;
     --gold-500: #EAB308;
     --gold-600: #CA8A04;
-    --gold-700: #A16207;
-    --gold-glow: rgba(234, 179, 8, 0.35);
-    --gold-subtle: rgba(234, 179, 8, 0.08);
     
     --emerald-400: #34D399;
     --emerald-500: #10B981;
-    --emerald-glow: rgba(16, 185, 129, 0.2);
     
     --text-primary: #F8FAFC;
     --text-secondary: #94A3B8;
     --text-muted: #64748B;
     
-    --border-subtle: rgba(255, 255, 255, 0.07);
-    --border-gold: rgba(245, 208, 97, 0.3);
-    --border-hover: rgba(245, 208, 97, 0.55);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-gold: rgba(234, 179, 8, 0.3);
     
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --radius-xl: 28px;
-    
-    --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-fast: 0.2s ease;
     --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -57,9 +44,8 @@ body {
     overflow-x: hidden;
     position: relative;
     background-image: 
-        radial-gradient(circle at 50% -5%, rgba(234, 179, 8, 0.14) 0%, transparent 50%),
-        radial-gradient(circle at 90% 40%, rgba(56, 189, 248, 0.04) 0%, transparent 40%),
-        radial-gradient(circle at 10% 80%, rgba(234, 179, 8, 0.06) 0%, transparent 45%);
+        radial-gradient(circle at 50% -10%, rgba(234, 179, 8, 0.1) 0%, transparent 60%),
+        radial-gradient(circle at 80% 50%, rgba(56, 189, 248, 0.03) 0%, transparent 50%);
     background-attachment: fixed;
 }
 
@@ -84,29 +70,28 @@ body {
 }
 
 .brand-logo-container:hover {
-    transform: scale(1.05);
+    transform: scale(1.04);
 }
 
 .animated-emblem {
     position: relative;
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #182238 0%, #0D121F 100%);
+    background: #0E1322;
     border: 1px solid var(--border-gold);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 20px rgba(234, 179, 8, 0.2);
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.15);
     overflow: hidden;
-    transition: all var(--transition-smooth);
 }
 
 .animated-emblem::before {
     content: '';
     position: absolute;
     inset: -50%;
-    background: conic-gradient(from 0deg, transparent 0%, transparent 70%, rgba(253, 224, 71, 0.9) 100%);
+    background: conic-gradient(from 0deg, transparent 0%, transparent 70%, rgba(253, 224, 71, 0.8) 100%);
     animation: rotateGlow 4s linear infinite;
     z-index: 1;
 }
@@ -115,7 +100,7 @@ body {
     content: '';
     position: absolute;
     inset: 1.5px;
-    background: #0D121F;
+    background: #0E1322;
     border-radius: 10px;
     z-index: 2;
 }
@@ -124,11 +109,11 @@ body {
     position: relative;
     z-index: 3;
     animation: scissorFloat 3s ease-in-out infinite;
-    filter: drop-shadow(0 2px 4px rgba(234, 179, 8, 0.4));
+    filter: drop-shadow(0 2px 4px rgba(234, 179, 8, 0.3));
 }
 
 .brand-logo-container:hover .animated-emblem svg {
-    animation: scissorAction 0.6s ease-in-out infinite alternate;
+    animation: scissorAction 0.5s ease-in-out infinite alternate;
 }
 
 @keyframes rotateGlow {
@@ -137,293 +122,173 @@ body {
 }
 
 @keyframes scissorFloat {
-    0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-    }
-    50% {
-        transform: translateY(-2px) rotate(-3deg);
-    }
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-2px) rotate(-3deg); }
 }
 
 @keyframes scissorAction {
-    0% { transform: scale(1) rotate(-8deg); }
-    100% { transform: scale(1.1) rotate(8deg); }
+    0% { transform: scale(1) rotate(-6deg); }
+    100% { transform: scale(1.08) rotate(6deg); }
 }
 
 /* ====================================================
-   TEXTOS Y DECORACIONES VIP
+   TEXTOS Y TIPOGRAFÍA EDITORIAL VIP
    ==================================================== */
 .gold-text {
-    background: linear-gradient(135deg, #FFFFFF 15%, #FDE68A 50%, #CA8A04 90%);
+    background: linear-gradient(135deg, #FFFFFF 20%, #FCD34D 60%, #D97706 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-block;
 }
 
-.gold-gradient-subtle {
-    background: linear-gradient(135deg, rgba(234, 179, 8, 0.15) 0%, rgba(234, 179, 8, 0.02) 100%);
-}
-
-.gold-border-glow {
-    border: 1px solid rgba(234, 179, 8, 0.35);
-    box-shadow: 0 0 25px rgba(234, 179, 8, 0.08);
-}
-
 /* ====================================================
-   SISTEMA DE BOTONES DE ALTO LUJO (HAUTE HORLOGERIE)
+   BOTONES DORADOS (LIMPIOS, SÓLIDOS Y ELEGANTES)
    ==================================================== */
-
-/* 1. BOTÓN PRINCIPAL: ORO IMPERIAL METÁLICO BISELADO */
 .btn-gold {
-    position: relative;
-    background: linear-gradient(135deg, #FFF7D9 0%, #F6D365 20%, #E6AC38 48%, #C78619 75%, #9A5606 100%);
-    color: #0A0D14 !important;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-    border: 1px solid rgba(255, 245, 196, 0.9);
-    border-radius: 14px;
-    padding: 0.85rem 1.8rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    cursor: pointer;
-    overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
-        inset 0 -2px 3px rgba(0, 0, 0, 0.35),
-        0 4px 18px -2px rgba(230, 172, 56, 0.45),
-        0 0 35px -5px rgba(246, 211, 101, 0.25);
-}
-
-.btn-gold::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -150%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        105deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.6) 45%,
-        rgba(255, 255, 255, 0.85) 50%,
-        rgba(255, 255, 255, 0.6) 55%,
-        transparent 80%
-    );
-    transform: skewX(-20deg);
-    transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-    pointer-events: none;
-}
-
-.btn-gold:hover {
-    transform: translateY(-3px) scale(1.02);
-    border-color: #FFFFFF;
-    box-shadow: 
-        inset 0 1px 2px rgba(255, 255, 255, 1),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.4),
-        0 8px 30px rgba(230, 172, 56, 0.65),
-        0 0 50px rgba(255, 215, 0, 0.35);
-}
-
-.btn-gold:hover::before {
-    left: 150%;
-}
-
-.btn-gold:active {
-    transform: translateY(0px) scale(0.98);
-    box-shadow: 
-        inset 0 2px 5px rgba(0, 0, 0, 0.5),
-        0 2px 10px rgba(230, 172, 56, 0.3);
-}
-
-/* 2. BOTÓN SECUNDARIO: CRISTAL OBSIDIANA CON BORDE ORO SATINADO */
-.btn-secondary {
-    position: relative;
-    background: linear-gradient(180deg, rgba(26, 35, 58, 0.75) 0%, rgba(13, 18, 31, 0.95) 100%);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    color: #F8FAFC;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.75rem;
+    background: #EAB308;
+    color: #070A10 !important;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    border: 1px solid rgba(245, 208, 97, 0.38);
-    border-radius: 14px;
-    padding: 0.85rem 1.65rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    cursor: pointer;
-    overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 
-        inset 0 1px 1px rgba(255, 255, 255, 0.14),
-        inset 0 -1px 2px rgba(0, 0, 0, 0.5),
-        0 4px 16px rgba(0, 0, 0, 0.6);
-}
-
-.btn-secondary:hover {
-    background: linear-gradient(180deg, rgba(35, 48, 80, 0.9) 0%, rgba(19, 26, 43, 0.98) 100%);
-    border-color: var(--gold-400);
-    color: var(--gold-300);
-    transform: translateY(-2px) scale(1.01);
-    box-shadow: 
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.25),
-        0 0 25px rgba(245, 208, 97, 0.3),
-        0 6px 20px rgba(0, 0, 0, 0.7);
-}
-
-.btn-secondary:active {
-    transform: translateY(0px) scale(0.98);
-}
-
-/* 3. BOTÓN DE ACCIÓN DE TARJETA (BARBEROS) */
-.btn-card-action {
-    position: relative;
-    width: 100%;
-    background: linear-gradient(180deg, rgba(22, 30, 50, 0.8) 0%, rgba(11, 15, 26, 0.98) 100%);
-    border: 1px solid rgba(245, 208, 97, 0.3);
     border-radius: 12px;
-    padding: 0.75rem 1.25rem;
-    color: #E2E8F0;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    display: flex;
+    padding: 0.85rem 1.6rem;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 12px rgba(0, 0, 0, 0.4);
+    transition: all var(--transition-fast);
+    box-shadow: 0 4px 15px rgba(234, 179, 8, 0.25);
+    border: none;
 }
 
-.btn-card-action:hover {
-    background: linear-gradient(135deg, #FFF7D9 0%, #F6D365 30%, #E6AC38 70%, #C78619 100%);
-    color: #0A0D14 !important;
-    border-color: #FFF7D9;
+.btn-gold:hover {
+    background: #FCD34D;
     transform: translateY(-2px);
-    box-shadow: 
-        inset 0 1px 1px rgba(255, 255, 255, 0.8),
-        0 6px 20px rgba(230, 172, 56, 0.5);
+    box-shadow: 0 6px 20px rgba(234, 179, 8, 0.4);
 }
 
-.btn-card-action:hover svg {
-    transform: translateX(4px);
-    stroke: #0A0D14;
+.btn-gold:active {
+    transform: translateY(0px);
 }
 
-/* 4. PILL BUTTON DE SERVICIOS */
-.btn-select-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.4rem 0.95rem;
-    border-radius: 999px;
-    background: linear-gradient(180deg, rgba(234, 179, 8, 0.12) 0%, rgba(234, 179, 8, 0.02) 100%);
-    border: 1px solid rgba(245, 208, 97, 0.35);
-    color: var(--gold-300);
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.btn-select-pill:hover {
-    background: linear-gradient(135deg, #F6D365 0%, #E6AC38 100%);
-    color: #070A10 !important;
-    border-color: #FFF;
-    transform: scale(1.05);
-    box-shadow: 0 0 20px rgba(234, 179, 8, 0.5);
-}
-
-/* 5. NAVBAR STAFF PILL */
-.btn-staff-pill {
-    padding: 0.55rem 1.15rem;
+.btn-secondary {
+    background: #0E1322;
+    color: #F8FAFC;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
     border-radius: 12px;
-    background: linear-gradient(180deg, rgba(26, 35, 58, 0.7) 0%, rgba(13, 18, 31, 0.9) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #CBD5E1;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    transition: all 0.25s ease;
+    padding: 0.85rem 1.5rem;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    justify-content: center;
+    gap: 0.5rem;
     cursor: pointer;
+    border: 1px solid var(--border-subtle);
+    transition: all var(--transition-fast);
 }
 
-.btn-staff-pill:hover {
-    background: rgba(30, 41, 68, 0.95);
-    border-color: rgba(245, 208, 97, 0.5);
-    color: var(--gold-300);
-    box-shadow: 0 0 18px rgba(245, 208, 97, 0.2);
-    transform: translateY(-1px);
+.btn-secondary:hover {
+    border-color: rgba(234, 179, 8, 0.4);
+    color: var(--gold-400);
+    background: #141B2D;
+    transform: translateY(-2px);
 }
 
 /* ====================================================
-   TARJETAS & CONTENEDORES CON GLASSMORPHISM
+   DISEÑO EDITORIAL FLUIDO (SIN CAJITAS REPETITIVAS)
    ==================================================== */
-.clean-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+
+/* Lista de Servicios Elegante / Luxury Menu Style */
+.service-item-row {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all var(--transition-fast);
+}
+
+.service-item-row:hover {
+    padding-left: 0.75rem;
+    border-bottom-color: rgba(234, 179, 8, 0.4);
+}
+
+.service-item-row:hover .service-name {
+    color: var(--gold-400);
+}
+
+/* Barber Showcase Editorial Card */
+.barber-showcase-item {
     position: relative;
     overflow: hidden;
+    border-radius: 16px;
+    background: #0E1322;
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
-.clean-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
-    transition: left 0.75s ease;
-    pointer-events: none;
+.barber-showcase-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.8);
 }
 
-.clean-card:hover {
-    background: var(--bg-surface-elevated);
-    border-color: var(--border-hover);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(234, 179, 8, 0.08);
+.barber-showcase-item img {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.clean-card:hover::before {
-    left: 100%;
+.barber-showcase-item:hover img {
+    transform: scale(1.05);
 }
 
-/* Fila de Servicio */
-.service-row {
-    background: rgba(13, 18, 31, 0.75);
+/* Day Selector Tabs (Minimalist Timeline) */
+.timeline-day-btn {
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    background: #0E1322;
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 1.25rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
     transition: all var(--transition-fast);
-    backdrop-filter: blur(8px);
+    flex-shrink: 0;
+    min-width: 120px;
 }
 
-.service-row:hover {
-    background: rgba(19, 26, 43, 0.95);
-    border-color: var(--border-gold);
-    transform: translateX(4px);
-    box-shadow: -4px 0 0 0 var(--gold-500);
+.timeline-day-btn:hover, .timeline-day-btn.active {
+    background: #141B2D;
+    border-color: var(--gold-500);
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.12);
+}
+
+/* Clean Slot Pill */
+.time-slot-btn {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: 1px solid var(--border-subtle);
+    background: #070A10;
+}
+
+.time-slot-btn.available {
+    border-color: rgba(16, 185, 129, 0.3);
+    color: #A7F3D0;
+    background: rgba(16, 185, 129, 0.06);
+}
+
+.time-slot-btn.available:hover {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--emerald-400);
+    transform: translateY(-2px);
+}
+
+.time-slot-btn.occupied {
+    border-color: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    opacity: 0.45;
 }
 
 /* ====================================================
@@ -437,150 +302,18 @@ body {
     border-radius: 9999px;
     font-size: 0.75rem;
     font-weight: 600;
-    background: var(--gold-subtle);
+    background: rgba(234, 179, 8, 0.08);
     color: var(--gold-300);
     border: 1px solid rgba(234, 179, 8, 0.25);
-    letter-spacing: 0.02em;
-}
-
-.badge-live {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    background: rgba(16, 185, 129, 0.12);
-    color: var(--emerald-400);
-    border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 /* ====================================================
-   BARBEROS RECONOCIDOS — SHOWCASE CARDS
-   ==================================================== */
-.barber-card {
-    background: linear-gradient(180deg, rgba(19, 26, 43, 0.8) 0%, rgba(13, 18, 31, 0.95) 100%);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    transition: all var(--transition-smooth);
-    position: relative;
-}
-
-.barber-card:hover {
-    border-color: var(--border-hover);
-    transform: translateY(-6px);
-    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 25px rgba(234, 179, 8, 0.12);
-}
-
-.barber-avatar-wrap {
-    position: relative;
-    overflow: hidden;
-}
-
-.barber-avatar-wrap img {
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.barber-card:hover .barber-avatar-wrap img {
-    transform: scale(1.06);
-}
-
-.barber-badge-expert {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: rgba(7, 10, 16, 0.85);
-    backdrop-filter: blur(6px);
-    border: 1px solid var(--border-gold);
-    color: var(--gold-400);
-    font-size: 0.68rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 9999px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
-/* ====================================================
-   CONTADOR DE TURNOS POR DÍA (SIN NOMBRES)
-   ==================================================== */
-.turnos-day-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 1.25rem;
-    transition: all var(--transition-smooth);
-    cursor: pointer;
-    position: relative;
-}
-
-.turnos-day-card:hover, .turnos-day-card.active {
-    background: var(--bg-surface-elevated);
-    border-color: var(--gold-500);
-    box-shadow: 0 0 20px rgba(234, 179, 8, 0.15);
-}
-
-.turnos-progress-bar {
-    height: 6px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
-    overflow: hidden;
-    position: relative;
-}
-
-.turnos-progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--gold-600), var(--gold-400));
-    border-radius: 999px;
-    transition: width 0.8s ease-out;
-}
-
-.slot-pill {
-    padding: 0.65rem 0.85rem;
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-align: center;
-    transition: all var(--transition-fast);
-    border: 1px solid var(--border-subtle);
-    background: rgba(7, 10, 16, 0.7);
-    cursor: pointer;
-}
-
-.slot-pill.available {
-    border-color: rgba(16, 185, 129, 0.35);
-    color: #A7F3D0;
-    background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, rgba(7, 10, 16, 0.8) 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.slot-pill.available:hover {
-    background: linear-gradient(180deg, rgba(16, 185, 129, 0.25) 0%, rgba(7, 10, 16, 0.9) 100%);
-    border-color: var(--emerald-400);
-    transform: translateY(-2px);
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
-}
-
-.slot-pill.occupied {
-    border-color: rgba(255, 255, 255, 0.06);
-    color: var(--text-muted);
-    background: rgba(255, 255, 255, 0.02);
-    cursor: not-allowed;
-    text-decoration: line-through;
-    opacity: 0.55;
-}
-
-/* ====================================================
-   ANIMACIONES DE SCROLL & INTERACCIÓN
+   ANIMACIONES DE SCROLL
    ==================================================== */
 .reveal-on-scroll {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
 }
 
@@ -592,56 +325,40 @@ body {
 .delay-100 { transition-delay: 0.1s; }
 .delay-200 { transition-delay: 0.2s; }
 .delay-300 { transition-delay: 0.3s; }
-.delay-400 { transition-delay: 0.4s; }
 
 /* ====================================================
-   OPTIMIZACIÓN MÓVIL (MOBILE-FIRST POLISH)
+   OPTIMIZACIÓN MÓVIL
    ==================================================== */
 @media (max-width: 768px) {
-    .h-nav-mobile {
-        height: 64px;
-    }
-
     input, select, textarea, button {
         min-height: 48px;
-        font-size: 16px !important; /* Previene auto-zoom en iOS Safari */
+        font-size: 16px !important;
     }
 
-    .clean-card, .barber-card {
-        border-radius: 16px;
-    }
-
-    .service-row {
-        padding: 1rem;
-    }
-
-    /* Mobile bottom floating bar */
     .mobile-booking-bar {
         position: fixed;
         bottom: 0;
         left: 0;
         right: 0;
         z-index: 40;
-        background: rgba(7, 10, 16, 0.94);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        border-top: 1px solid rgba(245, 208, 97, 0.2);
+        background: rgba(7, 10, 16, 0.95);
+        backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border-subtle);
         padding: 12px 16px;
         display: flex;
         gap: 12px;
         align-items: center;
-        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+        box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.6);
     }
 }
 
-/* Mobile Nav Drawer */
 .mobile-nav-drawer {
     position: fixed;
     top: 0;
     right: 0;
     width: 290px;
     height: 100vh;
-    background: rgba(13, 18, 31, 0.98);
+    background: rgba(14, 19, 34, 0.98);
     backdrop-filter: blur(20px);
     border-left: 1px solid var(--border-subtle);
     z-index: 100;
@@ -660,7 +377,7 @@ body {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(4px);
     z-index: 90;
     opacity: 0;
     pointer-events: none;
@@ -690,15 +407,15 @@ body {
     pointer-events: auto;
     display: flex;
     align-items: center;
-    padding: 14px 18px;
-    border-radius: 14px;
+    padding: 12px 18px;
+    border-radius: 12px;
     font-size: 13px;
     font-weight: 600;
-    box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.7);
-    animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    min-width: 290px;
-    max-width: 420px;
-    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
+    animation: toastSlideIn 0.25s ease-out forwards;
+    min-width: 280px;
+    max-width: 400px;
+    backdrop-filter: blur(12px);
 }
 
 .toast-success {
@@ -714,29 +431,18 @@ body {
 }
 
 .toast-info {
-    background: rgba(15, 23, 42, 0.95);
+    background: rgba(14, 19, 34, 0.95);
     color: #F1F5F9;
     border: 1px solid #CA8A04;
 }
 
 @keyframes toastSlideIn {
-    from { opacity: 0; transform: translateY(20px) scale(0.95); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-/* ====================================================
-   SCROLLBAR
-   ==================================================== */
-::-webkit-scrollbar {
-    width: 7px;
-}
-::-webkit-scrollbar-track {
-    background: var(--bg-dark);
-}
-::-webkit-scrollbar-thumb {
-    background: #1E293B;
-    border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: var(--gold-500);
-}
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-500); }

@@ -1,6 +1,7 @@
 /**
  * Monitor y Contador Anónimo de Turnos Diarios en Tiempo Real
  * Muestra métricas de disponibilidad y demanda por día SIN exponer nombres ni datos de clientes.
+ * Arquitectura Segura con escape de caracteres XSS.
  */
 
 const TurnosTracker = {
@@ -28,9 +29,8 @@ const TurnosTracker = {
             const dateStr = date.toISOString().split('T')[0];
             const formattedDate = `${date.getDate()} ${monthNames[date.getMonth()]}`;
 
-            // Simulación base realista de slots totales y ocupados para la vista de contador público
+            // Simulación base realista de slots totales y ocupados
             const totalSlots = 18;
-            // Variación por día (ej. fin de semana más ocupado)
             const isWeekend = date.getDay() === 0 || date.getDay() === 6;
             const baseTaken = isWeekend ? (12 + (i % 4)) : (6 + (i * 2) % 8);
             const takenSlots = Math.min(baseTaken, totalSlots - 2);
@@ -73,25 +73,18 @@ const TurnosTracker = {
         if (!container) return;
 
         container.innerHTML = this.daysData.map((d, idx) => `
-            <div onclick="TurnosTracker.selectDay(${idx})" class="turnos-day-card flex-shrink-0 w-36 sm:w-44 text-center ${idx === this.selectedDateIndex ? 'active' : ''}">
-                <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1">
-                    <span>${d.label}</span>
-                    <span class="font-mono text-slate-500">${d.formattedDate}</span>
+            <div onclick="TurnosTracker.selectDay(${idx})" class="timeline-day-btn ${idx === this.selectedDateIndex ? 'active' : ''}">
+                <div class="text-[11px] font-semibold text-slate-400 mb-0.5">
+                    ${Security.escapeHtml(d.label)}
                 </div>
-                <div class="my-2">
-                    <div class="text-2xl font-black font-heading ${d.availableSlots <= 4 ? 'text-amber-400' : 'text-emerald-400'}">
-                        ${d.availableSlots}
-                    </div>
-                    <div class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Cupos Libres</div>
+                <div class="text-xl font-black font-heading ${d.availableSlots <= 4 ? 'text-amber-400' : 'text-emerald-400'}">
+                    ${d.availableSlots}
                 </div>
-                <div class="space-y-1.5 mt-3">
-                    <div class="turnos-progress-bar">
-                        <div class="turnos-progress-fill" style="width: ${d.occupationRate}%"></div>
-                    </div>
-                    <div class="flex justify-between text-[10px] text-slate-400 font-mono">
-                        <span>Ocupado: ${d.takenSlots}</span>
-                        <span class="text-gold-400 font-bold">${d.occupationRate}%</span>
-                    </div>
+                <div class="text-[9px] uppercase font-bold tracking-wider text-slate-400 mt-0.5">
+                    Cupos Libres
+                </div>
+                <div class="text-[10px] text-slate-500 font-mono mt-1">
+                    ${Security.escapeHtml(d.formattedDate)}
                 </div>
             </div>
         `).join('');
@@ -111,20 +104,15 @@ const TurnosTracker = {
 
         if (summaryEl) {
             summaryEl.innerHTML = `
-                <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-dark-900 border border-white/10">
+                <div class="flex flex-wrap items-center justify-between gap-4 py-3 border-b border-white/10">
                     <div>
-                        <span class="text-xs text-gold-400 font-bold uppercase tracking-wider">Cronograma para ${day.label} (${day.formattedDate})</span>
-                        <h4 class="text-base font-bold text-white mt-0.5">Disponibilidad en Tiempo Real</h4>
+                        <span class="text-xs text-gold-400 font-bold uppercase tracking-wider">${Security.escapeHtml(day.label)} (${Security.escapeHtml(day.formattedDate)})</span>
+                        <h4 class="text-sm font-semibold text-slate-200 mt-0.5">${day.availableSlots} turnos disponibles hoy (${day.occupationRate}% reservado)</h4>
                     </div>
-                    <div class="flex items-center gap-4 text-xs">
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded-full bg-emerald-500/20 border border-emerald-400 inline-block"></span>
-                            <span class="text-slate-300 font-medium">${day.availableSlots} Disponibles</span>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded-full bg-white/5 border border-white/20 inline-block"></span>
-                            <span class="text-slate-500 font-medium">${day.takenSlots} Reservados</span>
-                        </div>
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="text-emerald-400 font-medium">${day.availableSlots} Libres</span>
+                        <span class="text-slate-500">•</span>
+                        <span class="text-slate-500">${day.takenSlots} Ocupados</span>
                     </div>
                 </div>
             `;
@@ -133,15 +121,15 @@ const TurnosTracker = {
         container.innerHTML = day.slots.map(slot => {
             if (slot.status === 'DISPONIBLE') {
                 return `
-                    <button onclick="TurnosTracker.bookSlot('${day.dateStr}', '${slot.time}')" class="slot-pill available flex items-center justify-between gap-2 group">
-                        <span class="font-mono font-bold">${slot.time}</span>
-                        <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-400 group-hover:underline">Libre</span>
+                    <button onclick="TurnosTracker.bookSlot('${day.dateStr}', '${slot.time}')" class="time-slot-btn available flex items-center justify-between">
+                        <span>${slot.time}</span>
+                        <span class="text-[10px] uppercase font-bold text-emerald-400">Libre</span>
                     </button>
                 `;
             } else {
                 return `
-                    <div class="slot-pill occupied flex items-center justify-between gap-2">
-                        <span class="font-mono text-slate-500">${slot.time}</span>
+                    <div class="time-slot-btn occupied flex items-center justify-between">
+                        <span>${slot.time}</span>
                         <span class="text-[10px] uppercase font-semibold text-slate-600">Ocupado</span>
                     </div>
                 `;
@@ -159,7 +147,7 @@ const TurnosTracker = {
         if (reservaSection) {
             reservaSection.scrollIntoView({ behavior: 'smooth' });
         }
-        showToast(`Fecha ${dateStr} preseleccionada. Elige tu barbero y servicio.`, 'info');
+        showToast(`Fecha ${dateStr} seleccionada. Elige tu barbero y servicio.`, 'info');
     }
 };
 

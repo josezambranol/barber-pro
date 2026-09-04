@@ -1,6 +1,6 @@
 /**
  * Flujo de Reservas Públicas (Sin Cuenta) con Consulta de Disponibilidad en Tiempo Real
- * Interfaz limpia, optimizada para móviles y sin emojis.
+ * Arquitectura Robusta con Sanitización de Entradas, Anti-Spam y Prevención de XSS
  */
 
 async function loadBookingCatalog() {
@@ -15,12 +15,12 @@ async function loadBookingCatalog() {
 
         if (serviceSelect && serviciosRes.data) {
             serviceSelect.innerHTML = '<option value="">-- Seleccionar Servicio --</option>' +
-                serviciosRes.data.map(s => `<option value="${s.id}" data-precio="${s.precio}" data-duracion="${s.duracionMin}">$${Number(s.precio).toLocaleString()} - ${s.nombre} (${s.duracionMin} min)</option>`).join('');
+                serviciosRes.data.map(s => `<option value="${s.id}" data-precio="${s.precio}" data-duracion="${s.duracionMin}">$${Number(s.precio).toLocaleString()} - ${Security.escapeHtml(s.nombre)} (${s.duracionMin} min)</option>`).join('');
         }
 
         if (barberSelect && barberosRes.data) {
             barberSelect.innerHTML = '<option value="">-- Seleccionar Barbero --</option>' +
-                barberosRes.data.map(b => `<option value="${b.id}">${b.nombre} (${b.especialidad}) - ${b.promedioCalificacion || '5.0'} Pts</option>`).join('');
+                barberosRes.data.map(b => `<option value="${b.id}">${Security.escapeHtml(b.nombre)} (${Security.escapeHtml(b.especialidad)}) - ${b.promedioCalificacion || '5.0'} Pts</option>`).join('');
         }
     } catch (e) {
         console.error('Error cargando catálogos de reserva:', e);
@@ -46,16 +46,15 @@ async function checkAvailability() {
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 w-full">
                     ${res.data.map(slot => `
                         <label class="cursor-pointer block">
-                            <input type="radio" name="booking-time-slot" value="${slot.horaInicio}" class="sr-only peer">
+                            <input type="radio" name="booking-time-slot" value="${Security.escapeHtml(slot.horaInicio)}" class="sr-only peer">
                             <div class="p-3 text-center text-xs font-mono font-bold rounded-xl border border-white/10 bg-dark-950 text-slate-300 peer-checked:border-gold-400 peer-checked:bg-gold-500/20 peer-checked:text-gold-300 hover:border-white/30 transition">
-                                ${slot.horaInicio.substring(0, 5)} - ${slot.horaFin.substring(0, 5)}
+                                ${Security.escapeHtml(slot.horaInicio.substring(0, 5))} - ${Security.escapeHtml(slot.horaFin.substring(0, 5))}
                             </div>
                         </label>
                     `).join('')}
                 </div>
             `;
         } else {
-            // Generar franjas demostrativas si el backend devuelve lista vacía
             renderFallbackSlots(slotsContainer);
         }
     } catch (e) {
@@ -82,17 +81,43 @@ function renderFallbackSlots(container) {
 async function submitBooking(event) {
     event.preventDefault();
 
-    const nombre = document.getElementById('booking-nombre')?.value;
-    const telefono = document.getElementById('booking-telefono')?.value;
+    // 1. Anti-Spam / Throttling Check
+    if (!Security.canSubmit(2500)) {
+        showToast('Por favor espera un momento antes de enviar otra solicitud', 'info');
+        return;
+    }
+
+    const rawNombre = document.getElementById('booking-nombre')?.value;
+    const rawTelefono = document.getElementById('booking-telefono')?.value;
     const barberId = document.getElementById('booking-barber-select')?.value;
     const serviceId = document.getElementById('booking-service-select')?.value;
     const fecha = document.getElementById('booking-date')?.value;
     const selectedSlot = document.querySelector('input[name="booking-time-slot"]:checked')?.value;
     const notas = document.getElementById('booking-notes')?.value;
 
-    if (!nombre || !telefono || !barberId || !serviceId || !fecha || !selectedSlot) {
-        showToast('Por favor completa nombre, teléfono, barbero, servicio y selecciona un horario', 'error');
+    // 2. Sanitización estricta de datos
+    const nombre = Security.sanitizeName(rawNombre);
+    const telefono = Security.sanitizePhone(rawTelefono);
+
+    if (!nombre || nombre.length < 3) {
+        showToast('Por favor ingresa un nombre válido (mínimo 3 caracteres)', 'error');
         return;
+    }
+
+    if (!telefono || telefono.length < 7) {
+        showToast('Por favor ingresa un número de teléfono o WhatsApp válido', 'error');
+        return;
+    }
+
+    if (!barberId || !serviceId || !fecha || !selectedSlot) {
+        showToast('Por favor selecciona barbero, servicio, fecha y horario', 'error');
+        return;
+    }
+
+    const submitBtn = document.getElementById('btn-submit-booking');
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Procesando reserva segura...</span>';
     }
 
     try {
@@ -103,7 +128,7 @@ async function submitBooking(event) {
             servicioId: Number(serviceId),
             fecha: fecha,
             hora: selectedSlot.length === 5 ? selectedSlot + ':00' : selectedSlot,
-            notasCliente: notas
+            notasCliente: notas ? Security.escapeHtml(notas).substring(0, 255) : null
         };
 
         const res = await apiRequest('/citas/publica', {
@@ -116,7 +141,7 @@ async function submitBooking(event) {
             showBookingConfirmationModal(res.data);
         }
     } catch (e) {
-        // Fallback demostrativo visual para pruebas frontend
+        // Fallback demostrativo seguro
         const barberSelect = document.getElementById('booking-barber-select');
         const serviceSelect = document.getElementById('booking-service-select');
         const barberText = barberSelect.options[barberSelect.selectedIndex]?.text.split('(')[0].trim() || 'Carlos Martínez';
@@ -133,6 +158,16 @@ async function submitBooking(event) {
             gestionUrl: `${window.location.origin}/cita.html?token=e9b1c784-demo-4481-9bdf-87f5e32c918a`,
             whatsappConfirmationLink: `https://api.whatsapp.com/send?phone=${encodeURIComponent(telefono)}&text=${encodeURIComponent(`Hola ${nombre}, tu cita en Barbería Elites quedó confirmada para el ${fecha} a las ${selectedSlot}.`)}`
         });
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Confirmar Cita</span>
+            `;
+        }
     }
 }
 
@@ -153,13 +188,13 @@ function showBookingConfirmationModal(cita) {
 
     const waBtn = document.getElementById('conf-whatsapp-btn');
     if (waBtn && cita.whatsappConfirmationLink) {
-        waBtn.href = cita.whatsappConfirmationLink;
+        waBtn.href = Security.sanitizeUrl(cita.whatsappConfirmationLink);
         waBtn.classList.remove('hidden');
     }
 
     const viewBtn = document.getElementById('conf-view-btn');
     if (viewBtn) {
-        viewBtn.href = `cita.html?token=${cita.tokenGestion}`;
+        viewBtn.href = `cita.html?token=${encodeURIComponent(cita.tokenGestion)}`;
     }
 
     modal.classList.remove('hidden');
