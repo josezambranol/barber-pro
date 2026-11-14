@@ -1,6 +1,11 @@
 # 💈 Barbería Elites — Plataforma Web de Barbería con Arquitectura Segura
 
-Plataforma de producción para agendamiento y gestión de barbería desarrollada con **Java + Spring Boot 3**, **Spring Security 6**, **PostgreSQL**, **Flyway**, **Cloudinary** y frontend responsive. Diseñada para portafolio profesional bajo principios de seguridad **OWASP Top 10**.
+[![Barbería Segura CI](https://github.com/josezambranol/barberia-segura/actions/workflows/ci.yml/badge.svg)](https://github.com/josezambranol/barberia-segura/actions/workflows/ci.yml)
+![Java 17](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot 3](https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+
+Plataforma web para agendamiento y gestión de barbería desarrollada con **Java + Spring Boot 3**, **Spring Security 6**, **PostgreSQL**, **Flyway**, **Cloudinary** y frontend responsive. Diseñada bajo principios de seguridad **OWASP Top 10**.
 
 ---
 
@@ -21,17 +26,17 @@ Plataforma de producción para agendamiento y gestión de barbería desarrollada
 
 | Requisito de Seguridad | Mecanismo Implementado | Ubicación en el Código |
 | :--- | :--- | :--- |
-| **Token Único por Cita** | Token no adivinable (UUID v4) para ver detalle, cancelar y calificar sin exigir cuenta de usuario. | [`CitaService.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/service/CitaService.java)<br>[`cita.html`](file:///C:/Users/josed/barberia-segura/frontend/cita.html) |
-| **Autenticación Interna** | JWT firmado con HMAC-SHA256 (clave de entorno) para Administradores y Barberos. | [`JwtTokenProvider.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/security/jwt/JwtTokenProvider.java)<br>[`AuthService.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/service/AuthService.java) |
-| **Control de Acceso (RBAC)** | Anotaciones `@PreAuthorize` en endpoints (`BARBERO`, `ADMIN`). | [`SecurityConfig.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/config/SecurityConfig.java)<br>[`AdminController.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/controller/AdminController.java) |
-| **Protección de Contraseñas** | BCrypt con factor de costo 12 y política de complejidad de caracteres. | [`SecurityConfig.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/config/SecurityConfig.java) |
-| **Rate Limiting** | **Bucket4j**: 5 req/min en login (anti-brute force) y 10 req/hora en reservas públicas (anti-spam). | [`RateLimitingFilter.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/security/ratelimit/RateLimitingFilter.java) |
-| **Prevención de XSS** | Sanitización con **Jsoup / Safelist** en comentarios de calificaciones. | [`XssSanitizer.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/security/validation/XssSanitizer.java) |
-| **Protección Inyección SQL** | Spring Data JPA / Hibernate con consultas JPQL parametrizadas. | [`CitaRepository.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/repository/CitaRepository.java) |
-| **Validación de Archivos** | Inspección de tamaño (max 5MB), MIME y **Magic Bytes binarios** (`FF D8 FF`, `89 50 4E 47`, `RIFF..WEBP`) antes de subir a Cloudinary. | [`FileSecurityValidator.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/security/validation/FileSecurityValidator.java) |
-| **Auditoría de Seguridad** | Captura asíncrona de **logins fallidos** (Admin/Barbero), **cambios de roles** y **cancelaciones de citas**. Cero contraseñas o tokens en texto plano. | [`AuditService.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/service/AuditService.java)<br>[`AuditLog.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/model/entity/AuditLog.java) |
-| **Cabeceras HTTP Seguras** | HSTS (1 año), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `CSP` y `Referrer-Policy`. | [`SecurityConfig.java`](file:///C:/Users/josed/barberia-segura/backend/src/main/java/com/barberia/config/SecurityConfig.java) |
-| **Gestión de Secretos** | Variables de entorno en `.env` (excluido en `.gitignore`). | [`.gitignore`](file:///C:/Users/josed/barberia-segura/.gitignore)<br>[`.env.example`](file:///C:/Users/josed/barberia-segura/backend/.env.example) |
+| **Token Único por Cita** | Token no adivinable (UUID v4) para ver detalle, cancelar y calificar sin exigir cuenta de usuario. | [`CitaService.java`](./backend/src/main/java/com/barberia/service/CitaService.java)<br>[`cita.html`](./frontend/cita.html) |
+| **Autenticación Interna** | JWT firmado con HMAC-SHA256 (clave de entorno) para Administradores y Barberos. | [`JwtTokenProvider.java`](./backend/src/main/java/com/barberia/security/jwt/JwtTokenProvider.java)<br>[`AuthService.java`](./backend/src/main/java/com/barberia/service/AuthService.java) |
+| **Control de Acceso (RBAC)** | Anotaciones `@PreAuthorize` en endpoints (`BARBERO`, `ADMIN`). | [`SecurityConfig.java`](./backend/src/main/java/com/barberia/config/SecurityConfig.java)<br>[`AdminController.java`](./backend/src/main/java/com/barberia/controller/AdminController.java) |
+| **Protección de Contraseñas** | BCrypt con factor de costo 12 y política de complejidad de caracteres. | [`SecurityConfig.java`](./backend/src/main/java/com/barberia/config/SecurityConfig.java) |
+| **Rate Limiting** | **Bucket4j**: 5 req/min en login (anti-brute force) y 10 req/hora en reservas públicas (anti-spam). | [`RateLimitingFilter.java`](./backend/src/main/java/com/barberia/security/ratelimit/RateLimitingFilter.java) |
+| **Prevención de XSS** | Sanitización con **Jsoup / Safelist** en comentarios de calificaciones. | [`XssSanitizer.java`](./backend/src/main/java/com/barberia/security/validation/XssSanitizer.java) |
+| **Protección Inyección SQL** | Spring Data JPA / Hibernate con consultas JPQL parametrizadas. | [`CitaRepository.java`](./backend/src/main/java/com/barberia/repository/CitaRepository.java) |
+| **Validación de Archivos** | Inspección de tamaño (max 5MB), MIME y **Magic Bytes binarios** (`FF D8 FF`, `89 50 4E 47`, `RIFF..WEBP`) antes de subir a Cloudinary. | [`FileSecurityValidator.java`](./backend/src/main/java/com/barberia/security/validation/FileSecurityValidator.java) |
+| **Auditoría de Seguridad** | Captura asíncrona de **logins fallidos** (Admin/Barbero), **cambios de roles** y **cancelaciones de citas**. Cero contraseñas o tokens en texto plano. | [`AuditService.java`](./backend/src/main/java/com/barberia/service/AuditService.java)<br>[`AuditLog.java`](./backend/src/main/java/com/barberia/model/entity/AuditLog.java) |
+| **Cabeceras HTTP Seguras** | HSTS (1 año), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `CSP` y `Referrer-Policy`. | [`SecurityConfig.java`](./backend/src/main/java/com/barberia/config/SecurityConfig.java) |
+| **Gestión de Secretos** | Variables de entorno en `.env` (excluido en `.gitignore`). | [`.gitignore`](./.gitignore)<br>[`.env.example`](./backend/.env.example) |
 
 ---
 
