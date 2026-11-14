@@ -1,11 +1,11 @@
-# 💈 Barbería Elites — Plataforma Web de Barbería con Arquitectura Segura
+# 💈 Barber-Pro — Plataforma Web de Barbería con Arquitectura Segura
 
-[![Barbería Segura CI](https://github.com/josezambranol/barberia-segura/actions/workflows/ci.yml/badge.svg)](https://github.com/josezambranol/barberia-segura/actions/workflows/ci.yml)
+[![Barber-Pro CI](https://github.com/josezambranol/barber-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/josezambranol/barber-pro/actions/workflows/ci.yml)
 ![Java 17](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot 3](https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
-Plataforma web para agendamiento y gestión de barbería desarrollada con **Java + Spring Boot 3**, **Spring Security 6**, **PostgreSQL**, **Flyway**, **Cloudinary** y frontend responsive. Diseñada bajo principios de seguridad **OWASP Top 10**.
+**Barber-Pro** es una plataforma web para agendamiento y gestión de barbería desarrollada con **Java + Spring Boot 3**, **Spring Security 6**, **PostgreSQL**, **Flyway**, **Cloudinary** y frontend responsive. Diseñada bajo principios de seguridad **OWASP Top 10**.
 
 ---
 
