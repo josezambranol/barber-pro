@@ -22,6 +22,11 @@
    - Control de acceso basado en roles (**RBAC** con `@PreAuthorize`).
    - Gestión de agendas, confirmación/cierre de turnos, CRUD de servicios/barberos y **Auditoría de Seguridad en Vivo**.
 
+### Decisiones Técnicas y Trade-offs
+- **Modelo de acceso dual (`UUID v4` público + `JWT` rotativo interno):** Evita obligar al cliente final a registrarse con contraseña para agendar un turno (reduciendo abandono), mientras protege el panel operativo con tokens de vida corta (`15 min`) y revocación inmediata en PostgreSQL.
+- **Defensa en profundidad en archivos (`Magic Bytes` + MIME) y texto (`Jsoup Safelist`):** No se confía en cabeceras `Content-Type` del navegador al subir imágenes a Cloudinary ni en validación frontend para comentarios públicos.
+- **Rate Limiting embebido (`Bucket4j`) sobre Redis externo:** Al tratarse de un despliegue monolítico contenerizado, el control de ráfagas por IP en memoria protege login y reservas sin añadir latencia de red ni costos operativos extra.
+
 ---
 
 ## 🛡️ Matriz de Seguridad Implementada
@@ -45,7 +50,7 @@
 ## 🏗️ Estructura del Repositorio
 
 ```
-barberia-segura/
+barber-pro/
 ├── backend/
 │   ├── pom.xml                               # Dependencias Maven (Spring Boot 3, Security, JWT, Flyway, Cloudinary)
 │   ├── .env.example                          # Plantilla de variables de entorno
