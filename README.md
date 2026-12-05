@@ -9,6 +9,10 @@
 
 **Barber-Pro** es una plataforma web para agendamiento y gestión de barbería desarrollada con **Java + Spring Boot 3**, **Spring Security 6**, **PostgreSQL**, **Flyway**, **Cloudinary** y frontend responsive. Diseñada bajo principios de seguridad **OWASP Top 10**.
 
+<p align="center">
+  <img src="./docs/images/barber-pro-preview.png" width="100%" alt="Vista previa de la interfaz web de Barber-Pro" />
+</p>
+
 ---
 
 ## 🎯 Enfoque y Modelo de Acceso
