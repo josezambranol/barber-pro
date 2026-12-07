@@ -23,7 +23,7 @@
         <cloudinary.version>1.39.0</cloudinary.version>
         <bucket4j.version>8.10.1</bucket4j.version>
         <jsoup.version>1.24.1</jsoup.version>
-        <postgresql.version>42.7.11</postgresql.version>
+        <postgresql.version>42.7.12</postgresql.version>
     </properties>
 
     <dependencies>
