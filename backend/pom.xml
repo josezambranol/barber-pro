@@ -19,7 +19,7 @@
     <properties>
         <java.version>17</java.version>
         <jjwt.version>0.13.0</jjwt.version>
-        <springdoc.version>2.6.0</springdoc.version>
+        <springdoc.version>3.2.1</springdoc.version>
         <cloudinary.version>1.39.0</cloudinary.version>
         <bucket4j.version>8.10.1</bucket4j.version>
         <jsoup.version>1.24.1</jsoup.version>
